@@ -7,7 +7,9 @@
   };
   const DEFAULT_DRIVE_LINK =
     "https://drive.google.com/drive/folders/1AralCU0Or88y3FkNgjsDD2ta9tYtxqRI?usp=sharing";
-  const PROPOSAL_DRIVE_LINK =
+  const PROPOSAL_WEB1_DRIVE_LINK =
+    "https://drive.google.com/drive/folders/1-4L5u3i-4vJ7YBASO5_SO8ySZF9P4LqV?usp=sharing";
+  const PROPOSAL_WEB2_DRIVE_LINK =
     "https://drive.google.com/drive/folders/1cUp3g93QyEdAX4ZJR-qjXEQQVVYXfgrZ?usp=sharing";
   const JURNAL_DRIVE_LINK =
     "https://drive.google.com/drive/folders/1aiSuQXcu7SjsMxXMoJ6YYG5d1HlaRyx_?usp=sharing";
@@ -24,7 +26,7 @@
     pdfName: "Proposal_Website_1_Portal_Akademik_240511136.pdf",
     pdfSize: 1430248,
     pdfUrl: "assets/pdfs/Proposal_Website_1_Portal_Akademik_240511136.pdf",
-    driveLink: PROPOSAL_DRIVE_LINK,
+    driveLink: PROPOSAL_WEB1_DRIVE_LINK,
     journalLink: JURNAL_DRIVE_LINK,
   };
 
@@ -39,7 +41,7 @@
     pdfName: "Proposal_Website_2_CSIRS_Cyber_Security_240511136.pdf",
     pdfSize: 2081059,
     pdfUrl: "assets/pdfs/Proposal_Website_2_CSIRS_Cyber_Security_240511136.pdf",
-    driveLink: PROPOSAL_DRIVE_LINK,
+    driveLink: PROPOSAL_WEB2_DRIVE_LINK,
     journalLink: JURNAL_DRIVE_LINK,
   };
 
@@ -414,7 +416,8 @@
         }
         const isOldProposalPlaceholderLink =
           (def.id === "proposal-web1-adpl" &&
-            existing.driveLink === "https://github.com/fatihatulikrimah41-lgtm/Portal-akademik_Fatihatul-ikrimah") ||
+            (existing.driveLink === "https://github.com/fatihatulikrimah41-lgtm/Portal-akademik_Fatihatul-ikrimah" ||
+              existing.driveLink === PROPOSAL_WEB2_DRIVE_LINK)) ||
           (def.id === "proposal-web2-csirs-adpl" &&
             existing.driveLink === "https://private-c-sirs-1.onrender.com");
         if ((!existing.driveLink || isOldProposalPlaceholderLink) && !existing.driveRemoved && def.driveLink) {
@@ -573,7 +576,8 @@
     const isDrive = /drive\.google\.com/i.test(href);
     const isGithub = /github\.com/i.test(href);
     const isJournal = fieldKey === "journalLink" || /1aiSuQXcu7SjsMxXMoJ6YYG5d1HlaRyx_/i.test(href);
-    const isProposalFolder = /1cUp3g93QyEdAX4ZJR-qjXEQQVVYXfgrZ/i.test(href);
+    const isProposalFolder =
+      /1cUp3g93QyEdAX4ZJR-qjXEQQVVYXfgrZ|1-4L5u3i-4vJ7YBASO5_SO8ySZF9P4LqV/i.test(href);
     const iconCls = isJournal
       ? isDrive
         ? "fab fa-google-drive text-emerald-600"

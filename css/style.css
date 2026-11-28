@@ -1,41 +1,160 @@
 /* Layar login: tampil kecuali sudah login (class "authed" di <html>) */
-.authed #authScreen { display: none !important; }
-
-/* Input umum */
-.field {
-  width: 100%; padding: .6rem .85rem; border: 1px solid #fbcfe8; border-radius: .6rem;
-  background: #fff; font-size: .9rem; color: #1f2937; outline: none; transition: .2s;
+.authed #authScreen {
+  display: none !important;
 }
-.field:focus { border-color: #ec4899; box-shadow: 0 0 0 3px rgba(236,72,153,.18); }
-.label { display: block; font-size: .8rem; font-weight: 600; color: #4b5563; margin-bottom: .25rem; }
+
+/* Scrollbar manis bertema pink */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #fdf2f8;
+}
+::-webkit-scrollbar-thumb {
+  background: #f9a8d4;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ec4899;
+}
 
 /* Transisi halaman */
-.page-transition { animation: pageIn .45s ease both; }
-@keyframes pageIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-
-/* Animasi latar */
-.animate-blob { animation: blob 9s infinite; }
-.animation-delay-2000 { animation-delay: 2s; }
-.animation-delay-4000 { animation-delay: 4s; }
-@keyframes blob {
-  0%, 100% { transform: translate(0,0) scale(1); }
-  33% { transform: translate(30px,-40px) scale(1.1); }
-  66% { transform: translate(-20px,20px) scale(.9); }
+.page-transition {
+  animation: pageIn 0.45s ease both;
 }
-.animate-sway { transform-origin: bottom center; animation: sway 4s ease-in-out infinite; }
-.animate-sway-delayed { transform-origin: bottom center; animation: sway 5s ease-in-out infinite 1s; }
-@keyframes sway { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
-.animate-float-love { animation: floatLove 3s ease-in-out infinite; }
-.delay-1 { animation-delay: 0s; } .delay-2 { animation-delay: .4s; } .delay-3 { animation-delay: .8s; }
-.delay-4 { animation-delay: 1.2s; } .delay-5 { animation-delay: 1.6s; }
-@keyframes floatLove { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
 
-/* Kartu */
-.card { background: rgba(255,255,255,.9); border: 1px solid #fce7f3; border-radius: 1rem;
-  box-shadow: 0 10px 25px -10px rgba(236,72,153,.25); transition: .25s; }
-.card:hover { transform: translateY(-3px); box-shadow: 0 16px 30px -10px rgba(236,72,153,.35); }
-.badge { display: inline-block; font-size: .7rem; font-weight: 700; padding: .15rem .6rem; border-radius: 999px; }
-.icon-btn { width: 2rem; height: 2rem; border-radius: .5rem; display: inline-flex; align-items: center;
-  justify-content: center; color: #6b7280; background: #fdf2f8; transition: .2s; }
-.icon-btn:hover { color: #fff; background: #ec4899; }
-.icon-btn.danger:hover { background: #ef4444; }
+/* Animasi Mesh Gradient Blob */
+.animate-blob {
+  animation: blob 12s ease-in-out infinite;
+}
+.animation-delay-2000 {
+  animation-delay: 2.5s;
+}
+.animation-delay-4000 {
+  animation-delay: 5s;
+}
+.animation-delay-6000 {
+  animation-delay: 7.5s;
+}
+@keyframes blob {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(32px, -42px) scale(1.12);
+  }
+  66% {
+    transform: translate(-24px, 24px) scale(0.92);
+  }
+}
+
+/* Animasi Bunga Bertangkai Bergoyang */
+.animate-sway {
+  transform-origin: bottom center;
+  animation: sway 5s ease-in-out infinite;
+}
+.animate-sway-delayed {
+  transform-origin: bottom center;
+  animation: sway 6s ease-in-out infinite 1.4s;
+}
+.animate-sway-slow {
+  transform-origin: bottom center;
+  animation: sway 7s ease-in-out infinite 0.7s;
+}
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-4.5deg);
+  }
+  50% {
+    transform: rotate(4.5deg);
+  }
+}
+
+/* Animasi Love Melayang */
+.animate-float-love {
+  animation: floatLove 3.2s ease-in-out infinite;
+}
+@keyframes floatLove {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateY(-14px) scale(1.12);
+    opacity: 1;
+  }
+}
+
+/* Animasi Bunga Sakura & Hati Melayang Lembut di Background */
+.animate-float-soft {
+  animation: floatSoft 6.5s ease-in-out infinite;
+}
+@keyframes floatSoft {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translateY(-18px) rotate(12deg) scale(1.08);
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 22s linear infinite;
+}
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Variasi Delay */
+.delay-1 {
+  animation-delay: 0s;
+}
+.delay-2 {
+  animation-delay: 0.5s;
+}
+.delay-3 {
+  animation-delay: 1s;
+}
+.delay-4 {
+  animation-delay: 1.5s;
+}
+.delay-5 {
+  animation-delay: 2s;
+}
+.delay-6 {
+  animation-delay: 2.8s;
+}
+
+/* Kartu Glassmorphism */
+.card {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(252, 231, 243, 0.95);
+  border-radius: 1.25rem;
+  box-shadow: 0 12px 28px -10px rgba(236, 72, 153, 0.22);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 34px -10px rgba(236, 72, 153, 0.32);
+}
