@@ -62,13 +62,14 @@
   const ZOTERO_MENDELEY_TASK = {
     id: "zotero-mendeley-adpl",
     courseId: "adpl",
-    title: "Panduan Manajemen Referensi: Zotero & Mendeley",
-    desc: "Laporan tugas & panduan alur kerja manajemen referensi akademik menggunakan Zotero, Mendeley, Google Scholar, penyisipan sitasi & daftar pustaka otomatis di Microsoft Word, serta integrasi repositori GitHub.",
+    pertemuan: 1,
+    title: "Pertemuan 1: Panduan Manajemen Referensi (Zotero & Mendeley)",
+    desc: "Laporan Tugas & Modul Pertemuan 1 ADPL: Panduan alur kerja manajemen referensi akademik menggunakan Zotero, Mendeley, Google Scholar, penyisipan sitasi & daftar pustaka otomatis di Microsoft Word, serta integrasi repositori GitHub.",
     due: "2026-11-28",
     done: true,
     pdfId: "",
     pdfName: "Panduan_Manajemen_Referensi_Zotero_Mendeley_240511136.pdf",
-    pdfSize: 731222,
+    pdfSize: 730877,
     pdfUrl: "assets/pdfs/Panduan_Manajemen_Referensi_Zotero_Mendeley_240511136.pdf",
     driveLink: "https://github.com/fatihatulikrimah41-lgtm/Portal-akademik_Fatihatul-ikrimah",
   };
@@ -77,8 +78,8 @@
     id: "materi-zotero-mendeley-adpl",
     courseId: "adpl",
     pertemuan: 1,
-    title: "Panduan Manajemen Referensi: Zotero & Mendeley",
-    desc: "Modul panduan manajemen referensi akademik menggunakan Zotero, Mendeley, Google Scholar, penyisipan sitasi & daftar pustaka otomatis di Microsoft Word, serta version control GitHub.",
+    title: "Pertemuan 1: Panduan Manajemen Referensi (Zotero & Mendeley)",
+    desc: "Modul Pembelajaran ADPL Pertemuan 1: Panduan manajemen referensi akademik menggunakan Zotero, Mendeley, Google Scholar, penyisipan sitasi & daftar pustaka otomatis di Microsoft Word, serta version control GitHub.",
     link: "https://github.com/fatihatulikrimah41-lgtm/Portal-akademik_Fatihatul-ikrimah",
     pdfId: "",
     pdfName: "Panduan_Manajemen_Referensi_Zotero_Mendeley_240511136.pdf",
@@ -400,6 +401,15 @@
         db.tasks.push({ ...def });
         changed = true;
       } else {
+        if (
+          def.id === "zotero-mendeley-adpl" &&
+          (existing.title === "Panduan Manajemen Referensi: Zotero & Mendeley" || !existing.pertemuan)
+        ) {
+          existing.title = def.title;
+          existing.desc = def.desc;
+          existing.pertemuan = 1;
+          changed = true;
+        }
         if (!existing.pdfId && !existing.pdfRemoved) {
           if (!existing.pdfName) {
             existing.pdfName = def.pdfName;
@@ -452,22 +462,32 @@
       if (!existing) {
         db.materi.push({ ...def });
         changed = true;
-      } else if (!existing.pdfId && !existing.pdfRemoved) {
-        if (!existing.pdfName) {
-          existing.pdfName = def.pdfName;
+      } else {
+        if (
+          def.id === "materi-zotero-mendeley-adpl" &&
+          existing.title === "Panduan Manajemen Referensi: Zotero & Mendeley"
+        ) {
+          existing.title = def.title;
+          existing.desc = def.desc;
           changed = true;
         }
-        if (!existing.pdfSize && def.pdfSize) {
-          existing.pdfSize = def.pdfSize;
-          changed = true;
-        }
-        if (!existing.pdfUrl) {
-          existing.pdfUrl = def.pdfUrl;
-          changed = true;
-        }
-        if (def.link && !existing.link && !existing.linkRemoved) {
-          existing.link = def.link;
-          changed = true;
+        if (!existing.pdfId && !existing.pdfRemoved) {
+          if (!existing.pdfName) {
+            existing.pdfName = def.pdfName;
+            changed = true;
+          }
+          if (!existing.pdfSize && def.pdfSize) {
+            existing.pdfSize = def.pdfSize;
+            changed = true;
+          }
+          if (!existing.pdfUrl) {
+            existing.pdfUrl = def.pdfUrl;
+            changed = true;
+          }
+          if (def.link && !existing.link && !existing.linkRemoved) {
+            existing.link = def.link;
+            changed = true;
+          }
         }
       }
     }
@@ -1013,7 +1033,10 @@
 
             return `<div class="card p-5 flex flex-col ${x.done ? "opacity-95" : ""}">
         <div class="flex justify-between items-start gap-2 mb-2">
-          <span class="badge bg-fuchsia-100 text-fuchsia-600">${esc(courseName(x.courseId))}</span>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="badge bg-fuchsia-100 text-fuchsia-600">${esc(courseName(x.courseId))}</span>
+            ${x.pertemuan ? `<span class="badge bg-pink-100 text-primary">Pertemuan ${esc(x.pertemuan)}</span>` : ""}
+          </div>
           <span class="badge ${di.cls}">${di.text}</span></div>
         <h3 class="font-bold text-gray-900 mb-1 ${x.done ? "line-through text-gray-500" : ""}">${esc(x.title)}</h3>
         <p class="text-sm text-gray-600 flex-grow mb-3">${esc(x.desc)}</p>
