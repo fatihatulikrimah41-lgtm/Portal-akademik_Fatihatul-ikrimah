@@ -51,7 +51,35 @@
     driveLink: DEFAULT_DRIVE_LINK,
   };
 
-  const MANDATORY_DEFAULT_TASKS = [PROPOSAL_WEB1, PROPOSAL_WEB2, QUIZ_DEFAULT];
+  const ZOTERO_MENDELEY_TASK = {
+    id: "zotero-mendeley-adpl",
+    courseId: "adpl",
+    title: "Panduan Manajemen Referensi: Zotero & Mendeley",
+    desc: "Laporan tugas & panduan alur kerja manajemen referensi akademik menggunakan Zotero, Mendeley, Google Scholar, penyisipan sitasi & daftar pustaka otomatis di Microsoft Word, serta integrasi repositori GitHub.",
+    due: "2026-11-28",
+    done: true,
+    pdfId: "",
+    pdfName: "Panduan_Manajemen_Referensi_Zotero_Mendeley_240511136.pdf",
+    pdfSize: 731222,
+    pdfUrl: "assets/pdfs/Panduan_Manajemen_Referensi_Zotero_Mendeley_240511136.pdf",
+    driveLink: "https://github.com/fatihatulikrimah41-lgtm/Portal-akademik_Fatihatul-ikrimah",
+  };
+
+  const ZOTERO_MENDELEY_MATERI = {
+    id: "materi-zotero-mendeley-adpl",
+    courseId: "adpl",
+    pertemuan: 1,
+    title: "Panduan Manajemen Referensi: Zotero & Mendeley",
+    desc: "Modul panduan manajemen referensi akademik menggunakan Zotero, Mendeley, Google Scholar, penyisipan sitasi & daftar pustaka otomatis di Microsoft Word, serta version control GitHub.",
+    link: "https://github.com/fatihatulikrimah41-lgtm/Portal-akademik_Fatihatul-ikrimah",
+    pdfId: "",
+    pdfName: "Panduan_Manajemen_Referensi_Zotero_Mendeley_240511136.pdf",
+    pdfSize: 731222,
+    pdfUrl: "assets/pdfs/Panduan_Manajemen_Referensi_Zotero_Mendeley_240511136.pdf",
+  };
+
+  const MANDATORY_DEFAULT_TASKS = [ZOTERO_MENDELEY_TASK, PROPOSAL_WEB1, PROPOSAL_WEB2, QUIZ_DEFAULT];
+  const MANDATORY_DEFAULT_MATERI = [ZOTERO_MENDELEY_MATERI];
 
   const $ = (id) => document.getElementById(id);
   const esc = (s) =>
@@ -238,6 +266,7 @@
       driveLink: extra.driveLink || "",
     });
     const tasks = [
+      { ...ZOTERO_MENDELEY_TASK },
       { ...PROPOSAL_WEB1 },
       { ...PROPOSAL_WEB2 },
       t("adpl", "Diagram Use Case Sistem Perpustakaan", "Buat use case diagram lengkap dengan aktor, use case, dan relasi.", 2, false, {
@@ -267,6 +296,7 @@
       pdfUrl: "",
     });
     const materi = [
+      { ...ZOTERO_MENDELEY_MATERI },
       m("adpl", 1, "Pengantar Analisis dan Desain Perangkat Lunak", "SDLC, peran analis sistem, dan perbedaan analisis dengan desain."),
       m("adpl", 2, "Pemodelan dengan UML", "Use case, activity, class, dan sequence diagram beserta notasinya."),
       m("imk", 1, "Prinsip Dasar Interaksi Manusia & Komputer", "Konsep usability, user experience, dan sejarah singkat IMK."),
@@ -322,8 +352,42 @@
     return changed;
   }
 
+  function ensureDefaultMateriInDb() {
+    if (!db || !Array.isArray(db.materi)) return false;
+    if (!Array.isArray(db.deletedDefaultIds)) db.deletedDefaultIds = [];
+    let changed = false;
+
+    for (const def of MANDATORY_DEFAULT_MATERI) {
+      if (db.deletedDefaultIds.includes(def.id)) continue;
+      let existing = db.materi.find((m) => m.id === def.id);
+      if (!existing) {
+        db.materi.unshift({ ...def });
+        changed = true;
+      } else if (!existing.pdfId && !existing.pdfRemoved) {
+        if (!existing.pdfName) {
+          existing.pdfName = def.pdfName;
+          changed = true;
+        }
+        if (!existing.pdfSize && def.pdfSize) {
+          existing.pdfSize = def.pdfSize;
+          changed = true;
+        }
+        if (!existing.pdfUrl) {
+          existing.pdfUrl = def.pdfUrl;
+          changed = true;
+        }
+        if (!existing.link && !existing.linkRemoved) {
+          existing.link = def.link;
+          changed = true;
+        }
+      }
+    }
+    return changed;
+  }
+
   function save() {
     ensureDefaultTasksInDb();
+    ensureDefaultMateriInDb();
     write(K.data, db);
   }
 
@@ -337,8 +401,10 @@
   ) {
     db = seed();
     save();
-  } else if (ensureDefaultTasksInDb()) {
-    write(K.data, db);
+  } else {
+    const c1 = ensureDefaultTasksInDb();
+    const c2 = ensureDefaultMateriInDb();
+    if (c1 || c2) write(K.data, db);
   }
 
   const course = (id) => db.courses.find((c) => c.id === id);
@@ -637,6 +703,7 @@
     if (!item) return;
     if (kind === "materi") {
       item.link = "";
+      item.linkRemoved = true;
     } else {
       item.driveLink = "";
       item.driveRemoved = true;
@@ -1043,6 +1110,9 @@
       }
       for (const m of db.materi.filter((x) => x.courseId === id)) {
         if (m.pdfId) await PdfStore.deleteFile(m.pdfId);
+        if (MANDATORY_DEFAULT_MATERI.some((def) => def.id === m.id) && !db.deletedDefaultIds.includes(m.id)) {
+          db.deletedDefaultIds.push(m.id);
+        }
       }
       db.courses = db.courses.filter((x) => x.id !== id);
       db.tasks = db.tasks.filter((x) => x.courseId !== id);
@@ -1053,6 +1123,7 @@
   };
 
   function renderMateri() {
+    ensureDefaultMateriInDb();
     const sel = $("materiFilter"),
       cur = sel.value || "all";
     sel.innerHTML =
@@ -1065,6 +1136,7 @@
       .filter((m) => sel.value === "all" || m.courseId === sel.value)
       .sort(
         (a, b) =>
+          Number(Boolean(b.pdfName)) - Number(Boolean(a.pdfName)) ||
           courseName(a.courseId).localeCompare(courseName(b.courseId)) ||
           Number(a.pertemuan) - Number(b.pertemuan)
       );
@@ -1143,6 +1215,8 @@
       m.pertemuan = Number(d.pertemuan) || 1;
       m.desc = (d.desc || "").trim();
       m.link = normalizeUrl(d.link);
+      if (!m.link) m.linkRemoved = true;
+      else delete m.linkRemoved;
 
       const ps = pdfState.pdfFile;
       if (ps && ps.file) {
@@ -1152,12 +1226,14 @@
         m.pdfName = saved.pdfName;
         m.pdfSize = saved.pdfSize;
         m.pdfUrl = "";
+        delete m.pdfRemoved;
       } else if (ps && ps.removeExisting) {
         if (m.pdfId) await PdfStore.deleteFile(m.pdfId);
         m.pdfId = "";
         m.pdfName = "";
         m.pdfSize = 0;
         m.pdfUrl = "";
+        m.pdfRemoved = true;
       }
       save();
       renderMateri();
@@ -1169,6 +1245,10 @@
     const m = db.materi.find((x) => x.id === id);
     confirmDel("Hapus Materi?", `Materi "${m ? m.title : ""}" akan dihapus.`, async () => {
       if (m && m.pdfId) await PdfStore.deleteFile(m.pdfId);
+      if (!Array.isArray(db.deletedDefaultIds)) db.deletedDefaultIds = [];
+      if (MANDATORY_DEFAULT_MATERI.some((def) => def.id === id) && !db.deletedDefaultIds.includes(id)) {
+        db.deletedDefaultIds.push(id);
+      }
       db.materi = db.materi.filter((x) => x.id !== id);
       save();
       renderMateri();
