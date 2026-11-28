@@ -78,8 +78,66 @@
     pdfUrl: "assets/pdfs/Panduan_Manajemen_Referensi_Zotero_Mendeley_240511136.pdf",
   };
 
+  const ADPL_MODUL_P2 = {
+    id: "materi-adpl-p2",
+    courseId: "adpl",
+    pertemuan: 2,
+    title: "Pendekatan Analisis Terstruktur dan Berorientasi Objek",
+    desc: "Modul Pembelajaran ADPL Pertemuan 2: Prinsip analisis terstruktur (DFD & ERD), konsep dasar berorientasi objek (objek, kelas, enkapsulasi, pewarisan, polimorfisme), serta perbandingan kedua pendekatan pada studi kasus SIPUS.",
+    link: "",
+    pdfId: "",
+    pdfName: "Modul_ADPL_Pertemuan_2_Analisis_Terstruktur_dan_OO.pdf",
+    pdfSize: 355858,
+    pdfUrl: "assets/pdfs/Modul_ADPL_Pertemuan_2_Analisis_Terstruktur_dan_OO.pdf",
+  };
+
+  const ADPL_MODUL_P3 = {
+    id: "materi-adpl-p3",
+    courseId: "adpl",
+    pertemuan: 3,
+    title: "Rekayasa Kebutuhan dan Teknik Elisitasi",
+    desc: "Modul Pembelajaran ADPL Pertemuan 3: Siklus rekayasa kebutuhan iteratif, identifikasi pemangku kepentingan (stakeholder), perbandingan teknik elisitasi (wawancara, observasi, kuesioner, FGD, prototyping), dan dokumentasi temuan berkode.",
+    link: "",
+    pdfId: "",
+    pdfName: "Modul_ADPL_Pertemuan_3_Rekayasa_Kebutuhan_dan_Elisitasi.pdf",
+    pdfSize: 283838,
+    pdfUrl: "assets/pdfs/Modul_ADPL_Pertemuan_3_Rekayasa_Kebutuhan_dan_Elisitasi.pdf",
+  };
+
+  const ADPL_MODUL_P4 = {
+    id: "materi-adpl-p4",
+    courseId: "adpl",
+    pertemuan: 4,
+    title: "Kebutuhan Fungsional, Non-Fungsional, User Story, dan MoSCoW",
+    desc: "Modul Pembelajaran ADPL Pertemuan 4: Perumusan kebutuhan fungsional & non-fungsional terukur (ISO/IEC 25010), penulisan user story dengan kriteria INVEST & Given-When-Then, serta penentuan prioritas MoSCoW.",
+    link: "",
+    pdfId: "",
+    pdfName: "Modul_ADPL_Pertemuan_4_Kebutuhan_Fungsional_User_Story_MoSCoW.pdf",
+    pdfSize: 206538,
+    pdfUrl: "assets/pdfs/Modul_ADPL_Pertemuan_4_Kebutuhan_Fungsional_User_Story_MoSCoW.pdf",
+  };
+
+  const ADPL_MODUL_P5 = {
+    id: "materi-adpl-p5",
+    courseId: "adpl",
+    pertemuan: 5,
+    title: "Spesifikasi Kebutuhan Perangkat Lunak (SRS)",
+    desc: "Modul Pembelajaran ADPL Pertemuan 5: Penyusunan dokumen Software Requirements Specification (SRS) berdasarkan standar ISO/IEC/IEEE 29148, atribut kebutuhan, matriks ketertelusuran (traceability matrix), dan validasi peer review.",
+    link: "",
+    pdfId: "",
+    pdfName: "Modul_ADPL_Pertemuan_5_Spesifikasi_Kebutuhan_SRS.pdf",
+    pdfSize: 177506,
+    pdfUrl: "assets/pdfs/Modul_ADPL_Pertemuan_5_Spesifikasi_Kebutuhan_SRS.pdf",
+  };
+
   const MANDATORY_DEFAULT_TASKS = [ZOTERO_MENDELEY_TASK, PROPOSAL_WEB1, PROPOSAL_WEB2, QUIZ_DEFAULT];
-  const MANDATORY_DEFAULT_MATERI = [ZOTERO_MENDELEY_MATERI];
+  const MANDATORY_DEFAULT_MATERI = [
+    ZOTERO_MENDELEY_MATERI,
+    ADPL_MODUL_P2,
+    ADPL_MODUL_P3,
+    ADPL_MODUL_P4,
+    ADPL_MODUL_P5,
+  ];
 
   const $ = (id) => document.getElementById(id);
   const esc = (s) =>
@@ -298,7 +356,10 @@
     const materi = [
       { ...ZOTERO_MENDELEY_MATERI },
       m("adpl", 1, "Pengantar Analisis dan Desain Perangkat Lunak", "SDLC, peran analis sistem, dan perbedaan analisis dengan desain."),
-      m("adpl", 2, "Pemodelan dengan UML", "Use case, activity, class, dan sequence diagram beserta notasinya."),
+      { ...ADPL_MODUL_P2 },
+      { ...ADPL_MODUL_P3 },
+      { ...ADPL_MODUL_P4 },
+      { ...ADPL_MODUL_P5 },
       m("imk", 1, "Prinsip Dasar Interaksi Manusia & Komputer", "Konsep usability, user experience, dan sejarah singkat IMK."),
       m("imk", 2, "10 Heuristik Nielsen", "Sepuluh prinsip evaluasi antarmuka beserta contoh pelanggarannya."),
       m("pbp", 1, "Konsep Platform & Framework", "Perbedaan platform web, mobile, dan desktop serta pemilihan framework."),
@@ -357,11 +418,19 @@
     if (!Array.isArray(db.deletedDefaultIds)) db.deletedDefaultIds = [];
     let changed = false;
 
+    const oldUmlIdx = db.materi.findIndex(
+      (m) => m.courseId === "adpl" && Number(m.pertemuan) === 2 && m.title === "Pemodelan dengan UML" && !m.pdfName
+    );
+    if (oldUmlIdx !== -1 && !db.deletedDefaultIds.includes("materi-adpl-p2")) {
+      db.materi.splice(oldUmlIdx, 1);
+      changed = true;
+    }
+
     for (const def of MANDATORY_DEFAULT_MATERI) {
       if (db.deletedDefaultIds.includes(def.id)) continue;
       let existing = db.materi.find((m) => m.id === def.id);
       if (!existing) {
-        db.materi.unshift({ ...def });
+        db.materi.push({ ...def });
         changed = true;
       } else if (!existing.pdfId && !existing.pdfRemoved) {
         if (!existing.pdfName) {
@@ -376,7 +445,7 @@
           existing.pdfUrl = def.pdfUrl;
           changed = true;
         }
-        if (!existing.link && !existing.linkRemoved) {
+        if (def.link && !existing.link && !existing.linkRemoved) {
           existing.link = def.link;
           changed = true;
         }
