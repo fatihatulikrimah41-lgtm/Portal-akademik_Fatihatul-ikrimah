@@ -7,6 +7,10 @@
   };
   const DEFAULT_DRIVE_LINK =
     "https://drive.google.com/drive/folders/1AralCU0Or88y3FkNgjsDD2ta9tYtxqRI?usp=sharing";
+  const PROPOSAL_DRIVE_LINK =
+    "https://drive.google.com/drive/folders/1cUp3g93QyEdAX4ZJR-qjXEQQVVYXfgrZ?usp=sharing";
+  const JURNAL_DRIVE_LINK =
+    "https://drive.google.com/drive/folders/1aiSuQXcu7SjsMxXMoJ6YYG5d1HlaRyx_?usp=sharing";
   const DEFAULT_PDF_NAME = "240511136_Fatihatul ikrimah_TI24D_QUIZ.pdf";
 
   const PROPOSAL_WEB1 = {
@@ -20,7 +24,8 @@
     pdfName: "Proposal_Website_1_Portal_Akademik_240511136.pdf",
     pdfSize: 1430248,
     pdfUrl: "assets/pdfs/Proposal_Website_1_Portal_Akademik_240511136.pdf",
-    driveLink: "https://github.com/fatihatulikrimah41-lgtm/Portal-akademik_Fatihatul-ikrimah",
+    driveLink: PROPOSAL_DRIVE_LINK,
+    journalLink: JURNAL_DRIVE_LINK,
   };
 
   const PROPOSAL_WEB2 = {
@@ -34,7 +39,8 @@
     pdfName: "Proposal_Website_2_CSIRS_Cyber_Security_240511136.pdf",
     pdfSize: 2081059,
     pdfUrl: "assets/pdfs/Proposal_Website_2_CSIRS_Cyber_Security_240511136.pdf",
-    driveLink: "https://private-c-sirs-1.onrender.com",
+    driveLink: PROPOSAL_DRIVE_LINK,
+    journalLink: JURNAL_DRIVE_LINK,
   };
 
   const QUIZ_DEFAULT = {
@@ -391,21 +397,32 @@
       if (!existing) {
         db.tasks.push({ ...def });
         changed = true;
-      } else if (!existing.pdfId && !existing.pdfRemoved) {
-        if (!existing.pdfName) {
-          existing.pdfName = def.pdfName;
-          changed = true;
+      } else {
+        if (!existing.pdfId && !existing.pdfRemoved) {
+          if (!existing.pdfName) {
+            existing.pdfName = def.pdfName;
+            changed = true;
+          }
+          if (!existing.pdfSize && def.pdfSize) {
+            existing.pdfSize = def.pdfSize;
+            changed = true;
+          }
+          if (!existing.pdfUrl || (def.id === "quiz-adpl-default" && existing.pdfUrl.startsWith("./"))) {
+            existing.pdfUrl = def.pdfUrl;
+            changed = true;
+          }
         }
-        if (!existing.pdfSize && def.pdfSize) {
-          existing.pdfSize = def.pdfSize;
-          changed = true;
-        }
-        if (!existing.pdfUrl || (def.id === "quiz-adpl-default" && existing.pdfUrl.startsWith("./"))) {
-          existing.pdfUrl = def.pdfUrl;
-          changed = true;
-        }
-        if (!existing.driveLink && !existing.driveRemoved) {
+        const isOldProposalPlaceholderLink =
+          (def.id === "proposal-web1-adpl" &&
+            existing.driveLink === "https://github.com/fatihatulikrimah41-lgtm/Portal-akademik_Fatihatul-ikrimah") ||
+          (def.id === "proposal-web2-csirs-adpl" &&
+            existing.driveLink === "https://private-c-sirs-1.onrender.com");
+        if ((!existing.driveLink || isOldProposalPlaceholderLink) && !existing.driveRemoved && def.driveLink) {
           existing.driveLink = def.driveLink;
+          changed = true;
+        }
+        if (!existing.journalLink && !existing.journalRemoved && def.journalLink) {
+          existing.journalLink = def.journalLink;
           changed = true;
         }
       }
@@ -550,21 +567,33 @@
     </div>`;
   }
 
-  function renderLinkBlock(kind, item, rawUrl) {
+  function renderLinkBlock(kind, item, rawUrl, fieldKey = "driveLink") {
     const href = normalizeUrl(rawUrl);
     if (!href) return "";
     const isDrive = /drive\.google\.com/i.test(href);
     const isGithub = /github\.com/i.test(href);
-    const iconCls = isDrive
-      ? "fab fa-google-drive text-emerald-600"
-      : isGithub
-        ? "fab fa-github text-gray-800"
-        : "fas fa-link text-primary";
-    const linkTitle = isDrive
-      ? "Google Drive - Folder Tugas & PDF"
-      : isGithub
-        ? "Repositori GitHub Proyek"
-        : "Link Tautan Proyek";
+    const isJournal = fieldKey === "journalLink" || /1aiSuQXcu7SjsMxXMoJ6YYG5d1HlaRyx_/i.test(href);
+    const isProposalFolder = /1cUp3g93QyEdAX4ZJR-qjXEQQVVYXfgrZ/i.test(href);
+    const iconCls = isJournal
+      ? isDrive
+        ? "fab fa-google-drive text-emerald-600"
+        : "fas fa-book-open text-rose-500"
+      : isDrive
+        ? "fab fa-google-drive text-emerald-600"
+        : isGithub
+          ? "fab fa-github text-gray-800"
+          : "fas fa-link text-primary";
+    const linkTitle = isJournal
+      ? isDrive
+        ? "Google Drive - Folder Jurnal Referensi"
+        : "Link Jurnal / Referensi"
+      : isProposalFolder
+        ? "Google Drive - Folder Proposal"
+        : isDrive
+          ? "Google Drive - Folder Tugas & PDF"
+          : isGithub
+            ? "Repositori GitHub Proyek"
+            : "Link Tautan Proyek";
     return `<div class="flex items-center justify-between gap-2 bg-rose-50/80 px-3 py-2 rounded-xl border border-pink-100 mt-2">
       <div class="flex items-center gap-2 min-w-0">
         <i class="${iconCls} text-sm shrink-0"></i>
@@ -577,7 +606,7 @@
         <a href="${esc(href)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 bg-white border border-pink-200 text-primary hover:bg-primary hover:text-white rounded-lg text-xs font-semibold transition inline-flex items-center gap-1">
           <span>Buka</span> <i class="fas fa-external-link-alt text-[10px]"></i>
         </a>
-        <button type="button" onclick="removeItemLink('${kind}','${item.id}')" class="px-2 py-1 bg-red-50 text-red-500 hover:bg-red-500 hover:text-white rounded-lg text-xs transition" title="Hapus Tautan">
+        <button type="button" onclick="removeItemLink('${kind}','${item.id}','${fieldKey}')" class="px-2 py-1 bg-red-50 text-red-500 hover:bg-red-500 hover:text-white rounded-lg text-xs transition" title="Hapus Tautan">
           <i class="fas fa-times"></i>
         </button>
       </div>
@@ -767,12 +796,15 @@
     else renderTasks();
   };
 
-  window.removeItemLink = function (kind, id) {
+  window.removeItemLink = function (kind, id, fieldKey = "driveLink") {
     const item = getItemByKind(kind, id);
     if (!item) return;
     if (kind === "materi") {
       item.link = "";
       item.linkRemoved = true;
+    } else if (fieldKey === "journalLink") {
+      item.journalLink = "";
+      item.journalRemoved = true;
     } else {
       item.driveLink = "";
       item.driveRemoved = true;
@@ -972,7 +1004,8 @@
           .map((x) => {
             const di = dueInfo(x);
             const pdfBlock = renderPdfBlock("task", x);
-            const linkBlock = renderLinkBlock("task", x, x.driveLink);
+            const linkBlock = renderLinkBlock("task", x, x.driveLink, "driveLink");
+            const journalBlock = renderLinkBlock("task", x, x.journalLink, "journalLink");
 
             return `<div class="card p-5 flex flex-col ${x.done ? "opacity-95" : ""}">
         <div class="flex justify-between items-start gap-2 mb-2">
@@ -987,7 +1020,7 @@
           <div class="flex gap-2"><button type="button" class="icon-btn" title="Ubah" onclick="editTask('${x.id}')"><i class="fas fa-pen"></i></button>
           <button type="button" class="icon-btn danger" title="Hapus" onclick="delTask('${x.id}')"><i class="fas fa-trash"></i></button></div>
         </div>
-        ${pdfBlock || linkBlock ? `<div class="mt-3 pt-2 border-t border-pink-100">${pdfBlock}${linkBlock}</div>` : ""}
+        ${pdfBlock || linkBlock || journalBlock ? `<div class="mt-3 pt-2 border-t border-pink-100">${pdfBlock}${linkBlock}${journalBlock}</div>` : ""}
         </div>`;
           })
           .join("")
@@ -1034,9 +1067,16 @@
     },
     {
       name: "driveLink",
-      label: "Link Tautan (opsional)",
+      label: "Link Tautan Utama (opsional)",
       type: "url",
       value: x.driveLink || "",
+      placeholder: "https://... (opsional)",
+    },
+    {
+      name: "journalLink",
+      label: "Link Jurnal / Tautan Tambahan (opsional)",
+      type: "url",
+      value: x.journalLink || "",
       placeholder: "https://... (opsional)",
     },
   ];
@@ -1057,6 +1097,7 @@
         desc: (d.desc || "").trim(),
         due: d.due,
         driveLink: normalizeUrl(d.driveLink),
+        journalLink: normalizeUrl(d.journalLink),
         ...pdfMeta,
       });
       save();
@@ -1075,6 +1116,9 @@
       x.driveLink = normalizeUrl(d.driveLink);
       if (!x.driveLink) x.driveRemoved = true;
       else delete x.driveRemoved;
+      x.journalLink = normalizeUrl(d.journalLink);
+      if (!x.journalLink) x.journalRemoved = true;
+      else delete x.journalRemoved;
 
       const ps = pdfState.pdfFile;
       if (ps && ps.file) {
