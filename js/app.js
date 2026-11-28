@@ -68,9 +68,9 @@
     due: "2026-11-28",
     done: true,
     pdfId: "",
-    pdfName: "Panduan_Manajemen_Referensi_Zotero_Mendeley_240511136.pdf",
-    pdfSize: 730877,
-    pdfUrl: "assets/pdfs/Panduan_Manajemen_Referensi_Zotero_Mendeley_240511136.pdf",
+    pdfName: "Pertemuan_1_Panduan_Manajemen_Referensi_Zotero_Mendeley_240511136.pdf",
+    pdfSize: 779381,
+    pdfUrl: "assets/pdfs/Pertemuan_1_Panduan_Manajemen_Referensi_Zotero_Mendeley_240511136.pdf",
     driveLink: "https://github.com/fatihatulikrimah41-lgtm/Portal-akademik_Fatihatul-ikrimah",
   };
 
@@ -82,9 +82,9 @@
     desc: "Modul Pembelajaran ADPL Pertemuan 1: Panduan manajemen referensi akademik menggunakan Zotero, Mendeley, Google Scholar, penyisipan sitasi & daftar pustaka otomatis di Microsoft Word, serta version control GitHub.",
     link: "https://github.com/fatihatulikrimah41-lgtm/Portal-akademik_Fatihatul-ikrimah",
     pdfId: "",
-    pdfName: "Panduan_Manajemen_Referensi_Zotero_Mendeley_240511136.pdf",
-    pdfSize: 731222,
-    pdfUrl: "assets/pdfs/Panduan_Manajemen_Referensi_Zotero_Mendeley_240511136.pdf",
+    pdfName: "Pertemuan_1_Panduan_Manajemen_Referensi_Zotero_Mendeley_240511136.pdf",
+    pdfSize: 779381,
+    pdfUrl: "assets/pdfs/Pertemuan_1_Panduan_Manajemen_Referensi_Zotero_Mendeley_240511136.pdf",
   };
 
   const ADPL_MODUL_P2 = {
@@ -401,14 +401,22 @@
         db.tasks.push({ ...def });
         changed = true;
       } else {
-        if (
-          def.id === "zotero-mendeley-adpl" &&
-          (existing.title === "Panduan Manajemen Referensi: Zotero & Mendeley" || !existing.pertemuan)
-        ) {
-          existing.title = def.title;
-          existing.desc = def.desc;
-          existing.pertemuan = 1;
-          changed = true;
+        if (def.id === "zotero-mendeley-adpl") {
+          if (!existing.title || !existing.title.includes("Pertemuan 1")) {
+            existing.title = def.title;
+            existing.desc = def.desc;
+            changed = true;
+          }
+          if (!existing.pertemuan) {
+            existing.pertemuan = 1;
+            changed = true;
+          }
+          if (!existing.pdfId && !existing.pdfRemoved && existing.pdfUrl !== def.pdfUrl) {
+            existing.pdfName = def.pdfName;
+            existing.pdfSize = def.pdfSize;
+            existing.pdfUrl = def.pdfUrl;
+            changed = true;
+          }
         }
         if (!existing.pdfId && !existing.pdfRemoved) {
           if (!existing.pdfName) {
@@ -463,13 +471,18 @@
         db.materi.push({ ...def });
         changed = true;
       } else {
-        if (
-          def.id === "materi-zotero-mendeley-adpl" &&
-          existing.title === "Panduan Manajemen Referensi: Zotero & Mendeley"
-        ) {
-          existing.title = def.title;
-          existing.desc = def.desc;
-          changed = true;
+        if (def.id === "materi-zotero-mendeley-adpl") {
+          if (!existing.title || !existing.title.includes("Pertemuan 1")) {
+            existing.title = def.title;
+            existing.desc = def.desc;
+            changed = true;
+          }
+          if (!existing.pdfId && !existing.pdfRemoved && existing.pdfUrl !== def.pdfUrl) {
+            existing.pdfName = def.pdfName;
+            existing.pdfSize = def.pdfSize;
+            existing.pdfUrl = def.pdfUrl;
+            changed = true;
+          }
         }
         if (!existing.pdfId && !existing.pdfRemoved) {
           if (!existing.pdfName) {
