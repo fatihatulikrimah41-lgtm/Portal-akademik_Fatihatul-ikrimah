@@ -1,4 +1,4 @@
-/* Portal Akademik - Fatihatul Ikrimah (v12 - Consistent Cross-Device Default Data) */
+/* Portal Akademik - Fatihatul Ikrimah (Updated: Proposal Website 1 & Website 2 C-SIRS + PDF Preview & Upload) */
 (function () {
   const K = {
     users: "portalAkademik.v12.users",
@@ -8,6 +8,50 @@
   const DEFAULT_DRIVE_LINK =
     "https://drive.google.com/drive/folders/1AralCU0Or88y3FkNgjsDD2ta9tYtxqRI?usp=sharing";
   const DEFAULT_PDF_NAME = "240511136_Fatihatul ikrimah_TI24D_QUIZ.pdf";
+
+  const PROPOSAL_WEB1 = {
+    id: "proposal-web1-adpl",
+    courseId: "adpl",
+    title: "Proposal Pengembangan Sistem (Website 1) - Portal Akademik Mahasiswa",
+    desc: "Dokumentasi & Proposal Pengembangan Sistem Portal Akademik Mahasiswa berbasis Single Page Application (SPA) dengan pendekatan Lightweight Front-End (HTML5, Tailwind CSS Glassmorphism, Vanilla JavaScript ES6) pada mata kuliah Analisis & Desain Perangkat Lunak (ADPL).",
+    due: "2026-11-28",
+    done: true,
+    pdfId: "",
+    pdfName: "Proposal_Website_1_Portal_Akademik_240511136.pdf",
+    pdfSize: 1430248,
+    pdfUrl: "assets/pdfs/Proposal_Website_1_Portal_Akademik_240511136.pdf",
+    driveLink: "https://github.com/fatihatulikrimah41-lgtm/Portal-akademik_Fatihatul-ikrimah",
+  };
+
+  const PROPOSAL_WEB2 = {
+    id: "proposal-web2-csirs-adpl",
+    courseId: "adpl",
+    title: "Proposal Pengembangan Sistem (Website 2) - C-SIRS (Cyber Security)",
+    desc: "Dokumentasi & Proposal Pengembangan Project System bertema Cyber Security: C-SIRS (Cyber Security Incident Response System) berbasis SPA dengan desain Synthwave/Retro-Cyberpunk untuk monitoring, triase tingkat bahaya, dan investigasi insiden siber.",
+    due: "2026-11-28",
+    done: true,
+    pdfId: "",
+    pdfName: "Proposal_Website_2_CSIRS_Cyber_Security_240511136.pdf",
+    pdfSize: 2081059,
+    pdfUrl: "assets/pdfs/Proposal_Website_2_CSIRS_Cyber_Security_240511136.pdf",
+    driveLink: "https://private-c-sirs-1.onrender.com",
+  };
+
+  const QUIZ_DEFAULT = {
+    id: "quiz-adpl-default",
+    courseId: "adpl",
+    title: "QUIZ",
+    desc: "Soal Quiz: 1. Beri judul Project System Anda, kemudian jelaskan latarbelakang minimal 5 paragraph beserta citasi nya. 2. Jabarkan urgensi penelitiam Anda beserta Manfaat Penelitiam 3. Jelaskan Metode Penelitian yang digunakan. Jelaskan perbedaannya dari penelitian sebelumnya. Buatkan 5 kajian reference sebelumnya ditinjau dari Metode Penelitian! 4. Uraikan tools yang digunakan! 5. Tuliskan Daftar Pustaka. Minimal 30 referensi yg digunakan",
+    due: "2026-11-16",
+    done: true,
+    pdfId: "",
+    pdfName: DEFAULT_PDF_NAME,
+    pdfSize: 0,
+    pdfUrl: DEFAULT_DRIVE_LINK,
+    driveLink: DEFAULT_DRIVE_LINK,
+  };
+
+  const MANDATORY_DEFAULT_TASKS = [PROPOSAL_WEB1, PROPOSAL_WEB2, QUIZ_DEFAULT];
 
   const $ = (id) => document.getElementById(id);
   const esc = (s) =>
@@ -20,7 +64,7 @@
           ">": "&gt;",
           '"': "&quot;",
           "'": "&#39;",
-        })[c],
+        })[c]
     );
   const uid = () => Math.random().toString(36).slice(2, 9);
   const read = (k, d) => {
@@ -35,6 +79,112 @@
       localStorage.setItem(k, JSON.stringify(v));
     } catch (e) {}
   };
+  const fmtSize = (bytes) => {
+    const n = Number(bytes);
+    if (!n || isNaN(n)) return "";
+    if (n < 1024) return n + " B";
+    if (n < 1048576) return (n / 1024).toFixed(1) + " KB";
+    return (n / 1048576).toFixed(2) + " MB";
+  };
+  const isLocalAssetPath = (url) =>
+    /^(assets\/|\.\/assets\/)/i.test(String(url || "").trim());
+  const normalizeUrl = (url) => {
+    const s = String(url || "").trim();
+    if (!s) return "";
+    if (isLocalAssetPath(s)) return s.replace(/^\.\//, "");
+    if (/^https?:\/\//i.test(s)) return s;
+    return "https://" + s;
+  };
+
+  // Penyimpanan file PDF lokal menggunakan IndexedDB (mendukung file besar & persisten antar refresh)
+  const PdfStore = (() => {
+    const DB_NAME = "portalAkademik.files.v1";
+    const STORE = "pdfs";
+    const memFallback = new Map();
+
+    function openDb() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error("IndexedDB tidak tersedia"));
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const idb = e.target.result;
+          if (!idb.objectStoreNames.contains(STORE)) {
+            idb.createObjectStore(STORE, { keyPath: "id" });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveFile(file) {
+      const id = "pdf_" + Date.now().toString(36) + "_" + uid();
+      const buffer = await file.arrayBuffer();
+      const record = {
+        id,
+        name: file.name,
+        size: file.size,
+        type: file.type || "application/pdf",
+        buffer,
+        savedAt: Date.now(),
+      };
+      try {
+        const idb = await openDb();
+        await new Promise((resolve, reject) => {
+          const tx = idb.transaction(STORE, "readwrite");
+          tx.objectStore(STORE).put(record);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+        idb.close();
+      } catch (e) {
+        memFallback.set(id, record);
+      }
+      return { pdfId: id, pdfName: file.name, pdfSize: file.size };
+    }
+
+    async function getFile(id) {
+      if (!id) return null;
+      let rec = memFallback.get(id) || null;
+      if (!rec) {
+        try {
+          const idb = await openDb();
+          rec = await new Promise((resolve, reject) => {
+            const tx = idb.transaction(STORE, "readonly");
+            const req = tx.objectStore(STORE).get(id);
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => reject(req.error);
+          });
+          idb.close();
+        } catch (e) {
+          rec = null;
+        }
+      }
+      if (!rec) return null;
+      const blob =
+        rec.blob instanceof Blob
+          ? rec.blob
+          : new Blob([rec.buffer], { type: rec.type || "application/pdf" });
+      return { ...rec, blob };
+    }
+
+    async function deleteFile(id) {
+      if (!id) return;
+      memFallback.delete(id);
+      try {
+        const idb = await openDb();
+        await new Promise((resolve, reject) => {
+          const tx = idb.transaction(STORE, "readwrite");
+          tx.objectStore(STORE).delete(id);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+        idb.close();
+      } catch (e) {}
+    }
+
+    return { saveFile, getFile, deleteFile };
+  })();
 
   const dayOffset = (n) => {
     const d = new Date();
@@ -48,150 +198,61 @@
       String(d.getDate()).padStart(2, "0")
     );
   };
+  const daysLeft = (iso) =>
+    Math.round(
+      (new Date(iso + "T00:00:00") - new Date().setHours(0, 0, 0, 0)) / 86400000
+    );
+  const fmtDate = (iso) => {
+    const d = new Date(iso + "T00:00:00");
+    if (isNaN(d.getTime())) return iso || "-";
+    return d.toLocaleDateString("id-ID", {
+      weekday: "short",
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    });
+  };
 
   function seed() {
     const courses = [
-      {
-        id: "imk",
-        name: "Interaksi Manusia & Komputer",
-        kelas: "TI25D",
-        dosen: "Muhamad Imam",
-        nidn: "0412068907",
-        sks: 3,
-        hari: "Senin",
-        jam: "11:30 - 13:00",
-        ruang: "D 403",
-        peserta: 30,
-      },
-      {
-        id: "adpl",
-        name: "Analisis dan Design PL",
-        kelas: "TI24D",
-        dosen: "Dian Novianti",
-        nidn: "0421117105",
-        sks: 3,
-        hari: "Senin",
-        jam: "13:00 - 15:30",
-        ruang: "D 406",
-        peserta: 29,
-      },
-      {
-        id: "pbp",
-        name: "Pemrograman Berbasis Platform",
-        kelas: "TI24D",
-        dosen: "Dr. Sugiyanto, M.Kom.",
-        nidn: "0404067905",
-        sks: 3,
-        hari: "Senin",
-        jam: "10:00 - 12:30",
-        ruang: "D 406",
-        peserta: 29,
-      },
-      {
-        id: "tti",
-        name: "Tata Tulis Ilmiah (Metodologi Penelitian)",
-        kelas: "TI24D",
-        dosen: "Harry Gunawan",
-        nidn: "0408118304",
-        sks: 2,
-        hari: "Selasa",
-        jam: "09:10 - 11:40",
-        ruang: "D 406",
-        peserta: 30,
-      },
-      {
-        id: "mpti",
-        name: "Manajemen Proyek Teknologi Informasi",
-        kelas: "TI24D",
-        dosen: "Gunadi Dwi Hantoro",
-        nidn: "715775065113011",
-        sks: 3,
-        hari: "Senin",
-        jam: "07:30 - 10:00",
-        ruang: "D 406",
-        peserta: 29,
-      },
-      {
-        id: "aik4",
-        name: "AIK 4 (Islam dan Ilmu Pengetahuan)",
-        kelas: "TI24D",
-        dosen: "Masdum Mustaqwa",
-        nidn: "0242761662131163",
-        sks: 2,
-        hari: "Kamis",
-        jam: "10:00 - 11:40",
-        ruang: "D 405",
-        peserta: 26,
-      },
-      {
-        id: "aicp",
-        name: "AI Computing Platform",
-        kelas: "24K2B",
-        dosen: "Freddy Wicaksono",
-        nidn: "0402057307",
-        sks: 3,
-        hari: "Rabu",
-        jam: "18:00 - 22:00",
-        ruang: "C 303",
-        peserta: 31,
-      },
-      {
-        id: "arvr",
-        name: "Teknologi AR/VR",
-        kelas: "24K2B",
-        dosen: "Muhamad Imam",
-        nidn: "0412068907",
-        sks: 3,
-        hari: "Selasa",
-        jam: "13:00 - 15:30",
-        ruang: "D 406",
-        peserta: 31,
-      },
+      { id: "imk", name: "Interaksi Manusia & Komputer", kelas: "TI25D", dosen: "Muhamad Imam", nidn: "0412068907", sks: 3, hari: "Senin", jam: "11:30 - 13:00", ruang: "D 403", peserta: 30 },
+      { id: "adpl", name: "Analisis dan Design PL", kelas: "TI24D", dosen: "Dian Novianti", nidn: "0421117105", sks: 3, hari: "Senin", jam: "13:00 - 15:30", ruang: "D 406", peserta: 29 },
+      { id: "pbp", name: "Pemrograman Berbasis Platform", kelas: "TI24D", dosen: "Dr. Sugiyanto, M.Kom.", nidn: "0404067905", sks: 3, hari: "Senin", jam: "10:00 - 12:30", ruang: "D 406", peserta: 29 },
+      { id: "tti", name: "Tata Tulis Ilmiah (Metodologi Penelitian)", kelas: "TI24D", dosen: "Harry Gunawan", nidn: "0408118304", sks: 2, hari: "Selasa", jam: "09:10 - 11:40", ruang: "D 406", peserta: 30 },
+      { id: "mpti", name: "Manajemen Proyek Teknologi Informasi", kelas: "TI24D", dosen: "Gunadi Dwi Hantoro", nidn: "715775065113011", sks: 3, hari: "Senin", jam: "07:30 - 10:00", ruang: "D 406", peserta: 29 },
+      { id: "aik4", name: "AIK 4 (Islam dan Ilmu Pengetahuan)", kelas: "TI24D", dosen: "Masdum Mustaqwa", nidn: "0242761662131163", sks: 2, hari: "Kamis", jam: "10:00 - 11:40", ruang: "D 405", peserta: 26 },
+      { id: "aicp", name: "AI Computing Platform", kelas: "24K2B", dosen: "Freddy Wicaksono", nidn: "0402057307", sks: 3, hari: "Rabu", jam: "18:00 - 22:00", ruang: "C 303", peserta: 31 },
+      { id: "arvr", name: "Teknologi AR/VR", kelas: "24K2B", dosen: "Muhamad Imam", nidn: "0412068907", sks: 3, hari: "Selasa", jam: "13:00 - 15:30", ruang: "D 406", peserta: 31 },
     ];
     const t = (courseId, title, desc, d, done, extra = {}) => ({
-      id: uid(),
+      id: extra.id || uid(),
       courseId,
       title,
       desc,
       due: extra.due || dayOffset(d),
       done: !!done,
+      pdfId: extra.pdfId || "",
       pdfName: extra.pdfName || "",
+      pdfSize: extra.pdfSize || 0,
       pdfUrl: extra.pdfUrl || "",
       driveLink: extra.driveLink || "",
     });
     const tasks = [
-      t(
-        "adpl",
-        "Diagram Use Case Sistem Perpustakaan",
-        "Buat use case diagram lengkap dengan aktor, use case, dan relasi.",
-        2,
-        false,
-        { due: "2026-11-22" },
-      ),
+      { ...PROPOSAL_WEB1 },
+      { ...PROPOSAL_WEB2 },
+      t("adpl", "Diagram Use Case Sistem Perpustakaan", "Buat use case diagram lengkap dengan aktor, use case, dan relasi.", 2, false, {
+        id: "task-usecase-adpl",
+        due: "2026-11-22",
+      }),
       t("imk", "download aplikasi canva", "buat kelompok", 3, false, {
+        id: "task-canva-imk",
         due: "2026-11-23",
       }),
-      t(
-        "adpl",
-        "QUIZ",
-        "Soal Quiz: 1. Beri judul Project System Anda, kemudian jelaskan latarbelakang minimal 5 paragraph beserta citasi nya. 2. Jabarkan urgensi penelitiam Anda beserta Manfaat Penelitiam 3. Jelaskan Metode Penelitian yang digunakan. Jelaskan perbedaannya dari penelitian sebelumnya. Buatkan 5 kajian reference sebelumnya ditinjau dari Metode Penelitian! 4. Uraikan tools yang digunakan! 5. Tuliskan Daftar Pustaka. Minimal 30 referensi yg digunakan",
-        -4,
-        true,
-        {
-          due: "2026-11-16",
-          pdfName: DEFAULT_PDF_NAME,
-          pdfUrl: DEFAULT_DRIVE_LINK,
-          driveLink: DEFAULT_DRIVE_LINK,
-        },
-      ),
-      t(
-        "adpl",
-        "Studi Kasus & Identifikasi Kebutuhan Sistem",
-        "Pilih satu studi kasus lalu identifikasi stakeholder, masalah, dan kebutuhan awal.",
-        -1,
-        true,
-        { due: "2026-11-19" },
-      ),
+      { ...QUIZ_DEFAULT },
+      t("adpl", "Studi Kasus & Identifikasi Kebutuhan Sistem", "Pilih satu studi kasus lalu identifikasi stakeholder, masalah, dan kebutuhan awal.", -1, true, {
+        id: "task-studikasus-adpl",
+        due: "2026-11-19",
+      }),
     ];
     const m = (courseId, pertemuan, title, desc) => ({
       id: uid(),
@@ -200,106 +261,70 @@
       title,
       desc,
       link: "",
+      pdfId: "",
+      pdfName: "",
+      pdfSize: 0,
+      pdfUrl: "",
     });
     const materi = [
-      m(
-        "adpl",
-        1,
-        "Pengantar Analisis dan Desain Perangkat Lunak",
-        "SDLC, peran analis sistem, dan perbedaan analisis dengan desain.",
-      ),
-      m(
-        "adpl",
-        2,
-        "Pemodelan dengan UML",
-        "Use case, activity, class, dan sequence diagram beserta notasinya.",
-      ),
-      m(
-        "imk",
-        1,
-        "Prinsip Dasar Interaksi Manusia & Komputer",
-        "Konsep usability, user experience, dan sejarah singkat IMK.",
-      ),
-      m(
-        "imk",
-        2,
-        "10 Heuristik Nielsen",
-        "Sepuluh prinsip evaluasi antarmuka beserta contoh pelanggarannya.",
-      ),
-      m(
-        "pbp",
-        1,
-        "Konsep Platform & Framework",
-        "Perbedaan platform web, mobile, dan desktop serta pemilihan framework.",
-      ),
-      m(
-        "pbp",
-        2,
-        "Arsitektur MVC",
-        "Pemisahan model, view, dan controller dalam aplikasi web.",
-      ),
-      m(
-        "tti",
-        1,
-        "Dasar Penulisan Ilmiah",
-        "Struktur karya tulis ilmiah, kaidah bahasa, dan etika kutipan.",
-      ),
-      m(
-        "tti",
-        2,
-        "Metode Penelitian Kuantitatif & Kualitatif",
-        "Perbedaan pendekatan, instrumen, dan teknik analisis data.",
-      ),
-      m(
-        "mpti",
-        1,
-        "Siklus Hidup Proyek TI",
-        "Fase inisiasi, perencanaan, eksekusi, pemantauan, dan penutupan proyek.",
-      ),
-      m(
-        "mpti",
-        2,
-        "Manajemen Ruang Lingkup & Waktu",
-        "Penyusunan WBS, estimasi durasi, dan penjadwalan proyek.",
-      ),
-      m(
-        "aik4",
-        1,
-        "Islam dan Ilmu Pengetahuan",
-        "Pandangan Islam tentang ilmu dan hubungan antara akal dan wahyu.",
-      ),
-      m(
-        "aik4",
-        2,
-        "Etika dan Tanggung Jawab Ilmuwan",
-        "Nilai amanah dan tanggung jawab dalam pengembangan teknologi.",
-      ),
-      m(
-        "aicp",
-        1,
-        "Pengenalan Platform Komputasi AI",
-        "Ekosistem GPU, cloud, dan framework untuk pengembangan AI.",
-      ),
-      m(
-        "aicp",
-        2,
-        "Pipeline Machine Learning",
-        "Dari pengumpulan data, pelatihan, evaluasi, hingga deployment model.",
-      ),
-      m(
-        "arvr",
-        1,
-        "Dasar Teknologi AR dan VR",
-        "Perbedaan AR, VR, dan MR serta komponen perangkat kerasnya.",
-      ),
-      m(
-        "arvr",
-        2,
-        "Pengembangan AR dengan Unity",
-        "Tracking, plane detection, dan penempatan objek 3D.",
-      ),
+      m("adpl", 1, "Pengantar Analisis dan Desain Perangkat Lunak", "SDLC, peran analis sistem, dan perbedaan analisis dengan desain."),
+      m("adpl", 2, "Pemodelan dengan UML", "Use case, activity, class, dan sequence diagram beserta notasinya."),
+      m("imk", 1, "Prinsip Dasar Interaksi Manusia & Komputer", "Konsep usability, user experience, dan sejarah singkat IMK."),
+      m("imk", 2, "10 Heuristik Nielsen", "Sepuluh prinsip evaluasi antarmuka beserta contoh pelanggarannya."),
+      m("pbp", 1, "Konsep Platform & Framework", "Perbedaan platform web, mobile, dan desktop serta pemilihan framework."),
+      m("pbp", 2, "Arsitektur MVC", "Pemisahan model, view, dan controller dalam aplikasi web."),
+      m("tti", 1, "Dasar Penulisan Ilmiah", "Struktur karya tulis ilmiah, kaidah bahasa, dan etika kutipan."),
+      m("tti", 2, "Metode Penelitian Kuantitatif & Kualitatif", "Perbedaan pendekatan, instrumen, dan teknik analisis data."),
+      m("mpti", 1, "Siklus Hidup Proyek TI", "Fase inisiasi, perencanaan, eksekusi, pemantauan, dan penutupan proyek."),
+      m("mpti", 2, "Manajemen Ruang Lingkup & Waktu", "Penyusunan WBS, estimasi durasi, dan penjadwalan proyek."),
+      m("aik4", 1, "Islam dan Ilmu Pengetahuan", "Pandangan Islam tentang ilmu dan hubungan antara akal dan wahyu."),
+      m("aik4", 2, "Etika dan Tanggung Jawab Ilmuwan", "Nilai amanah dan tanggung jawab dalam pengembangan teknologi."),
+      m("aicp", 1, "Pengenalan Platform Komputasi AI", "Ekosistem GPU, cloud, dan framework untuk pengembangan AI."),
+      m("aicp", 2, "Pipeline Machine Learning", "Dari pengumpulan data, pelatihan, evaluasi, hingga deployment model."),
+      m("arvr", 1, "Dasar Teknologi AR dan VR", "Perbedaan AR, VR, dan MR serta komponen perangkat kerasnya."),
+      m("arvr", 2, "Pengembangan AR dengan Unity", "Tracking, plane detection, dan penempatan objek 3D."),
     ];
-    return { courses, tasks, materi };
+    return { courses, tasks, materi, deletedDefaultIds: [] };
+  }
+
+  function ensureDefaultTasksInDb() {
+    if (!db || !Array.isArray(db.tasks)) return false;
+    if (!Array.isArray(db.deletedDefaultIds)) db.deletedDefaultIds = [];
+    let changed = false;
+
+    for (const def of MANDATORY_DEFAULT_TASKS) {
+      if (db.deletedDefaultIds.includes(def.id)) continue;
+      let existing = db.tasks.find(
+        (t) => t.id === def.id || (def.id === "quiz-adpl-default" && t.title === "QUIZ")
+      );
+      if (!existing) {
+        db.tasks.push({ ...def });
+        changed = true;
+      } else if (!existing.pdfId && !existing.pdfRemoved) {
+        if (!existing.pdfName) {
+          existing.pdfName = def.pdfName;
+          changed = true;
+        }
+        if (!existing.pdfSize && def.pdfSize) {
+          existing.pdfSize = def.pdfSize;
+          changed = true;
+        }
+        if (!existing.pdfUrl || (def.id === "quiz-adpl-default" && existing.pdfUrl.startsWith("./"))) {
+          existing.pdfUrl = def.pdfUrl;
+          changed = true;
+        }
+        if (!existing.driveLink && !existing.driveRemoved) {
+          existing.driveLink = def.driveLink;
+          changed = true;
+        }
+      }
+    }
+    return changed;
+  }
+
+  function save() {
+    ensureDefaultTasksInDb();
+    write(K.data, db);
   }
 
   let db = read(K.data, null);
@@ -312,71 +337,37 @@
   ) {
     db = seed();
     save();
-  }
-
-  function ensureQuizInDb() {
-    if (!db || !Array.isArray(db.tasks)) return;
-    let q = db.tasks.find((t) => t.title === "QUIZ");
-    if (!q) {
-      db.tasks.push({
-        id: "quiz-adpl-default",
-        courseId: "adpl",
-        title: "QUIZ",
-        desc: "Soal Quiz: 1. Beri judul Project System Anda, kemudian jelaskan latarbelakang minimal 5 paragraph beserta citasi nya. 2. Jabarkan urgensi penelitiam Anda beserta Manfaat Penelitiam 3. Jelaskan Metode Penelitian yang digunakan. Jelaskan perbedaannya dari penelitian sebelumnya. Buatkan 5 kajian reference sebelumnya ditinjau dari Metode Penelitian! 4. Uraikan tools yang digunakan! 5. Tuliskan Daftar Pustaka. Minimal 30 referensi yg digunakan",
-        due: "2026-11-16",
-        done: true,
-        pdfName: DEFAULT_PDF_NAME,
-        pdfUrl: DEFAULT_DRIVE_LINK,
-        driveLink: DEFAULT_DRIVE_LINK,
-      });
-    } else {
-      if (!q.pdfName) q.pdfName = DEFAULT_PDF_NAME;
-      if (!q.pdfUrl || q.pdfUrl.startsWith("./")) q.pdfUrl = DEFAULT_DRIVE_LINK;
-      if (!q.driveLink) q.driveLink = DEFAULT_DRIVE_LINK;
-    }
-  }
-  ensureQuizInDb();
-
-  function save() {
-    ensureQuizInDb();
+  } else if (ensureDefaultTasksInDb()) {
     write(K.data, db);
   }
 
   const course = (id) => db.courses.find((c) => c.id === id);
   const courseName = (id) => (course(id) ? course(id).name : "-");
 
-  function openOv(el) {
-    el.classList.remove("hidden");
-    el.classList.add("flex");
-    requestAnimationFrame(() => {
-      el.classList.remove("opacity-0");
-      el.classList.add("opacity-100");
-      const box = el.firstElementChild;
-      if (box) {
-        box.classList.remove("scale-95");
-        box.classList.add("scale-100");
-      }
-    });
-  }
+  let activePreviewBlobUrl = null;
   window.closeOv = function (el) {
-    el.classList.remove("opacity-100");
-    el.classList.add("opacity-0");
-    const box = el.firstElementChild;
-    if (box) {
-      box.classList.remove("scale-100");
-      box.classList.add("scale-95");
-    }
-    setTimeout(() => {
-      el.classList.add("hidden");
-      el.classList.remove("flex");
-    }, 300);
+    el.classList.remove("flex", "opacity-100");
+    el.classList.add("hidden");
   };
+  function openOv(el) {
+    el.classList.remove("hidden", "opacity-0");
+    el.classList.add("flex", "opacity-100");
+  }
   function showModal(title, body) {
     $("modalTitle").textContent = title;
     $("modalBody").textContent = body;
     openOv($("customModal"));
   }
   window.closeModal = () => window.closeOv($("customModal"));
+  window.closeFilePreviewModal = () => {
+    window.closeOv($("filePreviewModal"));
+    $("previewContainer").innerHTML = "";
+    if (activePreviewBlobUrl) {
+      URL.revokeObjectURL(activePreviewBlobUrl);
+      activePreviewBlobUrl = null;
+    }
+  };
+
   function confirmDel(title, body, fn) {
     $("confirmTitle").textContent = title;
     $("confirmBody").textContent = body;
@@ -387,148 +378,480 @@
     openOv($("confirmModal"));
   }
 
+  function getItemByKind(kind, id) {
+    return kind === "materi"
+      ? db.materi.find((m) => m.id === id)
+      : db.tasks.find((t) => t.id === id);
+  }
+
+  function renderPdfBlock(kind, item) {
+    if (!item.pdfName) return "";
+    const sizeLabel = item.pdfSize
+      ? fmtSize(item.pdfSize)
+      : item.pdfId
+        ? "PDF tersimpan"
+        : item.pdfName === DEFAULT_PDF_NAME
+          ? "2.6 MB"
+          : "PDF";
+    return `<div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 bg-pink-50/90 px-3 py-2 rounded-xl border border-pink-100 mt-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <i class="fas fa-file-pdf text-rose-500 text-base shrink-0"></i>
+        <div class="min-w-0">
+          <p class="text-xs font-semibold text-gray-800 truncate" title="${esc(item.pdfName)}">${esc(item.pdfName)}</p>
+          <p class="text-[11px] text-gray-500">${esc(sizeLabel)}</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="previewPdf('${kind}','${item.id}')" class="px-2.5 py-1 bg-white border border-pink-200 text-primary hover:bg-primary hover:text-white rounded-lg text-xs font-semibold transition">
+          <i class="fas fa-eye mr-0.5"></i> Lihat
+        </button>
+        <button type="button" onclick="downloadPdf('${kind}','${item.id}')" class="px-2.5 py-1 bg-primary text-white hover:bg-pink-600 rounded-lg text-xs font-semibold transition" title="Unduh / Buka PDF">
+          <i class="fas fa-download"></i>
+        </button>
+        <button type="button" onclick="removeItemPdf('${kind}','${item.id}')" class="px-2 py-1 bg-red-50 text-red-500 hover:bg-red-500 hover:text-white rounded-lg text-xs transition" title="Hapus PDF">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+    </div>`;
+  }
+
+  function renderLinkBlock(kind, item, rawUrl) {
+    const href = normalizeUrl(rawUrl);
+    if (!href) return "";
+    const isDrive = /drive\.google\.com/i.test(href);
+    const isGithub = /github\.com/i.test(href);
+    const iconCls = isDrive
+      ? "fab fa-google-drive text-emerald-600"
+      : isGithub
+        ? "fab fa-github text-gray-800"
+        : "fas fa-link text-primary";
+    const linkTitle = isDrive
+      ? "Google Drive - Folder Tugas & PDF"
+      : isGithub
+        ? "Repositori GitHub Proyek"
+        : "Link Tautan Proyek";
+    return `<div class="flex items-center justify-between gap-2 bg-rose-50/80 px-3 py-2 rounded-xl border border-pink-100 mt-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <i class="${iconCls} text-sm shrink-0"></i>
+        <div class="min-w-0">
+          <p class="text-xs font-semibold text-gray-800 truncate">${esc(linkTitle)}</p>
+          <p class="text-[10px] text-gray-500 truncate" title="${esc(href)}">${esc(href)}</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <a href="${esc(href)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 bg-white border border-pink-200 text-primary hover:bg-primary hover:text-white rounded-lg text-xs font-semibold transition inline-flex items-center gap-1">
+          <span>Buka</span> <i class="fas fa-external-link-alt text-[10px]"></i>
+        </a>
+        <button type="button" onclick="removeItemLink('${kind}','${item.id}')" class="px-2 py-1 bg-red-50 text-red-500 hover:bg-red-500 hover:text-white rounded-lg text-xs transition" title="Hapus Tautan">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+    </div>`;
+  }
+
+  async function renderPdfBytesIntoContainer(rawBytes, container) {
+    if (!window.pdfjsLib) throw new Error("PDF.js tidak tersedia");
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    const pdf = await pdfjsLib.getDocument({ data: rawBytes }).promise;
+    container.innerHTML = "";
+    const maxW = Math.min(container.clientWidth - 32 || 760, 820);
+    for (let p = 1; p <= pdf.numPages; p++) {
+      const page = await pdf.getPage(p);
+      const baseVp = page.getViewport({ scale: 1 });
+      const scale = Math.max(0.8, Math.min(1.6, maxW / baseVp.width));
+      const viewport = page.getViewport({ scale });
+      const wrap = document.createElement("div");
+      wrap.className = "bg-white rounded-lg shadow-md overflow-hidden flex flex-col items-center";
+      const canvas = document.createElement("canvas");
+      canvas.width = viewport.width;
+      canvas.height = viewport.height;
+      canvas.className = "max-w-full h-auto block";
+      const ctx = canvas.getContext("2d");
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      wrap.appendChild(canvas);
+      const cap = document.createElement("div");
+      cap.className = "w-full text-center text-[11px] text-gray-400 py-1 bg-gray-50 border-t";
+      cap.textContent = `Halaman ${p} dari ${pdf.numPages}`;
+      wrap.appendChild(cap);
+      container.appendChild(wrap);
+    }
+  }
+
+  window.previewPdf = async function (kind, id) {
+    const item = getItemByKind(kind, id);
+    if (!item) return;
+
+    // 1. Jika file disimpan secara lokal di IndexedDB
+    if (item.pdfId) {
+      const rec = await PdfStore.getFile(item.pdfId);
+      if (!rec) {
+        showModal(
+          "File PDF Tidak Ditemukan",
+          "File PDF tersimpan di browser perangkat sebelumnya atau sudah terhapus. Silakan unggah ulang file PDF melalui tombol Ubah."
+        );
+        return;
+      }
+      if (activePreviewBlobUrl) URL.revokeObjectURL(activePreviewBlobUrl);
+      activePreviewBlobUrl = URL.createObjectURL(rec.blob);
+      const fileName = item.pdfName || rec.name || "dokumen.pdf";
+
+      $("previewFileName").textContent = fileName;
+      const dlBtn = $("previewDownloadBtn");
+      const tabBtn = $("previewNewTabBtn");
+      dlBtn.classList.remove("hidden");
+      dlBtn.classList.add("inline-flex");
+      dlBtn.onclick = () => triggerBlobDownload(rec.blob, fileName);
+      tabBtn.classList.remove("hidden");
+      tabBtn.classList.add("inline-flex");
+      tabBtn.href = activePreviewBlobUrl;
+
+      const container = $("previewContainer");
+      container.innerHTML = `<div class="flex flex-col items-center justify-center py-12 text-gray-600 gap-2">
+        <i class="fas fa-spinner fa-spin text-2xl text-primary"></i>
+        <p class="text-sm font-medium">Memuat pratinjau PDF...</p>
+      </div>`;
+      openOv($("filePreviewModal"));
+
+      try {
+        const rawBytes = rec.buffer
+          ? new Uint8Array(rec.buffer.slice(0))
+          : new Uint8Array(await rec.blob.arrayBuffer());
+        await renderPdfBytesIntoContainer(rawBytes, container);
+        return;
+      } catch (err) {
+        container.innerHTML = `<iframe src="${activePreviewBlobUrl}" class="w-full h-full min-h-[72vh] rounded-xl bg-white border border-gray-200" title="${esc(fileName)}"></iframe>`;
+        return;
+      }
+    }
+
+    // 2. Jika file merupakan aset PDF di dalam repositori (assets/pdfs/...)
+    if (item.pdfUrl && isLocalAssetPath(item.pdfUrl)) {
+      const assetPath = item.pdfUrl.replace(/^\.\//, "");
+      const fileName = item.pdfName || assetPath.split("/").pop() || "dokumen.pdf";
+
+      $("previewFileName").textContent = fileName;
+      const dlBtn = $("previewDownloadBtn");
+      const tabBtn = $("previewNewTabBtn");
+      dlBtn.classList.remove("hidden");
+      dlBtn.classList.add("inline-flex");
+      dlBtn.onclick = () => triggerUrlDownload(assetPath, fileName);
+      tabBtn.classList.remove("hidden");
+      tabBtn.classList.add("inline-flex");
+      tabBtn.href = assetPath;
+
+      const container = $("previewContainer");
+      container.innerHTML = `<div class="flex flex-col items-center justify-center py-12 text-gray-600 gap-2">
+        <i class="fas fa-spinner fa-spin text-2xl text-primary"></i>
+        <p class="text-sm font-medium">Memuat dokumen proposal PDF...</p>
+      </div>`;
+      openOv($("filePreviewModal"));
+
+      try {
+        const resp = await fetch(assetPath);
+        if (!resp.ok) throw new Error("Gagal memuat PDF");
+        const buf = await resp.arrayBuffer();
+        await renderPdfBytesIntoContainer(new Uint8Array(buf), container);
+        return;
+      } catch (err) {
+        container.innerHTML = `<iframe src="${esc(assetPath)}" class="w-full h-full min-h-[72vh] rounded-xl bg-white border border-gray-200" title="${esc(fileName)}"></iframe>`;
+        return;
+      }
+    }
+
+    // 3. Jika PDF berupa tautan eksternal (seperti data bawaan QUIZ Google Drive)
+    const extHref = item.pdfUrl
+      ? normalizeUrl(item.pdfUrl)
+      : normalizeUrl(item.driveLink || item.link);
+    if (extHref) {
+      window.open(extHref, "_blank", "noopener,noreferrer");
+    } else {
+      showModal("PDF Tidak Tersedia", "File PDF belum diunggah atau tautan tidak ditemukan.");
+    }
+  };
+
+  function triggerBlobDownload(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename || "dokumen.pdf";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+
+  function triggerUrlDownload(url, filename) {
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename || "dokumen.pdf";
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+
+  window.downloadPdf = async function (kind, id) {
+    const item = getItemByKind(kind, id);
+    if (!item) return;
+    if (item.pdfId) {
+      const rec = await PdfStore.getFile(item.pdfId);
+      if (!rec) {
+        showModal(
+          "File PDF Tidak Ditemukan",
+          "File PDF belum tersimpan di browser ini. Silakan unggah ulang melalui tombol Ubah."
+        );
+        return;
+      }
+      triggerBlobDownload(rec.blob, item.pdfName || rec.name || "dokumen.pdf");
+      return;
+    }
+    if (item.pdfUrl && isLocalAssetPath(item.pdfUrl)) {
+      const assetPath = item.pdfUrl.replace(/^\.\//, "");
+      triggerUrlDownload(assetPath, item.pdfName || "proposal.pdf");
+      return;
+    }
+    const extHref = item.pdfUrl
+      ? normalizeUrl(item.pdfUrl)
+      : normalizeUrl(item.driveLink || item.link);
+    if (extHref) window.open(extHref, "_blank", "noopener,noreferrer");
+  };
+
+  window.removeItemPdf = async function (kind, id) {
+    const item = getItemByKind(kind, id);
+    if (!item) return;
+    if (item.pdfId) await PdfStore.deleteFile(item.pdfId);
+    item.pdfId = "";
+    item.pdfName = "";
+    item.pdfSize = 0;
+    item.pdfUrl = "";
+    item.pdfRemoved = true;
+    save();
+    if (kind === "materi") renderMateri();
+    else renderTasks();
+  };
+
+  window.removeItemLink = function (kind, id) {
+    const item = getItemByKind(kind, id);
+    if (!item) return;
+    if (kind === "materi") {
+      item.link = "";
+    } else {
+      item.driveLink = "";
+      item.driveRemoved = true;
+    }
+    save();
+    if (kind === "materi") renderMateri();
+    else renderTasks();
+  };
+
   function openForm(title, fields, onSubmit) {
+    const pdfState = {};
     const html = fields
       .map((f) => {
         const v = f.value ?? "";
         let input;
-        if (f.type === "textarea")
-          input = `<textarea name="${f.name}" rows="3" class="field" ${f.required ? "required" : ""}>${esc(v)}</textarea>`;
-        else if (f.type === "select")
-          input = `<select name="${f.name}" class="field">${f.options.map((o) => `<option value="${esc(o.value)}" ${String(o.value) === String(v) ? "selected" : ""}>${esc(o.label)}</option>`).join("")}</select>`;
-        else
-          input = `<input name="${f.name}" type="${f.type || "text"}" value="${esc(v)}" class="field" ${f.required ? "required" : ""} ${f.min != null ? `min="${f.min}"` : ""}>`;
+        if (f.type === "textarea") {
+          input = `<textarea name="${f.name}" rows="3" class="field" placeholder="${esc(f.placeholder || "")}" ${f.required ? "required" : ""}>${esc(v)}</textarea>`;
+        } else if (f.type === "select") {
+          input = `<select name="${f.name}" class="field">${f.options
+            .map(
+              (o) =>
+                `<option value="${esc(o.value)}" ${String(o.value) === String(v) ? "selected" : ""}>${esc(o.label)}</option>`
+            )
+            .join("")}</select>`;
+        } else if (f.type === "pdf") {
+          pdfState[f.name] = {
+            file: null,
+            existingName: f.existingName || "",
+            existingSize: f.existingSize || 0,
+            removeExisting: false,
+          };
+          input = `<div class="space-y-2">
+            <label for="pdfInput_${f.name}" class="flex flex-col items-center justify-center gap-1.5 w-full px-4 py-4 border-2 border-dashed border-pink-300 rounded-xl bg-pink-50/60 hover:bg-pink-50 hover:border-primary transition cursor-pointer text-center">
+              <i class="fas fa-file-pdf text-rose-500 text-2xl pointer-events-none"></i>
+              <span class="text-sm font-semibold text-gray-700 pointer-events-none">Klik untuk pilih file PDF</span>
+              <span class="text-[11px] text-gray-500 pointer-events-none">Format .pdf (opsional)</span>
+              <input id="pdfInput_${f.name}" data-pdf-field="${f.name}" type="file" accept="application/pdf,.pdf" class="sr-only" />
+            </label>
+            <div id="pdfPreviewInfo_${f.name}"></div>
+          </div>`;
+        } else {
+          input = `<input name="${f.name}" type="${f.type || "text"}" value="${esc(v)}" placeholder="${esc(f.placeholder || "")}" class="field" ${f.required ? "required" : ""} ${f.min != null ? `min="${f.min}"` : ""}>`;
+        }
         return `<div><label class="label">${esc(f.label)}</label>${input}</div>`;
       })
       .join("");
-    $("formBox").innerHTML =
-      `<h3 class="text-xl font-bold text-gray-900 mb-4">${esc(title)}</h3>
+
+    $("formBox").innerHTML = `<h3 class="text-xl font-bold text-gray-900 mb-4">${esc(title)}</h3>
       <form id="genForm" class="space-y-3" novalidate>${html}
       <p id="formErr" class="text-sm text-red-500 hidden"></p>
       <div class="flex justify-end gap-3 pt-2">
         <button type="button" onclick="closeOv(formModal)" class="bg-white border border-gray-200 text-gray-700 font-medium py-2 px-5 rounded-lg hover:bg-gray-50 transition">Batal</button>
-        <button type="submit" class="bg-primary hover:bg-pink-600 text-white font-medium py-2 px-5 rounded-lg transition shadow-md">Simpan</button>
+        <button type="submit" id="formSubmitBtn" class="bg-primary hover:bg-pink-600 text-white font-medium py-2 px-5 rounded-lg transition shadow-md">Simpan</button>
       </div></form>`;
-    $("genForm").onsubmit = (e) => {
+
+    const renderPdfChip = (name) => {
+      const st = pdfState[name];
+      const box = $("pdfPreviewInfo_" + name);
+      if (!box || !st) return;
+      if (st.file) {
+        box.innerHTML = `<div class="flex items-center justify-between gap-2 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2 text-xs">
+          <div class="flex items-center gap-2 min-w-0">
+            <i class="fas fa-check-circle text-emerald-600 shrink-0"></i>
+            <span class="font-semibold text-gray-800 truncate" title="${esc(st.file.name)}">${esc(st.file.name)}</span>
+            <span class="text-gray-500 shrink-0">(${esc(fmtSize(st.file.size))})</span>
+          </div>
+          <button type="button" data-clear-pdf="${name}" class="text-red-500 hover:text-red-700 font-semibold shrink-0 px-1.5">Batal</button>
+        </div>`;
+      } else if (st.existingName && !st.removeExisting) {
+        const sz = st.existingSize ? ` (${fmtSize(st.existingSize)})` : "";
+        box.innerHTML = `<div class="flex items-center justify-between gap-2 bg-pink-50 border border-pink-200 rounded-xl px-3 py-2 text-xs">
+          <div class="flex items-center gap-2 min-w-0">
+            <i class="fas fa-file-pdf text-rose-500 shrink-0"></i>
+            <span class="font-semibold text-gray-700 truncate" title="${esc(st.existingName)}">Tersimpan: ${esc(st.existingName)}${esc(sz)}</span>
+          </div>
+          <button type="button" data-remove-existing-pdf="${name}" class="text-red-500 hover:text-red-700 font-semibold shrink-0 px-1.5">Hapus</button>
+        </div>`;
+      } else if (st.existingName && st.removeExisting) {
+        box.innerHTML = `<div class="flex items-center justify-between gap-2 bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-xs text-gray-500">
+          <span>File PDF lama akan dihapus saat disimpan.</span>
+          <button type="button" data-undo-remove-pdf="${name}" class="text-primary hover:underline font-semibold shrink-0">Urungkan</button>
+        </div>`;
+      } else {
+        box.innerHTML = "";
+      }
+    };
+
+    Object.keys(pdfState).forEach((name) => {
+      renderPdfChip(name);
+      const fileEl = $("pdfInput_" + name);
+      if (fileEl) {
+        fileEl.onchange = () => {
+          const file = fileEl.files && fileEl.files[0];
+          const er = $("formErr");
+          if (file) {
+            const isPdf =
+              file.type === "application/pdf" ||
+              file.name.toLowerCase().endsWith(".pdf");
+            if (!isPdf) {
+              er.textContent = "File yang dipilih harus berformat PDF (.pdf).";
+              er.classList.remove("hidden");
+              fileEl.value = "";
+              return;
+            }
+            er.classList.add("hidden");
+            pdfState[name].file = file;
+            pdfState[name].removeExisting = false;
+          } else {
+            pdfState[name].file = null;
+          }
+          renderPdfChip(name);
+        };
+      }
+    });
+
+    $("genForm").addEventListener("click", (e) => {
+      const clearBtn = e.target.closest("[data-clear-pdf]");
+      if (clearBtn) {
+        const name = clearBtn.getAttribute("data-clear-pdf");
+        pdfState[name].file = null;
+        const inp = $("pdfInput_" + name);
+        if (inp) inp.value = "";
+        renderPdfChip(name);
+        return;
+      }
+      const remBtn = e.target.closest("[data-remove-existing-pdf]");
+      if (remBtn) {
+        const name = remBtn.getAttribute("data-remove-existing-pdf");
+        pdfState[name].removeExisting = true;
+        renderPdfChip(name);
+        return;
+      }
+      const undoBtn = e.target.closest("[data-undo-remove-pdf]");
+      if (undoBtn) {
+        const name = undoBtn.getAttribute("data-undo-remove-pdf");
+        pdfState[name].removeExisting = false;
+        renderPdfChip(name);
+      }
+    });
+
+    $("genForm").onsubmit = async (e) => {
       e.preventDefault();
+      const er = $("formErr");
+      er.classList.add("hidden");
       const data = Object.fromEntries(new FormData(e.target).entries());
       const missing = fields.find(
-        (f) => f.required && !String(data[f.name] || "").trim(),
+        (f) => f.required && f.type !== "pdf" && !String(data[f.name] || "").trim()
       );
       if (missing) {
-        const er = $("formErr");
         er.textContent = `"${missing.label}" wajib diisi.`;
         er.classList.remove("hidden");
         return;
       }
-      onSubmit(data);
-      window.closeOv($("formModal"));
+      const submitBtn = $("formSubmitBtn");
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Menyimpan...";
+      }
+      try {
+        await onSubmit(data, pdfState);
+        window.closeOv($("formModal"));
+      } catch (err) {
+        er.textContent = "Gagal menyimpan data. Silakan coba lagi.";
+        er.classList.remove("hidden");
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Simpan";
+        }
+      }
     };
     openOv($("formModal"));
   }
+
   const courseOptions = () =>
     db.courses.map((c) => ({ value: c.id, label: c.name + " " + c.kelas }));
 
-  const today0 = () => {
-    const d = new Date();
-    d.setHours(0, 0, 0, 0);
-    return d;
-  };
-  const daysLeft = (iso) =>
-    Math.round((new Date(iso + "T00:00:00") - today0()) / 86400000);
-  const fmtDate = (iso) =>
-    new Date(iso + "T00:00:00").toLocaleDateString("id-ID", {
-      weekday: "short",
-      day: "numeric",
-      month: "short",
-      year: "numeric",
-    });
   function dueInfo(task) {
-    if (task.done)
-      return { text: "Selesai", cls: "bg-green-100 text-green-600" };
+    if (task.done) return { text: "Selesai", cls: "bg-green-100 text-green-600" };
     const n = daysLeft(task.due);
-    if (n < 0)
-      return { text: `Terlambat ${-n} hari`, cls: "bg-red-100 text-red-600" };
+    if (n < 0) return { text: `Terlambat ${-n} hari`, cls: "bg-red-100 text-red-600" };
     if (n === 0) return { text: "Hari ini!", cls: "bg-red-100 text-red-600" };
-    if (n <= 3)
-      return { text: `${n} hari lagi`, cls: "bg-amber-100 text-amber-600" };
+    if (n <= 3) return { text: `${n} hari lagi`, cls: "bg-amber-100 text-amber-600" };
     return { text: `${n} hari lagi`, cls: "bg-pink-100 text-primary" };
   }
 
   function renderTasks() {
-    ensureQuizInDb();
+    ensureDefaultTasksInDb();
     const list = [...db.tasks].sort(
-      (a, b) => a.done - b.done || a.due.localeCompare(b.due),
+      (a, b) =>
+        a.done - b.done ||
+        (a.done ? b.due.localeCompare(a.due) : a.due.localeCompare(b.due))
     );
     const done = db.tasks.filter((x) => x.done).length;
-    $("taskSummary").textContent =
-      `${db.tasks.length} tugas | ${done} selesai | ${db.tasks.length - done} belum selesai`;
+    $("taskSummary").textContent = `${db.tasks.length} tugas | ${done} selesai | ${db.tasks.length - done} belum selesai`;
     $("taskList").innerHTML = list.length
       ? list
           .map((x) => {
             const di = dueInfo(x);
-            const pdfHref =
-              x.pdfUrl && !x.pdfUrl.startsWith("./")
-                ? x.pdfUrl
-                : x.driveLink || DEFAULT_DRIVE_LINK;
-            const isExternalPdf = /^https?:\/\//i.test(pdfHref);
-            const pdfBlock = x.pdfName
-              ? `<div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 bg-pink-50/90 px-3 py-2 rounded-xl border border-pink-100 mt-2">
-                  <div class="flex items-center gap-2 min-w-0">
-                    <i class="fas fa-file-pdf text-rose-500 text-base shrink-0"></i>
-                    <div class="min-w-0">
-                      <p class="text-xs font-semibold text-gray-800 truncate" title="${esc(x.pdfName)}">${esc(x.pdfName)}</p>
-                      <p class="text-[11px] text-gray-500">2.6 MB</p>
-                    </div>
-                  </div>
-                  <div class="flex items-center gap-1.5 shrink-0">
-                    <a href="${esc(pdfHref)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 bg-white border border-pink-200 text-primary hover:bg-primary hover:text-white rounded-lg text-xs font-semibold transition">
-                      <i class="fas fa-eye mr-0.5"></i> Lihat
-                    </a>
-                    <a href="${esc(pdfHref)}" ${isExternalPdf ? "" : `download="${esc(x.pdfName)}"`} target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 bg-primary text-white hover:bg-pink-600 rounded-lg text-xs font-semibold transition">
-                      <i class="fas fa-download"></i>
-                    </a>
-                    <button type="button" onclick="removeTaskPdf('${x.id}')" class="px-2 py-1 bg-red-50 text-red-500 hover:bg-red-500 hover:text-white rounded-lg text-xs transition" title="Hapus PDF">
-                      <i class="fas fa-times"></i>
-                    </button>
-                  </div>
-                </div>`
-              : "";
+            const pdfBlock = renderPdfBlock("task", x);
+            const linkBlock = renderLinkBlock("task", x, x.driveLink);
 
-            const driveBlock = x.driveLink
-              ? `<div class="flex items-center justify-between gap-2 bg-rose-50/80 px-3 py-2 rounded-xl border border-pink-100 mt-2">
-                  <div class="flex items-center gap-2 min-w-0">
-                    <i class="fab fa-google-drive text-emerald-600 text-sm shrink-0"></i>
-                    <div class="min-w-0">
-                      <p class="text-xs font-semibold text-gray-800 truncate" title="${esc(x.driveLink)}">Google Drive - Folder Tugas &amp; PDF</p>
-                      <p class="text-[10px] text-gray-400 truncate">${esc(x.driveLink)}</p>
-                    </div>
-                  </div>
-                  <div class="flex items-center gap-1.5 shrink-0">
-                    <a href="${esc(x.driveLink)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 bg-white border border-pink-200 text-primary hover:bg-primary hover:text-white rounded-lg text-xs font-semibold transition inline-flex items-center gap-1">
-                      <span>Buka</span> <i class="fas fa-external-link-alt text-[10px]"></i>
-                    </a>
-                    <button type="button" onclick="removeTaskDrive('${x.id}')" class="px-2 py-1 bg-red-50 text-red-500 hover:bg-red-500 hover:text-white rounded-lg text-xs transition" title="Hapus Link">
-                      <i class="fas fa-times"></i>
-                    </button>
-                  </div>
-                </div>`
-              : "";
-
-            return `<div class="card p-5 flex flex-col ${x.done ? "opacity-90" : ""}">
+            return `<div class="card p-5 flex flex-col ${x.done ? "opacity-95" : ""}">
         <div class="flex justify-between items-start gap-2 mb-2">
           <span class="badge bg-fuchsia-100 text-fuchsia-600">${esc(courseName(x.courseId))}</span>
           <span class="badge ${di.cls}">${di.text}</span></div>
         <h3 class="font-bold text-gray-900 mb-1 ${x.done ? "line-through text-gray-500" : ""}">${esc(x.title)}</h3>
         <p class="text-sm text-gray-600 flex-grow mb-3">${esc(x.desc)}</p>
-        <p class="text-xs text-gray-500 mb-3"><i class="far fa-calendar-alt mr-1"></i>Tenggat: ${fmtDate(x.due)}</p>
+        <p class="text-xs text-gray-500 mb-3"><i class="far fa-calendar-alt mr-1"></i>Tenggat: ${esc(fmtDate(x.due))}</p>
         <div class="flex justify-between items-center">
           <button type="button" onclick="toggleTask('${x.id}')" class="text-sm font-semibold ${x.done ? "text-gray-500" : "text-primary"} hover:underline">
             <i class="fas ${x.done ? "fa-undo" : "fa-check-circle"} mr-1"></i>${x.done ? "Tandai belum" : "Tandai selesai"}</button>
           <div class="flex gap-2"><button type="button" class="icon-btn" title="Ubah" onclick="editTask('${x.id}')"><i class="fas fa-pen"></i></button>
           <button type="button" class="icon-btn danger" title="Hapus" onclick="delTask('${x.id}')"><i class="fas fa-trash"></i></button></div>
         </div>
-        ${pdfBlock || driveBlock ? `<div class="mt-3 pt-2 border-t border-pink-100">${pdfBlock}${driveBlock}</div>` : ""}
+        ${pdfBlock || linkBlock ? `<div class="mt-3 pt-2 border-t border-pink-100">${pdfBlock}${linkBlock}</div>` : ""}
         </div>`;
           })
           .join("")
@@ -537,93 +860,106 @@
   }
   window.renderTasks = renderTasks;
 
-  window.removeTaskPdf = (id) => {
-    const x = db.tasks.find((t) => t.id === id);
-    if (x) {
-      x.pdfName = "";
-      x.pdfUrl = "";
-      save();
-      renderTasks();
-    }
-  };
-  window.removeTaskDrive = (id) => {
-    const x = db.tasks.find((t) => t.id === id);
-    if (x) {
-      x.driveLink = "";
-      save();
-      renderTasks();
-    }
-  };
-
-  function renderDue() {
-    const soon = db.tasks
-      .filter((x) => !x.done && daysLeft(x.due) <= 3)
-      .sort((a, b) => a.due.localeCompare(b.due));
-    $("dueBanner").innerHTML = soon
-      .map((x) => {
-        const n = daysLeft(x.due),
-          late = n < 0;
-        return `<div class="flex items-center gap-3 rounded-xl border px-4 py-3 text-sm ${late ? "bg-red-50 border-red-200 text-red-700" : "bg-amber-50 border-amber-200 text-amber-700"}">
-        <i class="fas fa-bell"></i><span><strong>${esc(x.title)}</strong> (${esc(courseName(x.courseId))}) - ${late ? `terlambat ${-n} hari` : n === 0 ? "tenggat hari ini" : `${n} hari lagi`}</span></div>`;
-      })
-      .join("");
-  }
-  const taskFields = (x = {}) => [
-    { name: "title", label: "Judul tugas", value: x.title, required: true },
-    {
-      name: "courseId",
-      label: "Mata kuliah",
-      type: "select",
-      options: courseOptions(),
-      value: x.courseId,
-    },
-    { name: "desc", label: "Deskripsi", type: "textarea", value: x.desc },
-    {
-      name: "due",
-      label: "Tenggat",
-      type: "date",
-      value: x.due || dayOffset(7),
-      required: true,
-    },
-    {
-      name: "driveLink",
-      label: "Tautan Google Drive / Link (opsional)",
-      type: "url",
-      value: x.driveLink || "",
-    },
-    {
-      name: "pdfName",
-      label: "Nama File PDF (opsional)",
-      type: "text",
-      value: x.pdfName || "",
-    },
-  ];
-  window.openTaskForm = () =>
-    openForm("Tambah Tugas", taskFields(), (d) => {
-      db.tasks.push({ id: uid(), done: false, ...d });
-      save();
-      renderTasks();
-    });
-  window.editTask = (id) => {
-    const x = db.tasks.find((t) => t.id === id);
-    openForm("Ubah Tugas", taskFields(x), (d) => {
-      Object.assign(x, d);
-      save();
-      renderTasks();
-    });
-  };
   window.toggleTask = (id) => {
     const x = db.tasks.find((t) => t.id === id);
-    x.done = !x.done;
-    save();
-    renderTasks();
+    if (x) {
+      x.done = !x.done;
+      save();
+      renderTasks();
+    }
   };
   window.delTask = (id) => {
     const x = db.tasks.find((t) => t.id === id);
-    confirmDel("Hapus tugas?", `Tugas "${x.title}" akan dihapus.`, () => {
+    if (!x) return;
+    confirmDel("Hapus tugas?", `Tugas "${x.title}" akan dihapus.`, async () => {
+      if (x.pdfId) await PdfStore.deleteFile(x.pdfId);
+      if (!Array.isArray(db.deletedDefaultIds)) db.deletedDefaultIds = [];
+      if (MANDATORY_DEFAULT_TASKS.some((def) => def.id === id) && !db.deletedDefaultIds.includes(id)) {
+        db.deletedDefaultIds.push(id);
+      }
       db.tasks = db.tasks.filter((t) => t.id !== id);
       save();
       renderTasks();
+      renderCourses();
+    });
+  };
+
+  const taskFields = (x = {}) => [
+    { name: "title", label: "Judul tugas", value: x.title || "", required: true },
+    { name: "courseId", label: "Mata kuliah", type: "select", options: courseOptions(), value: x.courseId },
+    { name: "desc", label: "Deskripsi", type: "textarea", value: x.desc || "" },
+    { name: "due", label: "Tenggat", type: "date", value: x.due || dayOffset(7), required: true },
+    {
+      name: "pdfFile",
+      label: "File PDF (opsional)",
+      type: "pdf",
+      existingName: x.pdfName || "",
+      existingSize: x.pdfSize || 0,
+    },
+    {
+      name: "driveLink",
+      label: "Link Tautan (opsional)",
+      type: "url",
+      value: x.driveLink || "",
+      placeholder: "https://... (opsional)",
+    },
+  ];
+
+  window.openTaskForm = () =>
+    openForm("Tambah Tugas", taskFields(), async (d, pdfState) => {
+      const pdfMeta = { pdfId: "", pdfName: "", pdfSize: 0, pdfUrl: "" };
+      const picked = pdfState.pdfFile && pdfState.pdfFile.file;
+      if (picked) {
+        const saved = await PdfStore.saveFile(picked);
+        Object.assign(pdfMeta, saved);
+      }
+      db.tasks.push({
+        id: uid(),
+        done: false,
+        title: d.title.trim(),
+        courseId: d.courseId,
+        desc: (d.desc || "").trim(),
+        due: d.due,
+        driveLink: normalizeUrl(d.driveLink),
+        ...pdfMeta,
+      });
+      save();
+      renderTasks();
+      renderCourses();
+    });
+
+  window.editTask = (id) => {
+    const x = db.tasks.find((t) => t.id === id);
+    if (!x) return;
+    openForm("Ubah Tugas", taskFields(x), async (d, pdfState) => {
+      x.title = d.title.trim();
+      x.courseId = d.courseId;
+      x.desc = (d.desc || "").trim();
+      x.due = d.due;
+      x.driveLink = normalizeUrl(d.driveLink);
+      if (!x.driveLink) x.driveRemoved = true;
+      else delete x.driveRemoved;
+
+      const ps = pdfState.pdfFile;
+      if (ps && ps.file) {
+        if (x.pdfId) await PdfStore.deleteFile(x.pdfId);
+        const saved = await PdfStore.saveFile(ps.file);
+        x.pdfId = saved.pdfId;
+        x.pdfName = saved.pdfName;
+        x.pdfSize = saved.pdfSize;
+        x.pdfUrl = "";
+        delete x.pdfRemoved;
+      } else if (ps && ps.removeExisting) {
+        if (x.pdfId) await PdfStore.deleteFile(x.pdfId);
+        x.pdfId = "";
+        x.pdfName = "";
+        x.pdfSize = 0;
+        x.pdfUrl = "";
+        x.pdfRemoved = true;
+      }
+      save();
+      renderTasks();
+      renderCourses();
     });
   };
 
@@ -634,17 +970,16 @@
             const nt = db.tasks.filter((t) => t.courseId === c.id).length;
             const nm = db.materi.filter((m) => m.courseId === c.id).length;
             return `<div class="card p-6">
-        <div class="flex flex-col md:flex-row md:justify-between md:items-start gap-4">
-          <div><span class="badge bg-pink-100 text-primary mb-2">${esc(c.kelas)} | ${esc(c.sks)} SKS</span>
+        <div class="flex justify-between items-start gap-4">
+          <div><span class="badge bg-pink-100 text-primary mb-2">${esc(c.kelas)} | ${esc(c.sks ?? 3)} SKS</span>
             <h3 class="text-xl font-bold text-gray-900">${esc(c.name)}</h3>
-            <p class="text-sm text-gray-600 mt-1"><i class="fas fa-user-tie mr-1 text-primary"></i>${esc(c.dosen)} <span class="text-gray-400">(${esc(c.nidn)})</span></p></div>
+            <p class="text-sm text-gray-600 mt-1"><i class="fas fa-user-tie mr-1 text-primary"></i>${esc(c.dosen)}${c.nidn ? ` <span class="text-gray-400">(${esc(c.nidn)})</span>` : ""}</p></div>
           <div class="flex gap-2"><button type="button" class="icon-btn" title="Ubah" onclick="editCourse('${c.id}')"><i class="fas fa-pen"></i></button>
           <button type="button" class="icon-btn danger" title="Hapus" onclick="delCourse('${c.id}')"><i class="fas fa-trash"></i></button></div></div>
-        <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mt-5 text-sm">
-          <div><p class="text-gray-400 text-xs">Hari</p><p class="font-semibold">${esc(c.hari)}</p></div>
-          <div><p class="text-gray-400 text-xs">Jam</p><p class="font-semibold">${esc(c.jam)}</p></div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-5 text-sm">
+          <div><p class="text-gray-400 text-xs">Hari / Jam</p><p class="font-semibold">${esc(c.hari)}, ${esc(c.jam)}</p></div>
           <div><p class="text-gray-400 text-xs">Ruang</p><p class="font-semibold">${esc(c.ruang)}</p></div>
-          <div><p class="text-gray-400 text-xs">Peserta</p><p class="font-semibold">${esc(c.peserta)} mahasiswa</p></div>
+          <div><p class="text-gray-400 text-xs">Peserta</p><p class="font-semibold">${esc(c.peserta ?? 30)} mhs</p></div>
           <div><p class="text-gray-400 text-xs">Tugas / Materi</p><p class="font-semibold">${nt} / ${nm}</p></div>
         </div></div>`;
           })
@@ -652,59 +987,69 @@
       : `<p class="text-center text-gray-500">Belum ada mata kuliah.</p>`;
   }
   window.renderCourses = renderCourses;
-  const hari = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"].map(
-    (h) => ({ value: h, label: h }),
-  );
-  const courseFields = (c = {}) => [
-    { name: "name", label: "Nama mata kuliah", value: c.name, required: true },
-    { name: "kelas", label: "Kelas", value: c.kelas, required: true },
-    { name: "dosen", label: "Dosen pengampu", value: c.dosen, required: true },
-    { name: "nidn", label: "NIDN", value: c.nidn },
-    { name: "sks", label: "SKS", type: "number", min: 1, value: c.sks ?? 3 },
-    {
-      name: "hari",
-      label: "Hari",
-      type: "select",
-      options: hari,
-      value: c.hari,
-    },
-    { name: "jam", label: "Jam (contoh: 07:30 - 10:00)", value: c.jam },
-    { name: "ruang", label: "Ruang", value: c.ruang },
-    {
-      name: "peserta",
-      label: "Jumlah peserta",
-      type: "number",
-      min: 0,
-      value: c.peserta ?? 30,
-    },
-  ];
+
   window.openCourseForm = () =>
-    openForm("Tambah Mata Kuliah", courseFields(), (d) => {
-      db.courses.push({ id: uid(), ...d });
-      save();
-      renderAll();
-    });
-  window.editCourse = (id) => {
-    const c = course(id);
-    openForm("Ubah Mata Kuliah", courseFields(c), (d) => {
-      Object.assign(c, d);
-      save();
-      renderAll();
-    });
-  };
-  window.delCourse = (id) => {
-    const c = course(id);
-    confirmDel(
-      "Hapus mata kuliah?",
-      `"${c.name}" beserta tugas dan materinya akan dihapus.`,
-      () => {
-        db.courses = db.courses.filter((x) => x.id !== id);
-        db.tasks = db.tasks.filter((x) => x.courseId !== id);
-        db.materi = db.materi.filter((x) => x.courseId !== id);
+    openForm(
+      "Tambah Mata Kuliah",
+      [
+        { name: "name", label: "Nama MK", required: true },
+        { name: "kelas", label: "Kelas", required: true },
+        { name: "dosen", label: "Dosen", required: true },
+        { name: "nidn", label: "NIDN (opsional)" },
+        { name: "sks", label: "SKS", type: "number", min: 1, value: 3 },
+        { name: "hari", label: "Hari", value: "Senin" },
+        { name: "jam", label: "Jam", value: "07:30 - 10:00" },
+        { name: "ruang", label: "Ruang", value: "D 406" },
+        { name: "peserta", label: "Peserta", type: "number", min: 0, value: 30 },
+      ],
+      (d) => {
+        db.courses.push({ id: uid(), ...d });
         save();
         renderAll();
-      },
+      }
     );
+
+  window.editCourse = (id) => {
+    const c = db.courses.find((x) => x.id === id);
+    if (!c) return;
+    openForm(
+      "Ubah Mata Kuliah",
+      [
+        { name: "name", label: "Nama MK", value: c.name, required: true },
+        { name: "kelas", label: "Kelas", value: c.kelas, required: true },
+        { name: "dosen", label: "Dosen", value: c.dosen, required: true },
+        { name: "nidn", label: "NIDN (opsional)", value: c.nidn || "" },
+        { name: "sks", label: "SKS", type: "number", min: 1, value: c.sks ?? 3 },
+        { name: "hari", label: "Hari", value: c.hari },
+        { name: "jam", label: "Jam", value: c.jam },
+        { name: "ruang", label: "Ruang", value: c.ruang },
+        { name: "peserta", label: "Peserta", type: "number", min: 0, value: c.peserta ?? 30 },
+      ],
+      (d) => {
+        Object.assign(c, d);
+        save();
+        renderAll();
+      }
+    );
+  };
+
+  window.delCourse = (id) => {
+    confirmDel("Hapus Mata Kuliah?", "Mata kuliah beserta tugas dan materinya akan dihapus.", async () => {
+      for (const t of db.tasks.filter((x) => x.courseId === id)) {
+        if (t.pdfId) await PdfStore.deleteFile(t.pdfId);
+        if (MANDATORY_DEFAULT_TASKS.some((def) => def.id === t.id) && !db.deletedDefaultIds.includes(t.id)) {
+          db.deletedDefaultIds.push(t.id);
+        }
+      }
+      for (const m of db.materi.filter((x) => x.courseId === id)) {
+        if (m.pdfId) await PdfStore.deleteFile(m.pdfId);
+      }
+      db.courses = db.courses.filter((x) => x.id !== id);
+      db.tasks = db.tasks.filter((x) => x.courseId !== id);
+      db.materi = db.materi.filter((x) => x.courseId !== id);
+      save();
+      renderAll();
+    });
   };
 
   function renderMateri() {
@@ -713,10 +1058,7 @@
     sel.innerHTML =
       `<option value="all">Semua mata kuliah</option>` +
       db.courses
-        .map(
-          (c) =>
-            `<option value="${c.id}">${esc(c.name)} ${esc(c.kelas)}</option>`,
-        )
+        .map((c) => `<option value="${c.id}">${esc(c.name)} ${esc(c.kelas)}</option>`)
         .join("");
     sel.value = db.courses.some((c) => c.id === cur) ? cur : "all";
     const list = db.materi
@@ -724,70 +1066,127 @@
       .sort(
         (a, b) =>
           courseName(a.courseId).localeCompare(courseName(b.courseId)) ||
-          a.pertemuan - b.pertemuan,
+          Number(a.pertemuan) - Number(b.pertemuan)
       );
     $("materiSummary").textContent = `${list.length} materi`;
     $("materiList").innerHTML = list.length
       ? list
-          .map(
-            (m) => `<div class="card p-5 flex flex-col">
+          .map((m) => {
+            const pdfBlock = renderPdfBlock("materi", m);
+            const linkBlock = renderLinkBlock("materi", m, m.link);
+            return `<div class="card p-5 flex flex-col">
       <div class="flex justify-between items-start gap-2 mb-2"><span class="badge bg-fuchsia-100 text-fuchsia-600">${esc(courseName(m.courseId))}</span>
         <span class="badge bg-pink-100 text-primary">Pertemuan ${esc(m.pertemuan)}</span></div>
       <h3 class="font-bold text-gray-900 mb-1">${esc(m.title)}</h3>
       <p class="text-sm text-gray-600 flex-grow mb-3">${esc(m.desc)}</p>
-      <div class="flex justify-between items-center">
-        ${m.link ? `<a href="${esc(m.link)}" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-primary hover:underline"><i class="fas fa-external-link-alt mr-1"></i>Buka tautan</a>` : `<span></span>`}
-        <div class="flex gap-2"><button type="button" class="icon-btn" title="Ubah" onclick="editMateri('${m.id}')"><i class="fas fa-pen"></i></button>
-        <button type="button" class="icon-btn danger" title="Hapus" onclick="delMateri('${m.id}')"><i class="fas fa-trash"></i></button></div></div></div>`,
-          )
+      <div class="flex justify-end gap-2">
+        <button type="button" class="icon-btn" title="Ubah" onclick="editMateri('${m.id}')"><i class="fas fa-pen"></i></button>
+        <button type="button" class="icon-btn danger" title="Hapus" onclick="delMateri('${m.id}')"><i class="fas fa-trash"></i></button>
+      </div>
+      ${pdfBlock || linkBlock ? `<div class="mt-3 pt-2 border-t border-pink-100">${pdfBlock}${linkBlock}</div>` : ""}
+      </div>`;
+          })
           .join("")
       : `<p class="col-span-full text-center text-gray-500">Belum ada materi.</p>`;
   }
   window.renderMateri = renderMateri;
+
   const materiFields = (m = {}) => [
-    { name: "title", label: "Judul materi", value: m.title, required: true },
+    { name: "title", label: "Judul materi", value: m.title || "", required: true },
+    { name: "courseId", label: "Mata kuliah", type: "select", options: courseOptions(), value: m.courseId },
+    { name: "pertemuan", label: "Pertemuan ke-", type: "number", min: 1, value: m.pertemuan ?? 1 },
+    { name: "desc", label: "Ringkasan", type: "textarea", value: m.desc || "" },
     {
-      name: "courseId",
-      label: "Mata kuliah",
-      type: "select",
-      options: courseOptions(),
-      value: m.courseId,
+      name: "pdfFile",
+      label: "File PDF (opsional)",
+      type: "pdf",
+      existingName: m.pdfName || "",
+      existingSize: m.pdfSize || 0,
     },
     {
-      name: "pertemuan",
-      label: "Pertemuan ke-",
-      type: "number",
-      min: 1,
-      value: m.pertemuan ?? 1,
+      name: "link",
+      label: "Link Tautan (opsional)",
+      type: "url",
+      value: m.link || "",
+      placeholder: "https://... (opsional)",
     },
-    { name: "desc", label: "Ringkasan", type: "textarea", value: m.desc },
-    { name: "link", label: "Tautan (opsional)", value: m.link },
   ];
+
   window.openMateriForm = () =>
-    openForm("Tambah Materi", materiFields(), (d) => {
-      db.materi.push({ id: uid(), ...d });
+    openForm("Tambah Materi", materiFields(), async (d, pdfState) => {
+      const pdfMeta = { pdfId: "", pdfName: "", pdfSize: 0, pdfUrl: "" };
+      const picked = pdfState.pdfFile && pdfState.pdfFile.file;
+      if (picked) {
+        const saved = await PdfStore.saveFile(picked);
+        Object.assign(pdfMeta, saved);
+      }
+      db.materi.push({
+        id: uid(),
+        title: d.title.trim(),
+        courseId: d.courseId,
+        pertemuan: Number(d.pertemuan) || 1,
+        desc: (d.desc || "").trim(),
+        link: normalizeUrl(d.link),
+        ...pdfMeta,
+      });
       save();
       renderMateri();
       renderCourses();
     });
+
   window.editMateri = (id) => {
     const m = db.materi.find((x) => x.id === id);
-    openForm("Ubah Materi", materiFields(m), (d) => {
-      Object.assign(m, d);
+    if (!m) return;
+    openForm("Ubah Materi", materiFields(m), async (d, pdfState) => {
+      m.title = d.title.trim();
+      m.courseId = d.courseId;
+      m.pertemuan = Number(d.pertemuan) || 1;
+      m.desc = (d.desc || "").trim();
+      m.link = normalizeUrl(d.link);
+
+      const ps = pdfState.pdfFile;
+      if (ps && ps.file) {
+        if (m.pdfId) await PdfStore.deleteFile(m.pdfId);
+        const saved = await PdfStore.saveFile(ps.file);
+        m.pdfId = saved.pdfId;
+        m.pdfName = saved.pdfName;
+        m.pdfSize = saved.pdfSize;
+        m.pdfUrl = "";
+      } else if (ps && ps.removeExisting) {
+        if (m.pdfId) await PdfStore.deleteFile(m.pdfId);
+        m.pdfId = "";
+        m.pdfName = "";
+        m.pdfSize = 0;
+        m.pdfUrl = "";
+      }
       save();
       renderMateri();
       renderCourses();
     });
   };
+
   window.delMateri = (id) => {
     const m = db.materi.find((x) => x.id === id);
-    confirmDel("Hapus materi?", `Materi "${m.title}" akan dihapus.`, () => {
+    confirmDel("Hapus Materi?", `Materi "${m ? m.title : ""}" akan dihapus.`, async () => {
+      if (m && m.pdfId) await PdfStore.deleteFile(m.pdfId);
       db.materi = db.materi.filter((x) => x.id !== id);
       save();
       renderMateri();
       renderCourses();
     });
   };
+
+  function renderDue() {
+    const soon = db.tasks.filter((x) => !x.done && daysLeft(x.due) <= 3);
+    $("dueBanner").innerHTML = soon
+      .map((x) => {
+        const n = daysLeft(x.due),
+          late = n < 0;
+        return `<div class="flex items-center gap-3 rounded-xl border px-4 py-3 text-sm ${late ? "bg-red-50 border-red-200 text-red-700" : "bg-amber-50 border-amber-200 text-amber-700"}">
+      <i class="fas fa-bell"></i><span><strong>${esc(x.title)}</strong> (${esc(courseName(x.courseId))}) - ${late ? `terlambat ${-n} hari` : n === 0 ? "tenggat hari ini" : `${n} hari lagi`}</span></div>`;
+      })
+      .join("");
+  }
 
   function renderAll() {
     renderTasks();
@@ -797,10 +1196,7 @@
 
   async function hash(s) {
     try {
-      const b = await crypto.subtle.digest(
-        "SHA-256",
-        new TextEncoder().encode(s),
-      );
+      const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
       return Array.from(new Uint8Array(b))
         .map((x) => x.toString(16).padStart(2, "0"))
         .join("");
@@ -808,6 +1204,7 @@
       return s;
     }
   }
+
   let mode = "login";
   function renderAuth(msg) {
     const reg = mode === "register";
@@ -815,61 +1212,50 @@
     $("authSub").textContent = reg
       ? "Buat akun untuk menyimpan tugasmu."
       : "Masuk ke Portal Akademik.";
-
-    $("authForm").innerHTML =
-      `${reg ? `<div><label class="label">Nama lengkap</label><input id="aName" class="field" autocomplete="name"></div>` : ""}
-      <div><label class="label">Username</label><input id="aUser" class="field" autocomplete="username"></div>
+    $("authForm").innerHTML = `${reg ? `<div><label class="label">Nama lengkap</label><input id="aName" class="field" autocomplete="name"></div>` : ""}
+      <div><label class="label">Username</label><input id="aUser" class="field" autocomplete="username" value="${reg ? "" : "fatihatul"}"></div>
       <div>
         <label class="label">Kata sandi</label>
         <div class="relative">
-          <input id="aPass" type="password" class="field pr-10" autocomplete="${reg ? "new-password" : "current-password"}">
-          <button type="button" id="togglePass" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-primary focus:outline-none transition">
-            <i class="fas fa-eye" id="eyeIcon"></i>
-          </button>
+          <input id="aPass" type="password" class="field pr-10" autocomplete="${reg ? "new-password" : "current-password"}" value="${reg ? "" : "123456"}">
+          <button type="button" id="togglePass" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-primary"><i class="fas fa-eye" id="eyeIcon"></i></button>
         </div>
       </div>
-      <p id="aErr" class="text-sm text-red-500 ${msg ? "" : "hidden"}">${esc(msg || "")}</p>
-      <button type="submit" class="w-full bg-primary hover:bg-pink-600 text-white font-semibold py-2.5 rounded-lg shadow-lg shadow-pink-200 transition">${reg ? "Daftar" : "Masuk"}</button>
-      ${reg ? "" : `<p class="text-xs text-gray-500 text-center">Akun contoh: <b>fatihatul</b> / <b>123456</b></p>`}`;
-
+      <p id="aErr" class="text-xs text-red-500 ${msg ? "" : "hidden"}">${esc(msg || "")}</p>
+      <button type="submit" class="w-full bg-primary hover:bg-pink-600 text-white font-semibold py-2.5 rounded-xl shadow-md transition">${reg ? "Daftar" : "Masuk"}</button>
+      ${reg ? "" : `<p class="text-[11px] text-gray-400 text-center">Contoh: <b>fatihatul</b> / <b>123456</b></p>`}`;
     $("authLinks").innerHTML = reg
       ? `Sudah punya akun? <a href="#" id="swAuth" class="text-primary font-semibold">Masuk</a>`
       : `Belum punya akun? <a href="#" id="swAuth" class="text-primary font-semibold">Daftar</a>`;
-
     $("swAuth").onclick = (e) => {
       e.preventDefault();
       mode = reg ? "login" : "register";
       renderAuth();
     };
-
-    if ($("togglePass")) {
-      $("togglePass").onclick = () => {
-        const pwd = $("aPass");
-        const icon = $("eyeIcon");
-        if (pwd.type === "password") {
-          pwd.type = "text";
-          icon.classList.replace("fa-eye", "fa-eye-slash");
-        } else {
-          pwd.type = "password";
-          icon.classList.replace("fa-eye-slash", "fa-eye");
-        }
-      };
-    }
+    $("togglePass").onclick = () => {
+      const pwd = $("aPass"),
+        icon = $("eyeIcon");
+      if (pwd.type === "password") {
+        pwd.type = "text";
+        icon.classList.replace("fa-eye", "fa-eye-slash");
+      } else {
+        pwd.type = "password";
+        icon.classList.replace("fa-eye-slash", "fa-eye");
+      }
+    };
   }
+
   async function submitAuth(e) {
     e.preventDefault();
     const users = read(K.users, []);
     const username = $("aUser").value.trim().toLowerCase(),
       pass = $("aPass").value;
-    if (!username || !pass)
-      return renderAuth("Username dan kata sandi wajib diisi.");
+    if (!username || !pass) return renderAuth("Username dan kata sandi wajib diisi.");
     const h = await hash(pass);
     if (mode === "register") {
       const name = $("aName").value.trim();
       if (!name) return renderAuth("Nama lengkap wajib diisi.");
-      if (pass.length < 6) return renderAuth("Kata sandi minimal 6 karakter.");
-      if (users.some((u) => u.username === username))
-        return renderAuth("Username sudah dipakai.");
+      if (users.some((u) => u.username === username)) return renderAuth("Username sudah dipakai.");
       users.push({ username, name, pass: h });
       write(K.users, users);
       startSession({ username, name });
@@ -879,29 +1265,24 @@
       startSession(u);
     }
   }
+
   function startSession(u) {
     try {
       sessionStorage.setItem(
         K.session,
-        JSON.stringify({ username: u.username, name: u.name }),
+        JSON.stringify({ username: u.username, name: u.name })
       );
     } catch (e) {}
     document.documentElement.classList.add("authed");
     showUser(u);
     renderAll();
-    const urgent = db.tasks.filter(
-      (x) => !x.done && daysLeft(x.due) <= 3,
-    ).length;
-    if (urgent)
-      showModal(
-        "Pengingat tenggat",
-        `Ada ${urgent} tugas yang tenggatnya dalam 3 hari atau sudah lewat. Cek di menu Daftar Tugas.`,
-      );
   }
+
   function showUser(u) {
     $("navUser").textContent = u.name;
     $("navUserM").textContent = u.name;
   }
+
   window.logout = function () {
     try {
       sessionStorage.removeItem(K.session);
@@ -915,15 +1296,34 @@
   document.addEventListener("DOMContentLoaded", async () => {
     if (!read(K.users, []).length)
       write(K.users, [
-        {
-          username: "fatihatul",
-          name: "Fatihatul Ikrimah",
-          pass: await hash("123456"),
-        },
+        { username: "fatihatul", name: "Fatihatul Ikrimah", pass: await hash("123456") },
       ]);
     $("authForm").addEventListener("submit", submitAuth);
+    const notifBtn = $("globalNotificationBtn");
+    if (notifBtn) {
+      notifBtn.addEventListener("click", () => {
+        const soon = db.tasks.filter((x) => !x.done && daysLeft(x.due) <= 3);
+        if (!soon.length) {
+          showModal("Pemberitahuan", "Tidak ada tugas dengan tenggat dekat saat ini.");
+        } else {
+          const lines = soon
+            .map((x) => {
+              const n = daysLeft(x.due);
+              const status =
+                n < 0 ? `terlambat ${-n} hari` : n === 0 ? "hari ini" : `${n} hari lagi`;
+              return `• ${x.title} (${status})`;
+            })
+            .join("\n");
+          showModal("Pengingat Tenggat", lines);
+        }
+      });
+    }
     renderAuth();
     renderAll();
+    const hashNav = window.location.hash;
+    if (hashNav && document.getElementById(hashNav.replace("#", ""))) {
+      navigateToSection(hashNav);
+    }
     let s = null;
     try {
       s = JSON.parse(sessionStorage.getItem(K.session));
@@ -932,9 +1332,6 @@
       document.documentElement.classList.add("authed");
       showUser(s);
     } else {
-      try {
-        sessionStorage.removeItem(K.session);
-      } catch (e) {}
       document.documentElement.classList.remove("authed");
     }
   });
