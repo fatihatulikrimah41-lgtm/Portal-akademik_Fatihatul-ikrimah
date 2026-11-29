@@ -13,6 +13,8 @@
     "https://drive.google.com/drive/folders/1cUp3g93QyEdAX4ZJR-qjXEQQVVYXfgrZ?usp=sharing";
   const JURNAL_DRIVE_LINK =
     "https://drive.google.com/drive/folders/1aiSuQXcu7SjsMxXMoJ6YYG5d1HlaRyx_?usp=sharing";
+  const TUGAS_PERTEMUAN_DRIVE_LINK =
+    "https://drive.google.com/drive/folders/1V4zRSZ7iXmQU1P0Ca7w6fT8FB_h6SbM_?usp=sharing";
   const DEFAULT_PDF_NAME = "240511136_Fatihatul ikrimah_TI24D_QUIZ.pdf";
 
   const PROPOSAL_WEB1 = {
@@ -71,7 +73,7 @@
     pdfName: "Pertemuan_1_Panduan_Manajemen_Referensi_Zotero_Mendeley_240511136.pdf",
     pdfSize: 779381,
     pdfUrl: "assets/pdfs/Pertemuan_1_Panduan_Manajemen_Referensi_Zotero_Mendeley_240511136.pdf",
-    driveLink: "https://github.com/fatihatulikrimah41-lgtm/Portal-akademik_Fatihatul-ikrimah",
+    driveLink: TUGAS_PERTEMUAN_DRIVE_LINK,
   };
 
   const ADPL_TASK_P2 = {
@@ -86,7 +88,7 @@
     pdfName: "Laporan_ADPL_Pertemuan_2_Analisis_Terstruktur_dan_OO_240511136.pdf",
     pdfSize: 943907,
     pdfUrl: "assets/pdfs/Laporan_ADPL_Pertemuan_2_Analisis_Terstruktur_dan_OO_240511136.pdf",
-    driveLink: "",
+    driveLink: TUGAS_PERTEMUAN_DRIVE_LINK,
   };
 
   const ADPL_TASK_P3 = {
@@ -101,7 +103,7 @@
     pdfName: "Laporan_ADPL_Pertemuan_3_Rekayasa_Kebutuhan_dan_Elisitasi_240511136.pdf",
     pdfSize: 361438,
     pdfUrl: "assets/pdfs/Laporan_ADPL_Pertemuan_3_Rekayasa_Kebutuhan_dan_Elisitasi_240511136.pdf",
-    driveLink: "",
+    driveLink: TUGAS_PERTEMUAN_DRIVE_LINK,
   };
 
   const ADPL_TASK_P4 = {
@@ -116,7 +118,7 @@
     pdfName: "Makalah_ADPL_Pertemuan_4_Kebutuhan_User_Story_MoSCoW_240511136.pdf",
     pdfSize: 419054,
     pdfUrl: "assets/pdfs/Makalah_ADPL_Pertemuan_4_Kebutuhan_User_Story_MoSCoW_240511136.pdf",
-    driveLink: "",
+    driveLink: TUGAS_PERTEMUAN_DRIVE_LINK,
   };
 
   const ADPL_TASK_P5 = {
@@ -131,7 +133,7 @@
     pdfName: "Laporan_ADPL_Pertemuan_5_Spesifikasi_Kebutuhan_SRS_240511136.pdf",
     pdfSize: 1100321,
     pdfUrl: "assets/pdfs/Laporan_ADPL_Pertemuan_5_Spesifikasi_Kebutuhan_SRS_240511136.pdf",
-    driveLink: "",
+    driveLink: TUGAS_PERTEMUAN_DRIVE_LINK,
   };
 
   const ADPL_TASK_P6 = {
@@ -146,7 +148,7 @@
     pdfName: "Laporan_ADPL_Pertemuan_6_Spesifikasi_Kebutuhan_SRS_240511136.pdf",
     pdfSize: 1090681,
     pdfUrl: "assets/pdfs/Laporan_ADPL_Pertemuan_6_Spesifikasi_Kebutuhan_SRS_240511136.pdf",
-    driveLink: "",
+    driveLink: TUGAS_PERTEMUAN_DRIVE_LINK,
   };
 
   const ZOTERO_MENDELEY_MATERI = {
@@ -527,6 +529,8 @@
           }
         }
         const isOldProposalPlaceholderLink =
+          (def.id === "zotero-mendeley-adpl" &&
+            existing.driveLink === "https://github.com/fatihatulikrimah41-lgtm/Portal-akademik_Fatihatul-ikrimah") ||
           (def.id === "proposal-web1-adpl" &&
             (existing.driveLink === "https://github.com/fatihatulikrimah41-lgtm/Portal-akademik_Fatihatul-ikrimah" ||
               existing.driveLink === PROPOSAL_WEB2_DRIVE_LINK)) ||
