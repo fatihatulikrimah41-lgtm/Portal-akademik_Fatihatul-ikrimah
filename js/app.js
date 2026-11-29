@@ -74,6 +74,81 @@
     driveLink: "https://github.com/fatihatulikrimah41-lgtm/Portal-akademik_Fatihatul-ikrimah",
   };
 
+  const ADPL_TASK_P2 = {
+    id: "tugas-adpl-p2",
+    courseId: "adpl",
+    pertemuan: 2,
+    title: "Pertemuan 2: Pendekatan Analisis Terstruktur dan Berorientasi Objek",
+    desc: "Laporan Tugas Individu ADPL Pertemuan 2: Analisis prinsip terstruktur (DFD & ERD), konsep berorientasi objek (objek, kelas, enkapsulasi, pewarisan, polimorfisme), serta perbandingan kedua pendekatan pada studi kasus SIPUS.",
+    due: "2026-11-29",
+    done: true,
+    pdfId: "",
+    pdfName: "Laporan_ADPL_Pertemuan_2_Analisis_Terstruktur_dan_OO_240511136.pdf",
+    pdfSize: 943907,
+    pdfUrl: "assets/pdfs/Laporan_ADPL_Pertemuan_2_Analisis_Terstruktur_dan_OO_240511136.pdf",
+    driveLink: "",
+  };
+
+  const ADPL_TASK_P3 = {
+    id: "tugas-adpl-p3",
+    courseId: "adpl",
+    pertemuan: 3,
+    title: "Pertemuan 3: Rekayasa Kebutuhan dan Teknik Elisitasi",
+    desc: "Laporan Tugas Individu ADPL Pertemuan 3: Siklus rekayasa kebutuhan perangkat lunak, pemetaan pemangku kepentingan (stakeholder), instrumen wawancara & observasi elisitasi, serta dokumentasi temuan kebutuhan berkode.",
+    due: "2026-11-29",
+    done: true,
+    pdfId: "",
+    pdfName: "Laporan_ADPL_Pertemuan_3_Rekayasa_Kebutuhan_dan_Elisitasi_240511136.pdf",
+    pdfSize: 361438,
+    pdfUrl: "assets/pdfs/Laporan_ADPL_Pertemuan_3_Rekayasa_Kebutuhan_dan_Elisitasi_240511136.pdf",
+    driveLink: "",
+  };
+
+  const ADPL_TASK_P4 = {
+    id: "tugas-adpl-p4",
+    courseId: "adpl",
+    pertemuan: 4,
+    title: "Pertemuan 4: Kebutuhan Fungsional, Non-Fungsional, User Story, dan Prioritas MoSCoW",
+    desc: "Makalah Tugas Individu ADPL Pertemuan 4: Perumusan kebutuhan fungsional & non-fungsional terukur mengacu ISO/IEC 25010, penyusunan user story (INVEST & Given-When-Then), serta penentuan prioritas MoSCoW.",
+    due: "2026-11-29",
+    done: true,
+    pdfId: "",
+    pdfName: "Makalah_ADPL_Pertemuan_4_Kebutuhan_User_Story_MoSCoW_240511136.pdf",
+    pdfSize: 419054,
+    pdfUrl: "assets/pdfs/Makalah_ADPL_Pertemuan_4_Kebutuhan_User_Story_MoSCoW_240511136.pdf",
+    driveLink: "",
+  };
+
+  const ADPL_TASK_P5 = {
+    id: "tugas-adpl-p5",
+    courseId: "adpl",
+    pertemuan: 5,
+    title: "Pertemuan 5: Spesifikasi Kebutuhan Perangkat Lunak (SRS)",
+    desc: "Laporan Tugas Individu ADPL Pertemuan 5: Penyusunan draf dokumen Software Requirements Specification (SRS) berdasarkan ISO/IEC/IEEE 29148, atribut kebutuhan terukur, matriks ketertelusuran, dan jawaban latihan mandiri.",
+    due: "2026-11-29",
+    done: true,
+    pdfId: "",
+    pdfName: "Laporan_ADPL_Pertemuan_5_Spesifikasi_Kebutuhan_SRS_240511136.pdf",
+    pdfSize: 1100321,
+    pdfUrl: "assets/pdfs/Laporan_ADPL_Pertemuan_5_Spesifikasi_Kebutuhan_SRS_240511136.pdf",
+    driveLink: "",
+  };
+
+  const ADPL_TASK_P6 = {
+    id: "tugas-adpl-p6",
+    courseId: "adpl",
+    pertemuan: 6,
+    title: "Pertemuan 6: Spesifikasi Kebutuhan Perangkat Lunak (SRS) & Validasi Kebutuhan",
+    desc: "Laporan Tugas Individu ADPL Pertemuan 6: Spesifikasi kebutuhan perangkat lunak (SRS), matriks ketertelusuran kebutuhan dua arah (traceability matrix), analisis dampak perubahan, serta evaluasi validasi checklist peer review.",
+    due: "2026-11-29",
+    done: true,
+    pdfId: "",
+    pdfName: "Laporan_ADPL_Pertemuan_6_Spesifikasi_Kebutuhan_SRS_240511136.pdf",
+    pdfSize: 1090681,
+    pdfUrl: "assets/pdfs/Laporan_ADPL_Pertemuan_6_Spesifikasi_Kebutuhan_SRS_240511136.pdf",
+    driveLink: "",
+  };
+
   const ZOTERO_MENDELEY_MATERI = {
     id: "materi-zotero-mendeley-adpl",
     courseId: "adpl",
@@ -139,13 +214,37 @@
     pdfUrl: "assets/pdfs/Modul_ADPL_Pertemuan_5_Spesifikasi_Kebutuhan_SRS.pdf",
   };
 
-  const MANDATORY_DEFAULT_TASKS = [ZOTERO_MENDELEY_TASK, PROPOSAL_WEB1, PROPOSAL_WEB2, QUIZ_DEFAULT];
+  const ADPL_MODUL_P6 = {
+    id: "materi-adpl-p6",
+    courseId: "adpl",
+    pertemuan: 6,
+    title: "Spesifikasi Kebutuhan Perangkat Lunak (SRS) — Ketertelusuran & Validasi",
+    desc: "Modul Pembelajaran ADPL Pertemuan 6: Lanjutan penyusunan dokumen Software Requirements Specification (SRS), matriks ketertelusuran (traceability matrix), serta pemeriksaan validasi kebutuhan (peer review).",
+    link: "",
+    pdfId: "",
+    pdfName: "Modul_ADPL_Pertemuan_5_Spesifikasi_Kebutuhan_SRS.pdf",
+    pdfSize: 177506,
+    pdfUrl: "assets/pdfs/Modul_ADPL_Pertemuan_5_Spesifikasi_Kebutuhan_SRS.pdf",
+  };
+
+  const MANDATORY_DEFAULT_TASKS = [
+    ZOTERO_MENDELEY_TASK,
+    ADPL_TASK_P2,
+    ADPL_TASK_P3,
+    ADPL_TASK_P4,
+    ADPL_TASK_P5,
+    ADPL_TASK_P6,
+    PROPOSAL_WEB1,
+    PROPOSAL_WEB2,
+    QUIZ_DEFAULT,
+  ];
   const MANDATORY_DEFAULT_MATERI = [
     ZOTERO_MENDELEY_MATERI,
     ADPL_MODUL_P2,
     ADPL_MODUL_P3,
     ADPL_MODUL_P4,
     ADPL_MODUL_P5,
+    ADPL_MODUL_P6,
   ];
 
   const $ = (id) => document.getElementById(id);
@@ -334,6 +433,11 @@
     });
     const tasks = [
       { ...ZOTERO_MENDELEY_TASK },
+      { ...ADPL_TASK_P2 },
+      { ...ADPL_TASK_P3 },
+      { ...ADPL_TASK_P4 },
+      { ...ADPL_TASK_P5 },
+      { ...ADPL_TASK_P6 },
       { ...PROPOSAL_WEB1 },
       { ...PROPOSAL_WEB2 },
       t("adpl", "Diagram Use Case Sistem Perpustakaan", "Buat use case diagram lengkap dengan aktor, use case, dan relasi.", 2, false, {
@@ -369,6 +473,7 @@
       { ...ADPL_MODUL_P3 },
       { ...ADPL_MODUL_P4 },
       { ...ADPL_MODUL_P5 },
+      { ...ADPL_MODUL_P6 },
       m("imk", 1, "Prinsip Dasar Interaksi Manusia & Komputer", "Konsep usability, user experience, dan sejarah singkat IMK."),
       m("imk", 2, "10 Heuristik Nielsen", "Sepuluh prinsip evaluasi antarmuka beserta contoh pelanggarannya."),
       m("pbp", 1, "Konsep Platform & Framework", "Perbedaan platform web, mobile, dan desktop serta pemilihan framework."),
@@ -401,6 +506,10 @@
         db.tasks.push({ ...def });
         changed = true;
       } else {
+        if (def.pertemuan && !existing.pertemuan) {
+          existing.pertemuan = def.pertemuan;
+          changed = true;
+        }
         if (def.id === "zotero-mendeley-adpl") {
           if (!existing.title || !existing.title.includes("Pertemuan 1")) {
             existing.title = def.title;
@@ -744,7 +853,7 @@
       const container = $("previewContainer");
       container.innerHTML = `<div class="flex flex-col items-center justify-center py-12 text-gray-600 gap-2">
         <i class="fas fa-spinner fa-spin text-2xl text-primary"></i>
-        <p class="text-sm font-medium">Memuat dokumen proposal PDF...</p>
+        <p class="text-sm font-medium">Memuat pratinjau dokumen PDF...</p>
       </div>`;
       openOv($("filePreviewModal"));
 
@@ -1029,11 +1138,23 @@
 
   function renderTasks() {
     ensureDefaultTasksInDb();
-    const list = [...db.tasks].sort(
-      (a, b) =>
-        a.done - b.done ||
-        (a.done ? b.due.localeCompare(a.due) : a.due.localeCompare(b.due))
-    );
+    const list = [...db.tasks].sort((a, b) => {
+      if (Boolean(a.done) !== Boolean(b.done)) return Number(Boolean(a.done)) - Number(Boolean(b.done));
+      if (!a.done) return String(a.due || "").localeCompare(String(b.due || ""));
+      const grpA = a.pertemuan ? 0 : a.pdfName ? 1 : 2;
+      const grpB = b.pertemuan ? 0 : b.pdfName ? 1 : 2;
+      if (grpA !== grpB) return grpA - grpB;
+      if (grpA === 0) {
+        return (
+          courseName(a.courseId).localeCompare(courseName(b.courseId)) ||
+          Number(a.pertemuan) - Number(b.pertemuan)
+        );
+      }
+      return (
+        String(b.due || "").localeCompare(String(a.due || "")) ||
+        String(a.title || "").localeCompare(String(b.title || ""))
+      );
+    });
     const done = db.tasks.filter((x) => x.done).length;
     $("taskSummary").textContent = `${db.tasks.length} tugas | ${done} selesai | ${db.tasks.length - done} belum selesai`;
     $("taskList").innerHTML = list.length
@@ -1096,6 +1217,7 @@
   const taskFields = (x = {}) => [
     { name: "title", label: "Judul tugas", value: x.title || "", required: true },
     { name: "courseId", label: "Mata kuliah", type: "select", options: courseOptions(), value: x.courseId },
+    { name: "pertemuan", label: "Pertemuan ke- (opsional)", type: "number", min: 1, value: x.pertemuan ?? "" },
     { name: "desc", label: "Deskripsi", type: "textarea", value: x.desc || "" },
     { name: "due", label: "Tenggat", type: "date", value: x.due || dayOffset(7), required: true },
     {
@@ -1129,7 +1251,8 @@
         const saved = await PdfStore.saveFile(picked);
         Object.assign(pdfMeta, saved);
       }
-      db.tasks.push({
+      const pNum = Number(d.pertemuan);
+      const item = {
         id: uid(),
         done: false,
         title: d.title.trim(),
@@ -1139,7 +1262,9 @@
         driveLink: normalizeUrl(d.driveLink),
         journalLink: normalizeUrl(d.journalLink),
         ...pdfMeta,
-      });
+      };
+      if (pNum > 0) item.pertemuan = pNum;
+      db.tasks.push(item);
       save();
       renderTasks();
       renderCourses();
@@ -1151,6 +1276,9 @@
     openForm("Ubah Tugas", taskFields(x), async (d, pdfState) => {
       x.title = d.title.trim();
       x.courseId = d.courseId;
+      const pNum = Number(d.pertemuan);
+      if (pNum > 0) x.pertemuan = pNum;
+      else delete x.pertemuan;
       x.desc = (d.desc || "").trim();
       x.due = d.due;
       x.driveLink = normalizeUrl(d.driveLink);
