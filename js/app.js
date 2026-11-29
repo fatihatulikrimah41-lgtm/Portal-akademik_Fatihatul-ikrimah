@@ -214,19 +214,6 @@
     pdfUrl: "assets/pdfs/Modul_ADPL_Pertemuan_5_Spesifikasi_Kebutuhan_SRS.pdf",
   };
 
-  const ADPL_MODUL_P6 = {
-    id: "materi-adpl-p6",
-    courseId: "adpl",
-    pertemuan: 6,
-    title: "Spesifikasi Kebutuhan Perangkat Lunak (SRS) — Ketertelusuran & Validasi",
-    desc: "Modul Pembelajaran ADPL Pertemuan 6: Lanjutan penyusunan dokumen Software Requirements Specification (SRS), matriks ketertelusuran (traceability matrix), serta pemeriksaan validasi kebutuhan (peer review).",
-    link: "",
-    pdfId: "",
-    pdfName: "Modul_ADPL_Pertemuan_5_Spesifikasi_Kebutuhan_SRS.pdf",
-    pdfSize: 177506,
-    pdfUrl: "assets/pdfs/Modul_ADPL_Pertemuan_5_Spesifikasi_Kebutuhan_SRS.pdf",
-  };
-
   const MANDATORY_DEFAULT_TASKS = [
     ZOTERO_MENDELEY_TASK,
     ADPL_TASK_P2,
@@ -244,7 +231,6 @@
     ADPL_MODUL_P3,
     ADPL_MODUL_P4,
     ADPL_MODUL_P5,
-    ADPL_MODUL_P6,
   ];
 
   const $ = (id) => document.getElementById(id);
@@ -473,7 +459,6 @@
       { ...ADPL_MODUL_P3 },
       { ...ADPL_MODUL_P4 },
       { ...ADPL_MODUL_P5 },
-      { ...ADPL_MODUL_P6 },
       m("imk", 1, "Prinsip Dasar Interaksi Manusia & Komputer", "Konsep usability, user experience, dan sejarah singkat IMK."),
       m("imk", 2, "10 Heuristik Nielsen", "Sepuluh prinsip evaluasi antarmuka beserta contoh pelanggarannya."),
       m("pbp", 1, "Konsep Platform & Framework", "Perbedaan platform web, mobile, dan desktop serta pemilihan framework."),
@@ -564,6 +549,12 @@
     if (!db || !Array.isArray(db.materi)) return false;
     if (!Array.isArray(db.deletedDefaultIds)) db.deletedDefaultIds = [];
     let changed = false;
+
+    const oldP6Idx = db.materi.findIndex((m) => m.id === "materi-adpl-p6");
+    if (oldP6Idx !== -1) {
+      db.materi.splice(oldP6Idx, 1);
+      changed = true;
+    }
 
     const oldUmlIdx = db.materi.findIndex(
       (m) => m.courseId === "adpl" && Number(m.pertemuan) === 2 && m.title === "Pemodelan dengan UML" && !m.pdfName
