@@ -289,7 +289,7 @@
     return (n / 1048576).toFixed(2) + " MB";
   };
   const isLocalAssetPath = (url) =>
-    /^(assets\/|\.\/assets\/)/i.test(String(url || "").trim());
+    /^(assets\/|\.\/assets\/|uploads\/|\.\/uploads\/)/i.test(String(url || "").trim());
   const normalizeUrl = (url) => {
     const s = String(url || "").trim();
     if (!s) return "";
@@ -641,10 +641,95 @@
     return changed;
   }
 
+  let mysqlActive = false;
+  let mysqlSyncTimer = null;
+
+  async function pushDbToMysql() {
+    if (!mysqlActive) return;
+    try {
+      await fetch("api/data.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(db),
+      });
+    } catch (e) {}
+  }
+
+  function scheduleMysqlSync() {
+    if (!mysqlActive) return;
+    if (mysqlSyncTimer) clearTimeout(mysqlSyncTimer);
+    mysqlSyncTimer = setTimeout(() => {
+      pushDbToMysql();
+    }, 80);
+  }
+
+  async function saveAttachmentSmart(file) {
+    if (mysqlActive) {
+      try {
+        const fd = new FormData();
+        fd.append("file", file);
+        const resp = await fetch("api/upload.php", { method: "POST", body: fd });
+        const txt = await resp.text();
+        const json = JSON.parse(txt);
+        if (resp.ok && json && json.ok && json.fileUrl) {
+          return {
+            id: "",
+            name: json.fileName || file.name,
+            size: Number(json.fileSize) || file.size,
+            url: json.fileUrl,
+          };
+        }
+      } catch (e) {}
+    }
+    const saved = await PdfStore.saveFile(file);
+    return {
+      id: saved.pdfId,
+      name: saved.pdfName,
+      size: saved.pdfSize,
+      url: "",
+    };
+  }
+
+  async function initMysqlBackend() {
+    if (!/^https?:$/i.test(window.location.protocol)) return;
+    try {
+      const resp = await fetch("api/data.php", { cache: "no-store" });
+      if (!resp.ok) return;
+      const txt = await resp.text();
+      if (!txt || txt.trim().startsWith("<?php")) return;
+      const json = JSON.parse(txt);
+      if (!json || json.ok !== true || json.source !== "mysql") return;
+
+      mysqlActive = true;
+      if (json.empty || !json.data || !Array.isArray(json.data.courses) || !json.data.courses.length) {
+        ensureDefaultTasksInDb();
+        ensureDefaultMateriInDb();
+        await pushDbToMysql();
+      } else {
+        db = {
+          courses: Array.isArray(json.data.courses) ? json.data.courses : [],
+          tasks: Array.isArray(json.data.tasks) ? json.data.tasks : [],
+          materi: Array.isArray(json.data.materi) ? json.data.materi : [],
+          deletedDefaultIds: Array.isArray(json.data.deletedDefaultIds) ? json.data.deletedDefaultIds : [],
+        };
+        const c1 = ensureDefaultTasksInDb();
+        const c2 = ensureDefaultMateriInDb();
+        write(K.data, db);
+        renderAll();
+        if (c1 || c2) {
+          await pushDbToMysql();
+        }
+      }
+    } catch (e) {
+      mysqlActive = false;
+    }
+  }
+
   function save() {
     ensureDefaultTasksInDb();
     ensureDefaultMateriInDb();
     write(K.data, db);
+    scheduleMysqlSync();
   }
 
   let db = read(K.data, null);
@@ -1461,16 +1546,20 @@
       const pdfMeta = { pdfId: "", pdfName: "", pdfSize: 0, pdfUrl: "" };
       const picked = pdfState.pdfFile && pdfState.pdfFile.file;
       if (picked) {
-        const saved = await PdfStore.saveFile(picked);
-        Object.assign(pdfMeta, saved);
+        const saved = await saveAttachmentSmart(picked);
+        pdfMeta.pdfId = saved.id;
+        pdfMeta.pdfName = saved.name;
+        pdfMeta.pdfSize = saved.size;
+        pdfMeta.pdfUrl = saved.url;
       }
       const docMeta = { docId: "", docName: "", docSize: 0, docUrl: "" };
       const pickedDoc = pdfState.docFile && pdfState.docFile.file;
       if (pickedDoc) {
-        const savedDoc = await PdfStore.saveFile(pickedDoc);
-        docMeta.docId = savedDoc.pdfId;
-        docMeta.docName = savedDoc.pdfName;
-        docMeta.docSize = savedDoc.pdfSize;
+        const savedDoc = await saveAttachmentSmart(pickedDoc);
+        docMeta.docId = savedDoc.id;
+        docMeta.docName = savedDoc.name;
+        docMeta.docSize = savedDoc.size;
+        docMeta.docUrl = savedDoc.url;
       }
       const pNum = Number(d.pertemuan);
       const item = {
@@ -1513,11 +1602,11 @@
       const ps = pdfState.pdfFile;
       if (ps && ps.file) {
         if (x.pdfId) await PdfStore.deleteFile(x.pdfId);
-        const saved = await PdfStore.saveFile(ps.file);
-        x.pdfId = saved.pdfId;
-        x.pdfName = saved.pdfName;
-        x.pdfSize = saved.pdfSize;
-        x.pdfUrl = "";
+        const saved = await saveAttachmentSmart(ps.file);
+        x.pdfId = saved.id;
+        x.pdfName = saved.name;
+        x.pdfSize = saved.size;
+        x.pdfUrl = saved.url;
         delete x.pdfRemoved;
       } else if (ps && ps.removeExisting) {
         if (x.pdfId) await PdfStore.deleteFile(x.pdfId);
@@ -1531,11 +1620,11 @@
       const ds = pdfState.docFile;
       if (ds && ds.file) {
         if (x.docId) await PdfStore.deleteFile(x.docId);
-        const savedDoc = await PdfStore.saveFile(ds.file);
-        x.docId = savedDoc.pdfId;
-        x.docName = savedDoc.pdfName;
-        x.docSize = savedDoc.pdfSize;
-        x.docUrl = "";
+        const savedDoc = await saveAttachmentSmart(ds.file);
+        x.docId = savedDoc.id;
+        x.docName = savedDoc.name;
+        x.docSize = savedDoc.size;
+        x.docUrl = savedDoc.url;
         delete x.docRemoved;
       } else if (ds && ds.removeExisting) {
         if (x.docId) await PdfStore.deleteFile(x.docId);
@@ -1710,8 +1799,11 @@
       const pdfMeta = { pdfId: "", pdfName: "", pdfSize: 0, pdfUrl: "" };
       const picked = pdfState.pdfFile && pdfState.pdfFile.file;
       if (picked) {
-        const saved = await PdfStore.saveFile(picked);
-        Object.assign(pdfMeta, saved);
+        const saved = await saveAttachmentSmart(picked);
+        pdfMeta.pdfId = saved.id;
+        pdfMeta.pdfName = saved.name;
+        pdfMeta.pdfSize = saved.size;
+        pdfMeta.pdfUrl = saved.url;
       }
       db.materi.push({
         id: uid(),
@@ -1742,11 +1834,11 @@
       const ps = pdfState.pdfFile;
       if (ps && ps.file) {
         if (m.pdfId) await PdfStore.deleteFile(m.pdfId);
-        const saved = await PdfStore.saveFile(ps.file);
-        m.pdfId = saved.pdfId;
-        m.pdfName = saved.pdfName;
-        m.pdfSize = saved.pdfSize;
-        m.pdfUrl = "";
+        const saved = await saveAttachmentSmart(ps.file);
+        m.pdfId = saved.id;
+        m.pdfName = saved.name;
+        m.pdfSize = saved.size;
+        m.pdfUrl = saved.url;
         delete m.pdfRemoved;
       } else if (ps && ps.removeExisting) {
         if (m.pdfId) await PdfStore.deleteFile(m.pdfId);
@@ -1848,18 +1940,48 @@
 
   async function submitAuth(e) {
     e.preventDefault();
-    const users = read(K.users, []);
     const username = $("aUser").value.trim().toLowerCase(),
       pass = $("aPass").value;
     if (!username || !pass) return renderAuth("Username dan kata sandi wajib diisi.");
+    const nameInput = mode === "register" ? $("aName").value.trim() : "";
+    if (mode === "register" && !nameInput) return renderAuth("Nama lengkap wajib diisi.");
+
+    if (mysqlActive || /^https?:$/i.test(window.location.protocol)) {
+      try {
+        const resp = await fetch("api/auth.php", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: mode === "register" ? "register" : "login",
+            username,
+            password: pass,
+            name: nameInput,
+          }),
+        });
+        const txt = await resp.text();
+        if (txt && !txt.trim().startsWith("<?php")) {
+          const json = JSON.parse(txt);
+          if (json && json.source === "mysql") {
+            mysqlActive = true;
+          }
+          if (json && json.ok && json.user) {
+            startSession(json.user);
+            return;
+          }
+          if (json && json.error && mysqlActive) {
+            return renderAuth(json.error);
+          }
+        }
+      } catch (err) {}
+    }
+
+    const users = read(K.users, []);
     const h = await hash(pass);
     if (mode === "register") {
-      const name = $("aName").value.trim();
-      if (!name) return renderAuth("Nama lengkap wajib diisi.");
       if (users.some((u) => u.username === username)) return renderAuth("Username sudah dipakai.");
-      users.push({ username, name, pass: h });
+      users.push({ username, name: nameInput, pass: h });
       write(K.users, users);
-      startSession({ username, name });
+      startSession({ username, name: nameInput });
     } else {
       const u = users.find((x) => x.username === username && x.pass === h);
       if (!u) return renderAuth("Username atau kata sandi salah.");
@@ -1921,6 +2043,7 @@
     }
     renderAuth();
     renderAll();
+    initMysqlBackend();
     const hashNav = window.location.hash;
     if (hashNav && document.getElementById(hashNav.replace("#", ""))) {
       navigateToSection(hashNav);
