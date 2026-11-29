@@ -28,6 +28,10 @@
     pdfName: "Proposal_Website_1_Portal_Akademik_240511136.pdf",
     pdfSize: 1430248,
     pdfUrl: "assets/pdfs/Proposal_Website_1_Portal_Akademik_240511136.pdf",
+    docId: "",
+    docName: "Proposal_Website_1_Portal_Akademik_240511136.docx",
+    docSize: 8432397,
+    docUrl: "assets/docs/Proposal_Website_1_Portal_Akademik_240511136.docx",
     driveLink: PROPOSAL_WEB1_DRIVE_LINK,
     journalLink: JURNAL_DRIVE_LINK,
   };
@@ -43,6 +47,10 @@
     pdfName: "Proposal_Website_2_CSIRS_Cyber_Security_240511136.pdf",
     pdfSize: 2081059,
     pdfUrl: "assets/pdfs/Proposal_Website_2_CSIRS_Cyber_Security_240511136.pdf",
+    docId: "",
+    docName: "Proposal_Website_2_CSIRS_Cyber_Security_240511136.docx",
+    docSize: 5497660,
+    docUrl: "assets/docs/Proposal_Website_2_CSIRS_Cyber_Security_240511136.docx",
     driveLink: PROPOSAL_WEB2_DRIVE_LINK,
     journalLink: JURNAL_DRIVE_LINK,
   };
@@ -88,6 +96,10 @@
     pdfName: "Laporan_ADPL_Pertemuan_2_Analisis_Terstruktur_dan_OO_240511136.pdf",
     pdfSize: 943907,
     pdfUrl: "assets/pdfs/Laporan_ADPL_Pertemuan_2_Analisis_Terstruktur_dan_OO_240511136.pdf",
+    docId: "",
+    docName: "Laporan_ADPL_Pertemuan_2_Analisis_Terstruktur_dan_OO_240511136.docx",
+    docSize: 337258,
+    docUrl: "assets/docs/Laporan_ADPL_Pertemuan_2_Analisis_Terstruktur_dan_OO_240511136.docx",
     driveLink: "",
   };
 
@@ -133,6 +145,10 @@
     pdfName: "Laporan_ADPL_Pertemuan_5_Spesifikasi_Kebutuhan_SRS_240511136.pdf",
     pdfSize: 1100321,
     pdfUrl: "assets/pdfs/Laporan_ADPL_Pertemuan_5_Spesifikasi_Kebutuhan_SRS_240511136.pdf",
+    docId: "",
+    docName: "Laporan_ADPL_Pertemuan_5_Spesifikasi_Kebutuhan_SRS_240511136.docx",
+    docSize: 341147,
+    docUrl: "assets/docs/Laporan_ADPL_Pertemuan_5_Spesifikasi_Kebutuhan_SRS_240511136.docx",
     driveLink: "",
   };
 
@@ -148,6 +164,10 @@
     pdfName: "Laporan_ADPL_Pertemuan_6_Spesifikasi_Kebutuhan_SRS_240511136.pdf",
     pdfSize: 1090681,
     pdfUrl: "assets/pdfs/Laporan_ADPL_Pertemuan_6_Spesifikasi_Kebutuhan_SRS_240511136.pdf",
+    docId: "",
+    docName: "Laporan_ADPL_Pertemuan_6_Spesifikasi_Kebutuhan_SRS_240511136.docx",
+    docSize: 341156,
+    docUrl: "assets/docs/Laporan_ADPL_Pertemuan_6_Spesifikasi_Kebutuhan_SRS_240511136.docx",
     driveLink: "",
   };
 
@@ -528,6 +548,14 @@
             changed = true;
           }
         }
+        if (!existing.docId && !existing.docRemoved && def.docUrl) {
+          if (!existing.docName || existing.docUrl !== def.docUrl) {
+            existing.docName = def.docName;
+            existing.docSize = def.docSize || 0;
+            existing.docUrl = def.docUrl;
+            changed = true;
+          }
+        }
         if (existing.driveLink === REMOVED_PERTEMUAN_DRIVE_LINK) {
           existing.driveLink = def.driveLink || "";
           changed = true;
@@ -709,6 +737,35 @@
     </div>`;
   }
 
+  function renderDocBlock(kind, item) {
+    if (!item.docName) return "";
+    const sizeLabel = item.docSize
+      ? fmtSize(item.docSize)
+      : item.docId
+        ? "Word tersimpan"
+        : "DOCX";
+    return `<div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 bg-blue-50/85 px-3 py-2 rounded-xl border border-blue-100 mt-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <i class="fas fa-file-word text-blue-600 text-base shrink-0"></i>
+        <div class="min-w-0">
+          <p class="text-xs font-semibold text-gray-800 truncate" title="${esc(item.docName)}">${esc(item.docName)}</p>
+          <p class="text-[11px] text-gray-500">${esc(sizeLabel)} · Word</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="previewDoc('${kind}','${item.id}')" class="px-2.5 py-1 bg-white border border-blue-200 text-blue-600 hover:bg-blue-600 hover:text-white rounded-lg text-xs font-semibold transition">
+          <i class="fas fa-eye mr-0.5"></i> Lihat
+        </button>
+        <button type="button" onclick="downloadDoc('${kind}','${item.id}')" class="px-2.5 py-1 bg-blue-600 text-white hover:bg-blue-700 rounded-lg text-xs font-semibold transition" title="Unduh File Word (.docx)">
+          <i class="fas fa-download"></i>
+        </button>
+        <button type="button" onclick="removeItemDoc('${kind}','${item.id}')" class="px-2 py-1 bg-red-50 text-red-500 hover:bg-red-500 hover:text-white rounded-lg text-xs transition" title="Hapus Word">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+    </div>`;
+  }
+
   function renderLinkBlock(kind, item, rawUrl, fieldKey = "driveLink") {
     const href = normalizeUrl(rawUrl);
     if (!href) return "";
@@ -785,9 +842,18 @@
     }
   }
 
+  function setPreviewModalHeaderIcon(isWord) {
+    const ic = $("previewFileIcon");
+    if (!ic) return;
+    ic.className = isWord
+      ? "fas fa-file-word text-blue-600 text-lg shrink-0"
+      : "fas fa-file-pdf text-rose-500 text-lg shrink-0";
+  }
+
   window.previewPdf = async function (kind, id) {
     const item = getItemByKind(kind, id);
     if (!item) return;
+    setPreviewModalHeaderIcon(false);
 
     // 1. Jika file disimpan secara lokal di IndexedDB
     if (item.pdfId) {
@@ -925,6 +991,140 @@
     if (extHref) window.open(extHref, "_blank", "noopener,noreferrer");
   };
 
+  async function renderDocxBufferIntoContainer(arrayBuffer, container, fileName) {
+    if (!window.mammoth) throw new Error("Mammoth.js belum siap");
+    const result = await window.mammoth.convertToHtml({ arrayBuffer });
+    container.innerHTML = `<style>
+      .docx-sheet h1, .docx-sheet h2, .docx-sheet h3, .docx-sheet h4 { font-weight: 700; color: #111827; margin: 1rem 0 0.5rem; }
+      .docx-sheet h1 { font-size: 1.25rem; text-align: center; }
+      .docx-sheet h2 { font-size: 1.12rem; }
+      .docx-sheet p { margin: 0.45rem 0; line-height: 1.65; color: #1f2937; text-align: justify; }
+      .docx-sheet table { width: 100%; border-collapse: collapse; margin: 0.85rem 0; font-size: 0.85rem; }
+      .docx-sheet th, .docx-sheet td { border: 1px solid #d1d5db; padding: 0.45rem 0.6rem; vertical-align: top; text-align: left; }
+      .docx-sheet tr:first-child td, .docx-sheet th { background: #fdf2f8; font-weight: 600; }
+      .docx-sheet img { max-width: 100%; height: auto; margin: 0.75rem auto; display: block; border-radius: 0.5rem; }
+      .docx-sheet ul, .docx-sheet ol { padding-left: 1.5rem; margin: 0.45rem 0; }
+    </style>
+    <div class="docx-sheet bg-white rounded-xl shadow-md w-full max-w-3xl px-6 sm:px-12 py-8 sm:py-10 text-sm text-gray-800 overflow-x-auto">
+      ${result.value || `<p class="text-center text-gray-500">Dokumen Word siap diunduh (${esc(fileName)}).</p>`}
+    </div>`;
+  }
+
+  window.previewDoc = async function (kind, id) {
+    const item = getItemByKind(kind, id);
+    if (!item) return;
+    setPreviewModalHeaderIcon(true);
+
+    const tabBtn = $("previewNewTabBtn");
+    const dlBtn = $("previewDownloadBtn");
+    if (tabBtn) {
+      tabBtn.classList.add("hidden");
+      tabBtn.classList.remove("inline-flex");
+    }
+
+    if (item.docId) {
+      const rec = await PdfStore.getFile(item.docId);
+      if (!rec) {
+        showModal(
+          "File Word Tidak Ditemukan",
+          "File Word tersimpan di browser perangkat sebelumnya atau sudah terhapus. Silakan unggah ulang melalui tombol Ubah."
+        );
+        return;
+      }
+      const fileName = item.docName || rec.name || "dokumen.docx";
+      $("previewFileName").textContent = fileName;
+      dlBtn.classList.remove("hidden");
+      dlBtn.classList.add("inline-flex");
+      dlBtn.onclick = () => triggerBlobDownload(rec.blob, fileName);
+
+      const container = $("previewContainer");
+      container.innerHTML = `<div class="flex flex-col items-center justify-center py-12 text-gray-600 gap-2">
+        <i class="fas fa-spinner fa-spin text-2xl text-blue-600"></i>
+        <p class="text-sm font-medium">Memuat pratinjau dokumen Word...</p>
+      </div>`;
+      openOv($("filePreviewModal"));
+
+      try {
+        const buf = rec.buffer ? rec.buffer.slice(0) : await rec.blob.arrayBuffer();
+        await renderDocxBufferIntoContainer(buf, container, fileName);
+      } catch (err) {
+        container.innerHTML = `<div class="bg-white rounded-xl p-8 text-center shadow max-w-md">
+          <i class="fas fa-file-word text-blue-600 text-4xl mb-3"></i>
+          <p class="font-semibold text-gray-800 mb-2">${esc(fileName)}</p>
+          <p class="text-xs text-gray-500 mb-4">Klik tombol Unduh di atas untuk membuka dokumen di Microsoft Word.</p>
+        </div>`;
+      }
+      return;
+    }
+
+    if (item.docUrl && isLocalAssetPath(item.docUrl)) {
+      const assetPath = item.docUrl.replace(/^\.\//, "");
+      const fileName = item.docName || assetPath.split("/").pop() || "dokumen.docx";
+      $("previewFileName").textContent = fileName;
+      dlBtn.classList.remove("hidden");
+      dlBtn.classList.add("inline-flex");
+      dlBtn.onclick = () => triggerUrlDownload(assetPath, fileName);
+
+      const container = $("previewContainer");
+      container.innerHTML = `<div class="flex flex-col items-center justify-center py-12 text-gray-600 gap-2">
+        <i class="fas fa-spinner fa-spin text-2xl text-blue-600"></i>
+        <p class="text-sm font-medium">Memuat pratinjau dokumen Word...</p>
+      </div>`;
+      openOv($("filePreviewModal"));
+
+      try {
+        const resp = await fetch(assetPath);
+        if (!resp.ok) throw new Error("Gagal memuat file Word");
+        const buf = await resp.arrayBuffer();
+        await renderDocxBufferIntoContainer(buf, container, fileName);
+      } catch (err) {
+        container.innerHTML = `<div class="bg-white rounded-xl p-8 text-center shadow max-w-md">
+          <i class="fas fa-file-word text-blue-600 text-4xl mb-3"></i>
+          <p class="font-semibold text-gray-800 mb-2">${esc(fileName)}</p>
+          <p class="text-xs text-gray-500 mb-4">Klik tombol Unduh di kanan atas untuk mengunduh file Word (.docx).</p>
+        </div>`;
+      }
+      return;
+    }
+
+    showModal("File Word Tidak Tersedia", "File Word (.docx) belum diunggah.");
+  };
+
+  window.downloadDoc = async function (kind, id) {
+    const item = getItemByKind(kind, id);
+    if (!item) return;
+    if (item.docId) {
+      const rec = await PdfStore.getFile(item.docId);
+      if (!rec) {
+        showModal(
+          "File Word Tidak Ditemukan",
+          "File Word belum tersimpan di browser ini. Silakan unggah ulang melalui tombol Ubah."
+        );
+        return;
+      }
+      triggerBlobDownload(rec.blob, item.docName || rec.name || "dokumen.docx");
+      return;
+    }
+    if (item.docUrl && isLocalAssetPath(item.docUrl)) {
+      const assetPath = item.docUrl.replace(/^\.\//, "");
+      triggerUrlDownload(assetPath, item.docName || "dokumen.docx");
+    }
+  };
+
+  window.removeItemDoc = async function (kind, id) {
+    const item = getItemByKind(kind, id);
+    if (!item) return;
+    if (item.docId) await PdfStore.deleteFile(item.docId);
+    item.docId = "";
+    item.docName = "";
+    item.docSize = 0;
+    item.docUrl = "";
+    item.docRemoved = true;
+    save();
+    if (kind === "materi") renderMateri();
+    else renderTasks();
+  };
+
   window.removeItemPdf = async function (kind, id) {
     const item = getItemByKind(kind, id);
     if (!item) return;
@@ -972,19 +1172,21 @@
                 `<option value="${esc(o.value)}" ${String(o.value) === String(v) ? "selected" : ""}>${esc(o.label)}</option>`
             )
             .join("")}</select>`;
-        } else if (f.type === "pdf") {
+        } else if (f.type === "pdf" || f.type === "doc") {
+          const isWordField = f.type === "doc";
           pdfState[f.name] = {
+            kind: f.type,
             file: null,
             existingName: f.existingName || "",
             existingSize: f.existingSize || 0,
             removeExisting: false,
           };
           input = `<div class="space-y-2">
-            <label for="pdfInput_${f.name}" class="flex flex-col items-center justify-center gap-1.5 w-full px-4 py-4 border-2 border-dashed border-pink-300 rounded-xl bg-pink-50/60 hover:bg-pink-50 hover:border-primary transition cursor-pointer text-center">
-              <i class="fas fa-file-pdf text-rose-500 text-2xl pointer-events-none"></i>
-              <span class="text-sm font-semibold text-gray-700 pointer-events-none">Klik untuk pilih file PDF</span>
-              <span class="text-[11px] text-gray-500 pointer-events-none">Format .pdf (opsional)</span>
-              <input id="pdfInput_${f.name}" data-pdf-field="${f.name}" type="file" accept="application/pdf,.pdf" class="sr-only" />
+            <label for="pdfInput_${f.name}" class="flex flex-col items-center justify-center gap-1.5 w-full px-4 py-3.5 border-2 border-dashed ${isWordField ? "border-blue-300 bg-blue-50/50 hover:bg-blue-50 hover:border-blue-500" : "border-pink-300 bg-pink-50/60 hover:bg-pink-50 hover:border-primary"} rounded-xl transition cursor-pointer text-center">
+              <i class="fas ${isWordField ? "fa-file-word text-blue-600" : "fa-file-pdf text-rose-500"} text-2xl pointer-events-none"></i>
+              <span class="text-sm font-semibold text-gray-700 pointer-events-none">Klik untuk pilih file ${isWordField ? "Word (.docx)" : "PDF"}</span>
+              <span class="text-[11px] text-gray-500 pointer-events-none">Format ${isWordField ? ".docx / .doc" : ".pdf"} (opsional)</span>
+              <input id="pdfInput_${f.name}" data-pdf-field="${f.name}" type="file" accept="${isWordField ? ".docx,.doc,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/msword" : "application/pdf,.pdf"}" class="sr-only" />
             </label>
             <div id="pdfPreviewInfo_${f.name}"></div>
           </div>`;
@@ -1018,16 +1220,17 @@
         </div>`;
       } else if (st.existingName && !st.removeExisting) {
         const sz = st.existingSize ? ` (${fmtSize(st.existingSize)})` : "";
-        box.innerHTML = `<div class="flex items-center justify-between gap-2 bg-pink-50 border border-pink-200 rounded-xl px-3 py-2 text-xs">
+        const isW = st.kind === "doc";
+        box.innerHTML = `<div class="flex items-center justify-between gap-2 ${isW ? "bg-blue-50 border-blue-200" : "bg-pink-50 border-pink-200"} border rounded-xl px-3 py-2 text-xs">
           <div class="flex items-center gap-2 min-w-0">
-            <i class="fas fa-file-pdf text-rose-500 shrink-0"></i>
+            <i class="fas ${isW ? "fa-file-word text-blue-600" : "fa-file-pdf text-rose-500"} shrink-0"></i>
             <span class="font-semibold text-gray-700 truncate" title="${esc(st.existingName)}">Tersimpan: ${esc(st.existingName)}${esc(sz)}</span>
           </div>
           <button type="button" data-remove-existing-pdf="${name}" class="text-red-500 hover:text-red-700 font-semibold shrink-0 px-1.5">Hapus</button>
         </div>`;
       } else if (st.existingName && st.removeExisting) {
         box.innerHTML = `<div class="flex items-center justify-between gap-2 bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-xs text-gray-500">
-          <span>File PDF lama akan dihapus saat disimpan.</span>
+          <span>File lama akan dihapus saat disimpan.</span>
           <button type="button" data-undo-remove-pdf="${name}" class="text-primary hover:underline font-semibold shrink-0">Urungkan</button>
         </div>`;
       } else {
@@ -1042,12 +1245,16 @@
         fileEl.onchange = () => {
           const file = fileEl.files && fileEl.files[0];
           const er = $("formErr");
+          const isW = pdfState[name].kind === "doc";
           if (file) {
-            const isPdf =
-              file.type === "application/pdf" ||
-              file.name.toLowerCase().endsWith(".pdf");
-            if (!isPdf) {
-              er.textContent = "File yang dipilih harus berformat PDF (.pdf).";
+            const lower = file.name.toLowerCase();
+            const valid = isW
+              ? lower.endsWith(".docx") || lower.endsWith(".doc")
+              : file.type === "application/pdf" || lower.endsWith(".pdf");
+            if (!valid) {
+              er.textContent = isW
+                ? "File yang dipilih harus berformat Word (.docx / .doc)."
+                : "File yang dipilih harus berformat PDF (.pdf).";
               er.classList.remove("hidden");
               fileEl.value = "";
               return;
@@ -1094,7 +1301,7 @@
       er.classList.add("hidden");
       const data = Object.fromEntries(new FormData(e.target).entries());
       const missing = fields.find(
-        (f) => f.required && f.type !== "pdf" && !String(data[f.name] || "").trim()
+        (f) => f.required && f.type !== "pdf" && f.type !== "doc" && !String(data[f.name] || "").trim()
       );
       if (missing) {
         er.textContent = `"${missing.label}" wajib diisi.`;
@@ -1159,6 +1366,7 @@
           .map((x) => {
             const di = dueInfo(x);
             const pdfBlock = renderPdfBlock("task", x);
+            const docBlock = renderDocBlock("task", x);
             const linkBlock = renderLinkBlock("task", x, x.driveLink, "driveLink");
             const journalBlock = renderLinkBlock("task", x, x.journalLink, "journalLink");
 
@@ -1178,7 +1386,7 @@
           <div class="flex gap-2"><button type="button" class="icon-btn" title="Ubah" onclick="editTask('${x.id}')"><i class="fas fa-pen"></i></button>
           <button type="button" class="icon-btn danger" title="Hapus" onclick="delTask('${x.id}')"><i class="fas fa-trash"></i></button></div>
         </div>
-        ${pdfBlock || linkBlock || journalBlock ? `<div class="mt-3 pt-2 border-t border-pink-100">${pdfBlock}${linkBlock}${journalBlock}</div>` : ""}
+        ${pdfBlock || docBlock || linkBlock || journalBlock ? `<div class="mt-3 pt-2 border-t border-pink-100">${pdfBlock}${docBlock}${linkBlock}${journalBlock}</div>` : ""}
         </div>`;
           })
           .join("")
@@ -1200,6 +1408,7 @@
     if (!x) return;
     confirmDel("Hapus tugas?", `Tugas "${x.title}" akan dihapus.`, async () => {
       if (x.pdfId) await PdfStore.deleteFile(x.pdfId);
+      if (x.docId) await PdfStore.deleteFile(x.docId);
       if (!Array.isArray(db.deletedDefaultIds)) db.deletedDefaultIds = [];
       if (MANDATORY_DEFAULT_TASKS.some((def) => def.id === id) && !db.deletedDefaultIds.includes(id)) {
         db.deletedDefaultIds.push(id);
@@ -1225,6 +1434,13 @@
       existingSize: x.pdfSize || 0,
     },
     {
+      name: "docFile",
+      label: "File Word .docx (opsional)",
+      type: "doc",
+      existingName: x.docName || "",
+      existingSize: x.docSize || 0,
+    },
+    {
       name: "driveLink",
       label: "Link Tautan Utama (opsional)",
       type: "url",
@@ -1248,6 +1464,14 @@
         const saved = await PdfStore.saveFile(picked);
         Object.assign(pdfMeta, saved);
       }
+      const docMeta = { docId: "", docName: "", docSize: 0, docUrl: "" };
+      const pickedDoc = pdfState.docFile && pdfState.docFile.file;
+      if (pickedDoc) {
+        const savedDoc = await PdfStore.saveFile(pickedDoc);
+        docMeta.docId = savedDoc.pdfId;
+        docMeta.docName = savedDoc.pdfName;
+        docMeta.docSize = savedDoc.pdfSize;
+      }
       const pNum = Number(d.pertemuan);
       const item = {
         id: uid(),
@@ -1259,6 +1483,7 @@
         driveLink: normalizeUrl(d.driveLink),
         journalLink: normalizeUrl(d.journalLink),
         ...pdfMeta,
+        ...docMeta,
       };
       if (pNum > 0) item.pertemuan = pNum;
       db.tasks.push(item);
@@ -1301,6 +1526,24 @@
         x.pdfSize = 0;
         x.pdfUrl = "";
         x.pdfRemoved = true;
+      }
+
+      const ds = pdfState.docFile;
+      if (ds && ds.file) {
+        if (x.docId) await PdfStore.deleteFile(x.docId);
+        const savedDoc = await PdfStore.saveFile(ds.file);
+        x.docId = savedDoc.pdfId;
+        x.docName = savedDoc.pdfName;
+        x.docSize = savedDoc.pdfSize;
+        x.docUrl = "";
+        delete x.docRemoved;
+      } else if (ds && ds.removeExisting) {
+        if (x.docId) await PdfStore.deleteFile(x.docId);
+        x.docId = "";
+        x.docName = "";
+        x.docSize = 0;
+        x.docUrl = "";
+        x.docRemoved = true;
       }
       save();
       renderTasks();
