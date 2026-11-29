@@ -124,13 +124,27 @@ function ensure_schema(PDO $pdo): void
           `pdf_name` VARCHAR(255) NOT NULL DEFAULT '',
           `pdf_size` BIGINT NOT NULL DEFAULT 0,
           `pdf_url` VARCHAR(500) NOT NULL DEFAULT '',
+          `doc_name` VARCHAR(255) NOT NULL DEFAULT '',
+          `doc_size` BIGINT NOT NULL DEFAULT 0,
+          `doc_url` VARCHAR(500) NOT NULL DEFAULT '',
           `pdf_removed` TINYINT(1) NOT NULL DEFAULT 0,
+          `doc_removed` TINYINT(1) NOT NULL DEFAULT 0,
           `link_removed` TINYINT(1) NOT NULL DEFAULT 0,
           `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
           PRIMARY KEY (`id`),
           KEY `idx_materi_course` (`course_id`)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
     ");
+
+    // Migrasi kolom Word pada tabel materi bila tabel sudah pernah dibuat sebelumnya
+    $materiCols = array_column($pdo->query("SHOW COLUMNS FROM `materi`")->fetchAll(), 'Field');
+    if (!in_array('doc_name', $materiCols, true)) {
+        $pdo->exec("ALTER TABLE `materi`
+          ADD COLUMN `doc_name` VARCHAR(255) NOT NULL DEFAULT '' AFTER `pdf_url`,
+          ADD COLUMN `doc_size` BIGINT NOT NULL DEFAULT 0 AFTER `doc_name`,
+          ADD COLUMN `doc_url` VARCHAR(500) NOT NULL DEFAULT '' AFTER `doc_size`,
+          ADD COLUMN `doc_removed` TINYINT(1) NOT NULL DEFAULT 0 AFTER `pdf_removed`");
+    }
 
     $pdo->exec("
         CREATE TABLE IF NOT EXISTS `deleted_defaults` (

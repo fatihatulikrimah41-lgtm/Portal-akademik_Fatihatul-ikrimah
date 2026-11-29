@@ -78,9 +78,16 @@ try {
                 'pdfName' => (string) $r['pdf_name'],
                 'pdfSize' => (int) $r['pdf_size'],
                 'pdfUrl' => (string) $r['pdf_url'],
+                'docId' => '',
+                'docName' => (string) ($r['doc_name'] ?? ''),
+                'docSize' => (int) ($r['doc_size'] ?? 0),
+                'docUrl' => (string) ($r['doc_url'] ?? ''),
             ];
             if (((int) $r['pdf_removed']) === 1) {
                 $item['pdfRemoved'] = true;
+            }
+            if (((int) ($r['doc_removed'] ?? 0)) === 1) {
+                $item['docRemoved'] = true;
             }
             if (((int) $r['link_removed']) === 1) {
                 $item['linkRemoved'] = true;
@@ -231,8 +238,9 @@ try {
         $upMateri = $pdo->prepare("
             INSERT INTO `materi` (
               `id`, `course_id`, `pertemuan`, `title`, `description`, `link`,
-              `pdf_name`, `pdf_size`, `pdf_url`, `pdf_removed`, `link_removed`
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+              `pdf_name`, `pdf_size`, `pdf_url`, `doc_name`, `doc_size`, `doc_url`,
+              `pdf_removed`, `doc_removed`, `link_removed`
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ON DUPLICATE KEY UPDATE
               `course_id` = VALUES(`course_id`),
               `pertemuan` = VALUES(`pertemuan`),
@@ -242,7 +250,11 @@ try {
               `pdf_name` = VALUES(`pdf_name`),
               `pdf_size` = VALUES(`pdf_size`),
               `pdf_url` = VALUES(`pdf_url`),
+              `doc_name` = VALUES(`doc_name`),
+              `doc_size` = VALUES(`doc_size`),
+              `doc_url` = VALUES(`doc_url`),
               `pdf_removed` = VALUES(`pdf_removed`),
+              `doc_removed` = VALUES(`doc_removed`),
               `link_removed` = VALUES(`link_removed`)
         ");
         foreach ($materi as $m) {
@@ -261,7 +273,11 @@ try {
                 (string) ($m['pdfName'] ?? ''),
                 (int) ($m['pdfSize'] ?? 0),
                 (string) ($m['pdfUrl'] ?? ''),
+                (string) ($m['docName'] ?? ''),
+                (int) ($m['docSize'] ?? 0),
+                (string) ($m['docUrl'] ?? ''),
                 !empty($m['pdfRemoved']) ? 1 : 0,
+                !empty($m['docRemoved']) ? 1 : 0,
                 !empty($m['linkRemoved']) ? 1 : 0,
             ]);
         }

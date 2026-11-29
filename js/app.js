@@ -96,10 +96,6 @@
     pdfName: "Laporan_ADPL_Pertemuan_2_Analisis_Terstruktur_dan_OO_240511136.pdf",
     pdfSize: 943907,
     pdfUrl: "assets/pdfs/Laporan_ADPL_Pertemuan_2_Analisis_Terstruktur_dan_OO_240511136.pdf",
-    docId: "",
-    docName: "Laporan_ADPL_Pertemuan_2_Analisis_Terstruktur_dan_OO_240511136.docx",
-    docSize: 337258,
-    docUrl: "assets/docs/Laporan_ADPL_Pertemuan_2_Analisis_Terstruktur_dan_OO_240511136.docx",
     driveLink: "",
   };
 
@@ -145,10 +141,6 @@
     pdfName: "Laporan_ADPL_Pertemuan_5_Spesifikasi_Kebutuhan_SRS_240511136.pdf",
     pdfSize: 1100321,
     pdfUrl: "assets/pdfs/Laporan_ADPL_Pertemuan_5_Spesifikasi_Kebutuhan_SRS_240511136.pdf",
-    docId: "",
-    docName: "Laporan_ADPL_Pertemuan_5_Spesifikasi_Kebutuhan_SRS_240511136.docx",
-    docSize: 341147,
-    docUrl: "assets/docs/Laporan_ADPL_Pertemuan_5_Spesifikasi_Kebutuhan_SRS_240511136.docx",
     driveLink: "",
   };
 
@@ -164,10 +156,6 @@
     pdfName: "Laporan_ADPL_Pertemuan_6_Spesifikasi_Kebutuhan_SRS_240511136.pdf",
     pdfSize: 1090681,
     pdfUrl: "assets/pdfs/Laporan_ADPL_Pertemuan_6_Spesifikasi_Kebutuhan_SRS_240511136.pdf",
-    docId: "",
-    docName: "Laporan_ADPL_Pertemuan_6_Spesifikasi_Kebutuhan_SRS_240511136.docx",
-    docSize: 341156,
-    docUrl: "assets/docs/Laporan_ADPL_Pertemuan_6_Spesifikasi_Kebutuhan_SRS_240511136.docx",
     driveLink: "",
   };
 
@@ -182,6 +170,10 @@
     pdfName: "Pertemuan_1_Panduan_Manajemen_Referensi_Zotero_Mendeley_240511136.pdf",
     pdfSize: 779381,
     pdfUrl: "assets/pdfs/Pertemuan_1_Panduan_Manajemen_Referensi_Zotero_Mendeley_240511136.pdf",
+    docId: "",
+    docName: "Pertemuan_1_Panduan_Manajemen_Referensi_Zotero_Mendeley_240511136.docx",
+    docSize: 1168611,
+    docUrl: "assets/docs/Pertemuan_1_Panduan_Manajemen_Referensi_Zotero_Mendeley_240511136.docx",
   };
 
   const ADPL_MODUL_P2 = {
@@ -195,6 +187,10 @@
     pdfName: "Modul_ADPL_Pertemuan_2_Analisis_Terstruktur_dan_OO.pdf",
     pdfSize: 355858,
     pdfUrl: "assets/pdfs/Modul_ADPL_Pertemuan_2_Analisis_Terstruktur_dan_OO.pdf",
+    docId: "",
+    docName: "Modul_ADPL_Pertemuan_2_Analisis_Terstruktur_dan_OO.docx",
+    docSize: 176927,
+    docUrl: "assets/docs/Modul_ADPL_Pertemuan_2_Analisis_Terstruktur_dan_OO.docx",
   };
 
   const ADPL_MODUL_P3 = {
@@ -208,6 +204,10 @@
     pdfName: "Modul_ADPL_Pertemuan_3_Rekayasa_Kebutuhan_dan_Elisitasi.pdf",
     pdfSize: 283838,
     pdfUrl: "assets/pdfs/Modul_ADPL_Pertemuan_3_Rekayasa_Kebutuhan_dan_Elisitasi.pdf",
+    docId: "",
+    docName: "Modul_ADPL_Pertemuan_3_Rekayasa_Kebutuhan_dan_Elisitasi.docx",
+    docSize: 72564,
+    docUrl: "assets/docs/Modul_ADPL_Pertemuan_3_Rekayasa_Kebutuhan_dan_Elisitasi.docx",
   };
 
   const ADPL_MODUL_P4 = {
@@ -221,6 +221,10 @@
     pdfName: "Modul_ADPL_Pertemuan_4_Kebutuhan_Fungsional_User_Story_MoSCoW.pdf",
     pdfSize: 206538,
     pdfUrl: "assets/pdfs/Modul_ADPL_Pertemuan_4_Kebutuhan_Fungsional_User_Story_MoSCoW.pdf",
+    docId: "",
+    docName: "Modul_ADPL_Pertemuan_4_Kebutuhan_Fungsional_User_Story_MoSCoW.docx",
+    docSize: 28527,
+    docUrl: "assets/docs/Modul_ADPL_Pertemuan_4_Kebutuhan_Fungsional_User_Story_MoSCoW.docx",
   };
 
   const ADPL_MODUL_P5 = {
@@ -234,6 +238,10 @@
     pdfName: "Modul_ADPL_Pertemuan_5_Spesifikasi_Kebutuhan_SRS.pdf",
     pdfSize: 177506,
     pdfUrl: "assets/pdfs/Modul_ADPL_Pertemuan_5_Spesifikasi_Kebutuhan_SRS.pdf",
+    docId: "",
+    docName: "Modul_ADPL_Pertemuan_5_Spesifikasi_Kebutuhan_SRS.docx",
+    docSize: 27868,
+    docUrl: "assets/docs/Modul_ADPL_Pertemuan_5_Spesifikasi_Kebutuhan_SRS.docx",
   };
 
   const MANDATORY_DEFAULT_TASKS = [
@@ -548,6 +556,13 @@
             changed = true;
           }
         }
+        if (!def.docUrl && existing.docUrl && /^assets\/docs\/Laporan_ADPL_/i.test(existing.docUrl)) {
+          existing.docId = "";
+          existing.docName = "";
+          existing.docSize = 0;
+          existing.docUrl = "";
+          changed = true;
+        }
         if (!existing.docId && !existing.docRemoved && def.docUrl) {
           if (!existing.docName || existing.docUrl !== def.docUrl) {
             existing.docName = def.docName;
@@ -633,6 +648,14 @@
           }
           if (def.link && !existing.link && !existing.linkRemoved) {
             existing.link = def.link;
+            changed = true;
+          }
+        }
+        if (!existing.docId && !existing.docRemoved && def.docUrl) {
+          if (!existing.docName || existing.docUrl !== def.docUrl) {
+            existing.docName = def.docName;
+            existing.docSize = def.docSize || 0;
+            existing.docUrl = def.docUrl;
             changed = true;
           }
         }
@@ -1755,6 +1778,7 @@
       ? list
           .map((m) => {
             const pdfBlock = renderPdfBlock("materi", m);
+            const docBlock = renderDocBlock("materi", m);
             const linkBlock = renderLinkBlock("materi", m, m.link);
             return `<div class="card p-5 flex flex-col">
       <div class="flex justify-between items-start gap-2 mb-2"><span class="badge bg-fuchsia-100 text-fuchsia-600">${esc(courseName(m.courseId))}</span>
@@ -1765,7 +1789,7 @@
         <button type="button" class="icon-btn" title="Ubah" onclick="editMateri('${m.id}')"><i class="fas fa-pen"></i></button>
         <button type="button" class="icon-btn danger" title="Hapus" onclick="delMateri('${m.id}')"><i class="fas fa-trash"></i></button>
       </div>
-      ${pdfBlock || linkBlock ? `<div class="mt-3 pt-2 border-t border-pink-100">${pdfBlock}${linkBlock}</div>` : ""}
+      ${pdfBlock || docBlock || linkBlock ? `<div class="mt-3 pt-2 border-t border-pink-100">${pdfBlock}${docBlock}${linkBlock}</div>` : ""}
       </div>`;
           })
           .join("")
@@ -1784,6 +1808,13 @@
       type: "pdf",
       existingName: m.pdfName || "",
       existingSize: m.pdfSize || 0,
+    },
+    {
+      name: "docFile",
+      label: "File Word .docx (opsional)",
+      type: "doc",
+      existingName: m.docName || "",
+      existingSize: m.docSize || 0,
     },
     {
       name: "link",
@@ -1805,6 +1836,15 @@
         pdfMeta.pdfSize = saved.size;
         pdfMeta.pdfUrl = saved.url;
       }
+      const docMeta = { docId: "", docName: "", docSize: 0, docUrl: "" };
+      const pickedDoc = pdfState.docFile && pdfState.docFile.file;
+      if (pickedDoc) {
+        const savedDoc = await saveAttachmentSmart(pickedDoc);
+        docMeta.docId = savedDoc.id;
+        docMeta.docName = savedDoc.name;
+        docMeta.docSize = savedDoc.size;
+        docMeta.docUrl = savedDoc.url;
+      }
       db.materi.push({
         id: uid(),
         title: d.title.trim(),
@@ -1813,6 +1853,7 @@
         desc: (d.desc || "").trim(),
         link: normalizeUrl(d.link),
         ...pdfMeta,
+        ...docMeta,
       });
       save();
       renderMateri();
@@ -1848,6 +1889,24 @@
         m.pdfUrl = "";
         m.pdfRemoved = true;
       }
+
+      const ds = pdfState.docFile;
+      if (ds && ds.file) {
+        if (m.docId) await PdfStore.deleteFile(m.docId);
+        const savedDoc = await saveAttachmentSmart(ds.file);
+        m.docId = savedDoc.id;
+        m.docName = savedDoc.name;
+        m.docSize = savedDoc.size;
+        m.docUrl = savedDoc.url;
+        delete m.docRemoved;
+      } else if (ds && ds.removeExisting) {
+        if (m.docId) await PdfStore.deleteFile(m.docId);
+        m.docId = "";
+        m.docName = "";
+        m.docSize = 0;
+        m.docUrl = "";
+        m.docRemoved = true;
+      }
       save();
       renderMateri();
       renderCourses();
@@ -1858,6 +1917,7 @@
     const m = db.materi.find((x) => x.id === id);
     confirmDel("Hapus Materi?", `Materi "${m ? m.title : ""}" akan dihapus.`, async () => {
       if (m && m.pdfId) await PdfStore.deleteFile(m.pdfId);
+      if (m && m.docId) await PdfStore.deleteFile(m.docId);
       if (!Array.isArray(db.deletedDefaultIds)) db.deletedDefaultIds = [];
       if (MANDATORY_DEFAULT_MATERI.some((def) => def.id === id) && !db.deletedDefaultIds.includes(id)) {
         db.deletedDefaultIds.push(id);

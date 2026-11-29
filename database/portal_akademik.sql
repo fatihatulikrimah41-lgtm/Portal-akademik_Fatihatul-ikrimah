@@ -115,7 +115,7 @@ INSERT INTO `tasks` (
     'Laporan Tugas Individu ADPL Pertemuan 2: Analisis prinsip terstruktur (DFD & ERD), konsep berorientasi objek (objek, kelas, enkapsulasi, pewarisan, polimorfisme), serta perbandingan kedua pendekatan pada studi kasus SIPUS.',
     '2026-11-29', 1,
     'Laporan_ADPL_Pertemuan_2_Analisis_Terstruktur_dan_OO_240511136.pdf', 943907, 'assets/pdfs/Laporan_ADPL_Pertemuan_2_Analisis_Terstruktur_dan_OO_240511136.pdf',
-    'Laporan_ADPL_Pertemuan_2_Analisis_Terstruktur_dan_OO_240511136.docx', 337258, 'assets/docs/Laporan_ADPL_Pertemuan_2_Analisis_Terstruktur_dan_OO_240511136.docx',
+    '', 0, '',
     '', ''
   ),
   (
@@ -142,7 +142,7 @@ INSERT INTO `tasks` (
     'Laporan Tugas Individu ADPL Pertemuan 5: Penyusunan draf dokumen Software Requirements Specification (SRS) berdasarkan ISO/IEC/IEEE 29148, atribut kebutuhan terukur, matriks ketertelusuran, dan jawaban latihan mandiri.',
     '2026-11-29', 1,
     'Laporan_ADPL_Pertemuan_5_Spesifikasi_Kebutuhan_SRS_240511136.pdf', 1100321, 'assets/pdfs/Laporan_ADPL_Pertemuan_5_Spesifikasi_Kebutuhan_SRS_240511136.pdf',
-    'Laporan_ADPL_Pertemuan_5_Spesifikasi_Kebutuhan_SRS_240511136.docx', 341147, 'assets/docs/Laporan_ADPL_Pertemuan_5_Spesifikasi_Kebutuhan_SRS_240511136.docx',
+    '', 0, '',
     '', ''
   ),
   (
@@ -151,7 +151,7 @@ INSERT INTO `tasks` (
     'Laporan Tugas Individu ADPL Pertemuan 6: Spesifikasi kebutuhan perangkat lunak (SRS), matriks ketertelusuran kebutuhan dua arah (traceability matrix), analisis dampak perubahan, serta evaluasi validasi checklist peer review.',
     '2026-11-29', 1,
     'Laporan_ADPL_Pertemuan_6_Spesifikasi_Kebutuhan_SRS_240511136.pdf', 1090681, 'assets/pdfs/Laporan_ADPL_Pertemuan_6_Spesifikasi_Kebutuhan_SRS_240511136.pdf',
-    'Laporan_ADPL_Pertemuan_6_Spesifikasi_Kebutuhan_SRS_240511136.docx', 341156, 'assets/docs/Laporan_ADPL_Pertemuan_6_Spesifikasi_Kebutuhan_SRS_240511136.docx',
+    '', 0, '',
     '', ''
   ),
   (
@@ -221,7 +221,11 @@ CREATE TABLE IF NOT EXISTS `materi` (
   `pdf_name` VARCHAR(255) NOT NULL DEFAULT '',
   `pdf_size` BIGINT NOT NULL DEFAULT 0,
   `pdf_url` VARCHAR(500) NOT NULL DEFAULT '',
+  `doc_name` VARCHAR(255) NOT NULL DEFAULT '',
+  `doc_size` BIGINT NOT NULL DEFAULT 0,
+  `doc_url` VARCHAR(500) NOT NULL DEFAULT '',
   `pdf_removed` TINYINT(1) NOT NULL DEFAULT 0,
+  `doc_removed` TINYINT(1) NOT NULL DEFAULT 0,
   `link_removed` TINYINT(1) NOT NULL DEFAULT 0,
   `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
@@ -229,54 +233,59 @@ CREATE TABLE IF NOT EXISTS `materi` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO `materi` (
-  `id`, `course_id`, `pertemuan`, `title`, `description`, `link`, `pdf_name`, `pdf_size`, `pdf_url`
+  `id`, `course_id`, `pertemuan`, `title`, `description`, `link`, `pdf_name`, `pdf_size`, `pdf_url`, `doc_name`, `doc_size`, `doc_url`
 ) VALUES
   (
     'materi-zotero-mendeley-adpl', 'adpl', 1,
     'Pertemuan 1: Panduan Manajemen Referensi (Zotero & Mendeley)',
     'Modul Pembelajaran ADPL Pertemuan 1: Panduan manajemen referensi akademik menggunakan Zotero, Mendeley, Google Scholar, penyisipan sitasi & daftar pustaka otomatis di Microsoft Word, serta version control GitHub.',
     'https://github.com/fatihatulikrimah41-lgtm/Portal-akademik_Fatihatul-ikrimah',
-    'Pertemuan_1_Panduan_Manajemen_Referensi_Zotero_Mendeley_240511136.pdf', 779381, 'assets/pdfs/Pertemuan_1_Panduan_Manajemen_Referensi_Zotero_Mendeley_240511136.pdf'
+    'Pertemuan_1_Panduan_Manajemen_Referensi_Zotero_Mendeley_240511136.pdf', 779381, 'assets/pdfs/Pertemuan_1_Panduan_Manajemen_Referensi_Zotero_Mendeley_240511136.pdf',
+    'Pertemuan_1_Panduan_Manajemen_Referensi_Zotero_Mendeley_240511136.docx', 1168611, 'assets/docs/Pertemuan_1_Panduan_Manajemen_Referensi_Zotero_Mendeley_240511136.docx'
   ),
-  ('materi-adpl-intro', 'adpl', 1, 'Pengantar Analisis dan Desain Perangkat Lunak', 'SDLC, peran analis sistem, dan perbedaan analisis dengan desain.', '', '', 0, ''),
+  ('materi-adpl-intro', 'adpl', 1, 'Pengantar Analisis dan Desain Perangkat Lunak', 'SDLC, peran analis sistem, dan perbedaan analisis dengan desain.', '', '', 0, '', '', 0, ''),
   (
     'materi-adpl-p2', 'adpl', 2,
     'Pendekatan Analisis Terstruktur dan Berorientasi Objek',
     'Modul Pembelajaran ADPL Pertemuan 2: Prinsip analisis terstruktur (DFD & ERD), konsep dasar berorientasi objek (objek, kelas, enkapsulasi, pewarisan, polimorfisme), serta perbandingan kedua pendekatan pada studi kasus SIPUS.',
-    '', 'Modul_ADPL_Pertemuan_2_Analisis_Terstruktur_dan_OO.pdf', 355858, 'assets/pdfs/Modul_ADPL_Pertemuan_2_Analisis_Terstruktur_dan_OO.pdf'
+    '', 'Modul_ADPL_Pertemuan_2_Analisis_Terstruktur_dan_OO.pdf', 355858, 'assets/pdfs/Modul_ADPL_Pertemuan_2_Analisis_Terstruktur_dan_OO.pdf',
+    'Modul_ADPL_Pertemuan_2_Analisis_Terstruktur_dan_OO.docx', 176927, 'assets/docs/Modul_ADPL_Pertemuan_2_Analisis_Terstruktur_dan_OO.docx'
   ),
   (
     'materi-adpl-p3', 'adpl', 3,
     'Rekayasa Kebutuhan dan Teknik Elisitasi',
     'Modul Pembelajaran ADPL Pertemuan 3: Siklus rekayasa kebutuhan iteratif, identifikasi pemangku kepentingan (stakeholder), perbandingan teknik elisitasi (wawancara, observasi, kuesioner, FGD, prototyping), dan dokumentasi temuan berkode.',
-    '', 'Modul_ADPL_Pertemuan_3_Rekayasa_Kebutuhan_dan_Elisitasi.pdf', 283838, 'assets/pdfs/Modul_ADPL_Pertemuan_3_Rekayasa_Kebutuhan_dan_Elisitasi.pdf'
+    '', 'Modul_ADPL_Pertemuan_3_Rekayasa_Kebutuhan_dan_Elisitasi.pdf', 283838, 'assets/pdfs/Modul_ADPL_Pertemuan_3_Rekayasa_Kebutuhan_dan_Elisitasi.pdf',
+    'Modul_ADPL_Pertemuan_3_Rekayasa_Kebutuhan_dan_Elisitasi.docx', 72564, 'assets/docs/Modul_ADPL_Pertemuan_3_Rekayasa_Kebutuhan_dan_Elisitasi.docx'
   ),
   (
     'materi-adpl-p4', 'adpl', 4,
     'Kebutuhan Fungsional, Non-Fungsional, User Story, dan MoSCoW',
     'Modul Pembelajaran ADPL Pertemuan 4: Perumusan kebutuhan fungsional & non-fungsional terukur (ISO/IEC 25010), penulisan user story dengan kriteria INVEST & Given-When-Then, serta penentuan prioritas MoSCoW.',
-    '', 'Modul_ADPL_Pertemuan_4_Kebutuhan_Fungsional_User_Story_MoSCoW.pdf', 206538, 'assets/pdfs/Modul_ADPL_Pertemuan_4_Kebutuhan_Fungsional_User_Story_MoSCoW.pdf'
+    '', 'Modul_ADPL_Pertemuan_4_Kebutuhan_Fungsional_User_Story_MoSCoW.pdf', 206538, 'assets/pdfs/Modul_ADPL_Pertemuan_4_Kebutuhan_Fungsional_User_Story_MoSCoW.pdf',
+    'Modul_ADPL_Pertemuan_4_Kebutuhan_Fungsional_User_Story_MoSCoW.docx', 28527, 'assets/docs/Modul_ADPL_Pertemuan_4_Kebutuhan_Fungsional_User_Story_MoSCoW.docx'
   ),
   (
     'materi-adpl-p5', 'adpl', 5,
     'Spesifikasi Kebutuhan Perangkat Lunak (SRS)',
     'Modul Pembelajaran ADPL Pertemuan 5: Penyusunan dokumen Software Requirements Specification (SRS) berdasarkan standar ISO/IEC/IEEE 29148, atribut kebutuhan, matriks ketertelusuran (traceability matrix), dan validasi peer review.',
-    '', 'Modul_ADPL_Pertemuan_5_Spesifikasi_Kebutuhan_SRS.pdf', 177506, 'assets/pdfs/Modul_ADPL_Pertemuan_5_Spesifikasi_Kebutuhan_SRS.pdf'
+    '', 'Modul_ADPL_Pertemuan_5_Spesifikasi_Kebutuhan_SRS.pdf', 177506, 'assets/pdfs/Modul_ADPL_Pertemuan_5_Spesifikasi_Kebutuhan_SRS.pdf',
+    'Modul_ADPL_Pertemuan_5_Spesifikasi_Kebutuhan_SRS.docx', 27868, 'assets/docs/Modul_ADPL_Pertemuan_5_Spesifikasi_Kebutuhan_SRS.docx'
   ),
-  ('materi-imk-1',  'imk',  1, 'Prinsip Dasar Interaksi Manusia & Komputer', 'Konsep usability, user experience, dan sejarah singkat IMK.', '', '', 0, ''),
-  ('materi-imk-2',  'imk',  2, '10 Heuristik Nielsen', 'Sepuluh prinsip evaluasi antarmuka beserta contoh pelanggarannya.', '', '', 0, ''),
-  ('materi-pbp-1',  'pbp',  1, 'Konsep Platform & Framework', 'Perbedaan platform web, mobile, dan desktop serta pemilihan framework.', '', '', 0, ''),
-  ('materi-pbp-2',  'pbp',  2, 'Arsitektur MVC', 'Pemisahan model, view, dan controller dalam aplikasi web.', '', '', 0, ''),
-  ('materi-tti-1',  'tti',  1, 'Dasar Penulisan Ilmiah', 'Struktur karya tulis ilmiah, kaidah bahasa, dan etika kutipan.', '', '', 0, ''),
-  ('materi-tti-2',  'tti',  2, 'Metode Penelitian Kuantitatif & Kualitatif', 'Perbedaan pendekatan, instrumen, dan teknik analisis data.', '', '', 0, ''),
-  ('materi-mpti-1', 'mpti', 1, 'Siklus Hidup Proyek TI', 'Fase inisiasi, perencanaan, eksekusi, pemantauan, dan penutupan proyek.', '', '', 0, ''),
-  ('materi-mpti-2', 'mpti', 2, 'Manajemen Ruang Lingkup & Waktu', 'Penyusunan WBS, estimasi durasi, dan penjadwalan proyek.', '', '', 0, ''),
-  ('materi-aik4-1', 'aik4', 1, 'Islam dan Ilmu Pengetahuan', 'Pandangan Islam tentang ilmu dan hubungan antara akal dan wahyu.', '', '', 0, ''),
-  ('materi-aik4-2', 'aik4', 2, 'Etika dan Tanggung Jawab Ilmuwan', 'Nilai amanah dan tanggung jawab dalam pengembangan teknologi.', '', '', 0, ''),
-  ('materi-aicp-1', 'aicp', 1, 'Pengenalan Platform Komputasi AI', 'Ekosistem GPU, cloud, dan framework untuk pengembangan AI.', '', '', 0, ''),
-  ('materi-aicp-2', 'aicp', 2, 'Pipeline Machine Learning', 'Dari pengumpulan data, pelatihan, evaluasi, hingga deployment model.', '', '', 0, ''),
-  ('materi-arvr-1', 'arvr', 1, 'Dasar Teknologi AR dan VR', 'Perbedaan AR, VR, dan MR serta komponen perangkat kerasnya.', '', '', 0, ''),
-  ('materi-arvr-2', 'arvr', 2, 'Pengembangan AR dengan Unity', 'Tracking, plane detection, dan penempatan objek 3D.', '', '', 0, '')
+  ('materi-imk-1',  'imk',  1, 'Prinsip Dasar Interaksi Manusia & Komputer', 'Konsep usability, user experience, dan sejarah singkat IMK.', '', '', 0, '', '', 0, ''),
+  ('materi-imk-2',  'imk',  2, '10 Heuristik Nielsen', 'Sepuluh prinsip evaluasi antarmuka beserta contoh pelanggarannya.', '', '', 0, '', '', 0, ''),
+  ('materi-pbp-1',  'pbp',  1, 'Konsep Platform & Framework', 'Perbedaan platform web, mobile, dan desktop serta pemilihan framework.', '', '', 0, '', '', 0, ''),
+  ('materi-pbp-2',  'pbp',  2, 'Arsitektur MVC', 'Pemisahan model, view, dan controller dalam aplikasi web.', '', '', 0, '', '', 0, ''),
+  ('materi-tti-1',  'tti',  1, 'Dasar Penulisan Ilmiah', 'Struktur karya tulis ilmiah, kaidah bahasa, dan etika kutipan.', '', '', 0, '', '', 0, ''),
+  ('materi-tti-2',  'tti',  2, 'Metode Penelitian Kuantitatif & Kualitatif', 'Perbedaan pendekatan, instrumen, dan teknik analisis data.', '', '', 0, '', '', 0, ''),
+  ('materi-mpti-1', 'mpti', 1, 'Siklus Hidup Proyek TI', 'Fase inisiasi, perencanaan, eksekusi, pemantauan, dan penutupan proyek.', '', '', 0, '', '', 0, ''),
+  ('materi-mpti-2', 'mpti', 2, 'Manajemen Ruang Lingkup & Waktu', 'Penyusunan WBS, estimasi durasi, dan penjadwalan proyek.', '', '', 0, '', '', 0, ''),
+  ('materi-aik4-1', 'aik4', 1, 'Islam dan Ilmu Pengetahuan', 'Pandangan Islam tentang ilmu dan hubungan antara akal dan wahyu.', '', '', 0, '', '', 0, ''),
+  ('materi-aik4-2', 'aik4', 2, 'Etika dan Tanggung Jawab Ilmuwan', 'Nilai amanah dan tanggung jawab dalam pengembangan teknologi.', '', '', 0, '', '', 0, ''),
+  ('materi-aicp-1', 'aicp', 1, 'Pengenalan Platform Komputasi AI', 'Ekosistem GPU, cloud, dan framework untuk pengembangan AI.', '', '', 0, '', '', 0, ''),
+  ('materi-aicp-2', 'aicp', 2, 'Pipeline Machine Learning', 'Dari pengumpulan data, pelatihan, evaluasi, hingga deployment model.', '', '', 0, '', '', 0, ''),
+  ('materi-arvr-1', 'arvr', 1, 'Dasar Teknologi AR dan VR', 'Perbedaan AR, VR, dan MR serta komponen perangkat kerasnya.', '', '', 0, '', '', 0, ''),
+  ('materi-arvr-2', 'arvr', 2, 'Pengembangan AR dengan Unity', 'Tracking, plane detection, dan penempatan objek 3D.', '', '', 0, '', '', 0, '')
 ON DUPLICATE KEY UPDATE
   `title` = VALUES(`title`),
   `description` = VALUES(`description`);
