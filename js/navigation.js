@@ -1,4 +1,37 @@
 /* Portal Akademik - Navigation */
+function setMobileMenuState(open) {
+  const mobileMenu = document.getElementById("mobile-menu");
+  const btn = document.getElementById("mobile-menu-btn");
+  const icon = document.getElementById("mobile-menu-icon");
+  if (!mobileMenu) return;
+
+  mobileMenu.classList.toggle("is-open", open);
+  mobileMenu.setAttribute("aria-hidden", open ? "false" : "true");
+  document.body.classList.toggle("overflow-hidden", open);
+
+  if (btn) {
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  if (icon) {
+    icon.classList.toggle("fa-bars", !open);
+    icon.classList.toggle("fa-times", open);
+  }
+}
+
+function openMobileMenu() {
+  setMobileMenuState(true);
+}
+
+function closeMobileMenu() {
+  setMobileMenuState(false);
+}
+
+function toggleMobileMenu() {
+  const mobileMenu = document.getElementById("mobile-menu");
+  if (!mobileMenu) return;
+  setMobileMenuState(!mobileMenu.classList.contains("is-open"));
+}
+
 function navigateToSection(sectionHash) {
   const targetId = (sectionHash || "#beranda").replace("#", "");
   const sections = document.querySelectorAll(".page-section");
@@ -13,8 +46,7 @@ function navigateToSection(sectionHash) {
     }
   });
 
-  const mobileMenu = document.getElementById("mobile-menu");
-  if (mobileMenu) mobileMenu.classList.add("hidden");
+  closeMobileMenu();
 
   document.querySelectorAll(".nav-link").forEach((link) => {
     const href = link.getAttribute("href");
@@ -51,6 +83,18 @@ document.addEventListener("DOMContentLoaded", function () {
         e.preventDefault();
         navigateToSection(href);
       }
+    }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      closeMobileMenu();
+    }
+  });
+
+  window.addEventListener("resize", function () {
+    if (window.innerWidth >= 768) {
+      closeMobileMenu();
     }
   });
 });

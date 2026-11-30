@@ -36,7 +36,7 @@
     <!-- PDF.js & Mammoth.js (Word .docx preview) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
-    <link rel="stylesheet" href="css/style.css?v=20261130v17" />
+    <link rel="stylesheet" href="css/style.css?v=20261130v24" />
 
     <style>
       button,
@@ -375,7 +375,7 @@
             >
               TI
             </div>
-            <span class="font-bold text-xl text-secondary hidden sm:block"
+            <span class="font-bold text-lg sm:text-xl text-secondary"
               >Portal Akademik</span
             >
           </div>
@@ -407,6 +407,7 @@
           </div>
           <div class="hidden md:flex items-center gap-2.5">
             <span
+              id="syncStatusDesktop"
               class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full px-3 py-1.5 shadow-sm"
             >
               <i class="fas fa-cloud text-emerald-600"></i>
@@ -439,63 +440,128 @@
             <button
               type="button"
               id="mobile-menu-btn"
-              onclick="document.getElementById('mobile-menu').classList.toggle('hidden')"
-              class="text-gray-600 hover:text-primary focus:outline-none p-2"
+              onclick="toggleMobileMenu()"
+              aria-label="Buka menu navigasi"
+              aria-expanded="false"
+              class="w-10 h-10 rounded-xl bg-white/85 border border-pink-200 text-secondary hover:text-primary hover:bg-pink-50 focus:outline-none flex items-center justify-center shadow-sm transition active:scale-95"
             >
-              <i class="fas fa-bars text-2xl pointer-events-none"></i>
+              <i id="mobile-menu-icon" class="fas fa-bars text-lg pointer-events-none"></i>
             </button>
           </div>
         </div>
       </div>
+    </nav>
+
+    <!-- Mobile Side Drawer Menu -->
+    <div id="mobile-menu" class="mobile-drawer md:hidden" aria-hidden="true">
       <div
-        id="mobile-menu"
-        class="hidden md:hidden bg-white/95 backdrop-blur-md border-t border-pink-100 absolute w-full z-[60] shadow-lg"
+        id="mobile-menu-backdrop"
+        class="mobile-drawer-backdrop"
+        onclick="closeMobileMenu()"
+      ></div>
+      <aside
+        id="mobile-menu-panel"
+        class="mobile-drawer-panel"
+        role="dialog"
+        aria-label="Menu Navigasi"
       >
-        <div class="px-4 pt-2 pb-4 space-y-2 sm:px-3">
+        <div
+          class="flex items-center justify-between px-5 py-4 bg-gradient-to-r from-pink-50 via-rose-50 to-white border-b border-pink-100"
+        >
+          <div class="flex items-center gap-2.5">
+            <div
+              class="w-9 h-9 bg-gradient-to-br from-primary to-rose-400 text-white rounded-xl flex items-center justify-center font-bold text-base shadow-md shadow-pink-200"
+            >
+              TI
+            </div>
+            <div>
+              <div class="font-bold text-sm text-secondary leading-tight">
+                Portal Akademik
+              </div>
+              <div class="text-[11px] text-gray-500">Menu Navigasi</div>
+            </div>
+          </div>
+          <button
+            type="button"
+            onclick="closeMobileMenu()"
+            aria-label="Tutup menu"
+            class="w-9 h-9 rounded-xl bg-white border border-pink-200 text-gray-500 hover:text-primary hover:bg-pink-50 flex items-center justify-center transition shadow-sm"
+          >
+            <i class="fas fa-times text-base pointer-events-none"></i>
+          </button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto px-4 py-4 space-y-1.5">
           <a
             href="#beranda"
             onclick="navigateToSection('#beranda')"
-            class="nav-link block bg-pink-50 text-primary px-3 py-2 rounded-md text-base font-bold border-l-4 border-primary"
-            >Beranda</a
+            class="nav-link flex items-center gap-3 bg-pink-50 text-primary px-3.5 py-3 rounded-xl text-sm font-bold border-l-4 border-primary transition"
           >
+            <i class="fas fa-home w-5 text-center pointer-events-none"></i>
+            <span>Beranda</span>
+          </a>
           <a
             href="#tugas"
             onclick="navigateToSection('#tugas')"
-            class="nav-link block text-gray-600 hover:bg-pink-50 hover:text-primary px-3 py-2 rounded-md text-base font-medium border-l-4 border-transparent"
-            >Daftar Tugas</a
+            class="nav-link flex items-center gap-3 text-gray-600 hover:bg-pink-50 hover:text-primary px-3.5 py-3 rounded-xl text-sm font-medium border-l-4 border-transparent transition"
           >
+            <i class="fas fa-tasks w-5 text-center pointer-events-none"></i>
+            <span>Daftar Tugas</span>
+          </a>
           <a
             href="#matakuliah"
             onclick="navigateToSection('#matakuliah')"
-            class="nav-link block text-gray-600 hover:bg-pink-50 hover:text-primary px-3 py-2 rounded-md text-base font-medium border-l-4 border-transparent"
-            >Mata Kuliah</a
+            class="nav-link flex items-center gap-3 text-gray-600 hover:bg-pink-50 hover:text-primary px-3.5 py-3 rounded-xl text-sm font-medium border-l-4 border-transparent transition"
           >
+            <i class="fas fa-book-open w-5 text-center pointer-events-none"></i>
+            <span>Mata Kuliah</span>
+          </a>
           <a
             href="#materi"
             onclick="navigateToSection('#materi')"
-            class="nav-link block text-gray-600 hover:bg-pink-50 hover:text-primary px-3 py-2 rounded-md text-base font-medium border-l-4 border-transparent"
-            >Materi</a
+            class="nav-link flex items-center gap-3 text-gray-600 hover:bg-pink-50 hover:text-primary px-3.5 py-3 rounded-xl text-sm font-medium border-l-4 border-transparent transition"
           >
+            <i class="fas fa-folder-open w-5 text-center pointer-events-none"></i>
+            <span>Materi</span>
+          </a>
+        </div>
+
+        <div class="px-4 py-4 border-t border-pink-100 bg-pink-50/40 space-y-3">
+          <div
+            class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white border border-pink-100 shadow-sm"
+          >
+            <div class="flex items-center gap-2 min-w-0">
+              <i class="far fa-user-circle text-primary text-lg shrink-0"></i>
+              <span
+                id="navUserM"
+                class="text-xs font-semibold text-gray-700 truncate"
+              ></span>
+            </div>
+            <span
+              id="syncStatusMobile"
+              class="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full px-2 py-0.5 shrink-0"
+            >
+              <i class="fas fa-cloud text-[9px]"></i> <span>Sync</span>
+            </span>
+          </div>
           <button
             type="button"
-            onclick="logout()"
-            class="w-full text-left block text-gray-600 hover:bg-pink-50 hover:text-primary px-3 py-2 rounded-md text-base font-medium border-l-4 border-transparent"
+            onclick="closeMobileMenu(); logout();"
+            class="w-full flex items-center justify-center gap-2 text-sm font-semibold text-primary bg-white hover:bg-primary hover:text-white border border-pink-300 rounded-xl px-4 py-2.5 shadow-sm transition"
           >
-            <i class="fas fa-sign-out-alt mr-1"></i> Keluar (<span
-              id="navUserM"
-            ></span
-            >)
+            <i class="fas fa-sign-out-alt pointer-events-none"></i>
+            <span>Keluar</span>
           </button>
         </div>
-      </div>
-    </nav>
+      </aside>
+    </div>
 
     <!-- Main Content -->
     <main class="flex-grow flex flex-col relative z-10">
       <!-- Hero Section -->
       <section
         id="beranda"
-        class="page-section w-full pt-16 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative page-transition"
+        class="page-section w-full pt-8 sm:pt-16 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative page-transition"
       >
         <div class="lg:flex lg:items-center lg:justify-between gap-12 relative z-10">
           <div class="lg:w-1/2">
@@ -910,8 +976,9 @@
         } catch (e) {}
       })();
     </script>
-    <script src="js/navigation.js?v=20261130v23"></script>
-    <script src="js/app-v20.js?v=20261130v23"></script>
+    <script src="js/navigation.js?v=20261130v26"></script>
+    <script src="js/supabase-config.js?v=20261130v26"></script>
+    <script src="js/app-v20.js?v=20261130v26"></script>
     <script>
       (function () {
         try {

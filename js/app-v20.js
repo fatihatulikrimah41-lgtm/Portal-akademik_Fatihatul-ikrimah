@@ -1,6 +1,6 @@
 /* [v20] Portal Akademik - Fatihatul Ikrimah (Updated: Proposal Website 1 & Website 2 C-SIRS + PDF Preview & Upload) */
 (function () {
-  window.PORTAL_BUILD = "v23-20261130";
+  window.PORTAL_BUILD = "v26-20261130";
   try { console.log("Portal build", window.PORTAL_BUILD); } catch (e) {}
   const K = {
     users: "portalAkademik.v12.users",
@@ -83,7 +83,12 @@
     pdfName: "Pertemuan_1_Panduan_Manajemen_Referensi_Zotero_Mendeley_240511136.pdf",
     pdfSize: 779381,
     pdfUrl: "assets/pdfs/Pertemuan_1_Panduan_Manajemen_Referensi_Zotero_Mendeley_240511136.pdf",
-    driveLink: "https://github.com/fatihatulikrimah41-lgtm/Portal-akademik_Fatihatul-ikrimah",
+    docId: "",
+    docName: "240511136_FATIHATUL IKRIMAH_TI24D.docx",
+    docSize: 1168611,
+    docUrl: "assets/docs/Pertemuan_1_Panduan_Manajemen_Referensi_Zotero_Mendeley_240511136.docx",
+    driveLink: "https://drive.google.com/drive/folders/10p8K4ODRbW3ulm8cmFXM9InV1n9d00hI?usp=sharing",
+    journalLink: "https://github.com/fatihatulikrimah41-lgtm/Portal-akademik_Fatihatul-ikrimah",
   };
 
   const ADPL_TASK_P2 = {
@@ -95,10 +100,10 @@
     due: "2026-11-29",
     done: true,
     pdfId: "",
-    pdfName: "Laporan_ADPL_Pertemuan_2_Analisis_Terstruktur_dan_OO_240511136.pdf",
+    pdfName: "Laporan_Tugas_Individu_ADPL_Pertemuan_2_Fatihatul_Ikrimah_240511136.pdf",
     pdfSize: 943907,
     pdfUrl: "assets/pdfs/Laporan_ADPL_Pertemuan_2_Analisis_Terstruktur_dan_OO_240511136.pdf",
-    driveLink: "",
+    driveLink: "https://drive.google.com/drive/folders/1l9OZBgVzkZgLCNTflWvIcQoOLgUsuwkt?usp=sharing",
   };
 
   const ADPL_TASK_P3 = {
@@ -110,14 +115,15 @@
     due: "2026-11-29",
     done: true,
     pdfId: "",
-    pdfName: "Laporan_ADPL_Pertemuan_3_Rekayasa_Kebutuhan_dan_Elisitasi_240511136.pdf",
+    pdfName: "Laporan Fatihatul ikrimah Pertemuan 3.pdf",
     pdfSize: 361438,
     pdfUrl: "assets/pdfs/Laporan_ADPL_Pertemuan_3_Rekayasa_Kebutuhan_dan_Elisitasi_240511136.pdf",
     docId: "",
-    docName: "Laporan_ADPL_Pertemuan_3_Rekayasa_Kebutuhan_dan_Elisitasi_240511136.docx",
+    docName: "Laporan Fatihatul ikrimah Pertemuan 3.docx",
     docSize: 386828,
     docUrl: "assets/docs/Laporan_ADPL_Pertemuan_3_Rekayasa_Kebutuhan_dan_Elisitasi_240511136.docx",
-    driveLink: "https://drive.google.com/drive/folders/1hYJpP7uKkgrCexNysqJWL9k0cs0CD_JZ?usp=sharing",
+    driveLink: "https://drive.google.com/drive/folders/1ZfF1CcT_QJzyGBXi9TBRJdCoWMcvTpC6?usp=sharing",
+    journalLink: "https://drive.google.com/drive/folders/1hYJpP7uKkgrCexNysqJWL9k0cs0CD_JZ?usp=sharing",
   };
 
   const ADPL_TASK_P4 = {
@@ -129,10 +135,10 @@
     due: "2026-11-29",
     done: true,
     pdfId: "",
-    pdfName: "Makalah_ADPL_Pertemuan_4_Kebutuhan_User_Story_MoSCoW_240511136.pdf",
+    pdfName: "240511136_Fatihatul ikrimah_TI24D_KEBUTUHAN FUNGSIONAL, NON-FUNGSIONAL,USER STORY, DAN PRIORITAS MOSCOW.pdf",
     pdfSize: 419054,
     pdfUrl: "assets/pdfs/Makalah_ADPL_Pertemuan_4_Kebutuhan_User_Story_MoSCoW_240511136.pdf",
-    driveLink: "",
+    driveLink: "https://drive.google.com/drive/folders/11hFsYeQh-V1ead9Mw126iBrkNEAvK7Mg?usp=sharing",
   };
 
   const ADPL_TASK_P5 = {
@@ -144,10 +150,10 @@
     due: "2026-11-29",
     done: true,
     pdfId: "",
-    pdfName: "Laporan_ADPL_Pertemuan_5_Spesifikasi_Kebutuhan_SRS_240511136.pdf",
+    pdfName: "Laporan_Tugas_Individu_ADPL_Pertemuan_5_SRS_Fatihatul_Ikrimah_240511136.pdf",
     pdfSize: 1100321,
     pdfUrl: "assets/pdfs/Laporan_ADPL_Pertemuan_5_Spesifikasi_Kebutuhan_SRS_240511136.pdf",
-    driveLink: "",
+    driveLink: "https://drive.google.com/drive/folders/1JdomKkne-FuZukH-NeQfQ_O3DpoBAUyi?usp=sharing",
   };
 
   const ADPL_TASK_P6 = {
@@ -159,10 +165,10 @@
     due: "2026-11-29",
     done: true,
     pdfId: "",
-    pdfName: "Laporan_ADPL_Pertemuan_6_Spesifikasi_Kebutuhan_SRS_240511136.pdf",
+    pdfName: "Laporan_Tugas_Individu_ADPL_Pertemuan_6_SRS_Fatihatul_Ikrimah_240511136.pdf",
     pdfSize: 1090681,
     pdfUrl: "assets/pdfs/Laporan_ADPL_Pertemuan_6_Spesifikasi_Kebutuhan_SRS_240511136.pdf",
-    driveLink: "",
+    driveLink: "https://drive.google.com/drive/folders/1VjKXQENlvQ5HLZCBTKqfa4E8w2JDVjgH?usp=sharing",
   };
 
   const ZOTERO_MENDELEY_MATERI = {
@@ -322,6 +328,9 @@
   };
   const isLocalAssetPath = (url) =>
     /^(assets\/|\.\/assets\/|uploads\/|\.\/uploads\/)/i.test(String(url || "").trim());
+  const isCloudFileUrl = (url) =>
+    /^https?:\/\/[^/]+\.supabase\.co\/storage\/v1\/object\/public\//i.test(String(url || "").trim());
+  const isDirectFileUrl = (url) => isLocalAssetPath(url) || isCloudFileUrl(url);
   const normalizeUrl = (url) => {
     const s = String(url || "").trim();
     if (!s) return "";
@@ -579,6 +588,43 @@
       changed = true;
     }
 
+    // Patch sekali jalan (v25): selaraskan tugas Pertemuan 1-6 persis dengan folder Google Drive
+    // (nama file, Word Pertemuan 1 & 3, tautan folder Drive P1-P6, dan Referensi Jurnal P3).
+    if (!db.patchV25 && !db.deletedDefaultIds.includes("__patchV25")) {
+      const pTasks = [
+        ZOTERO_MENDELEY_TASK,
+        ADPL_TASK_P2,
+        ADPL_TASK_P3,
+        ADPL_TASK_P4,
+        ADPL_TASK_P5,
+        ADPL_TASK_P6,
+      ];
+      for (const def of pTasks) {
+        if (db.deletedDefaultIds.includes(def.id)) continue;
+        const ex = db.tasks.find((t) => t.id === def.id);
+        if (!ex) continue;
+        if (!ex.pdfId && !ex.pdfRemoved && def.pdfUrl) {
+          ex.pdfName = def.pdfName;
+          ex.pdfSize = def.pdfSize || 0;
+          ex.pdfUrl = def.pdfUrl;
+        }
+        if (!ex.docId && !ex.docRemoved && def.docUrl) {
+          ex.docName = def.docName;
+          ex.docSize = def.docSize || 0;
+          ex.docUrl = def.docUrl;
+        }
+        if (!ex.driveRemoved && def.driveLink) {
+          ex.driveLink = def.driveLink;
+        }
+        if (!ex.journalRemoved && def.journalLink) {
+          ex.journalLink = def.journalLink;
+        }
+      }
+      db.patchV25 = true;
+      db.deletedDefaultIds.push("__patchV25");
+      changed = true;
+    }
+
     for (const def of MANDATORY_DEFAULT_TASKS) {
       if (db.deletedDefaultIds.includes(def.id)) continue;
       let existing = db.tasks.find(
@@ -736,6 +782,55 @@
 
   let mysqlActive = false;
   let mysqlSyncTimer = null;
+  let cloudActive = false;
+  let cloudSyncTimer = null;
+
+  function getSupabaseConfig() {
+    const cfg = window.SUPABASE_CONFIG || {};
+    const url = String(cfg.url || "").trim().replace(/\/+$/, "");
+    const anonKey = String(cfg.anonKey || "").trim();
+    const bucket = String(cfg.bucket || "portal-files").trim() || "portal-files";
+    if (!url || !anonKey) return null;
+    return { url, anonKey, bucket };
+  }
+
+  function setSyncBadge(label, tone = "emerald") {
+    const clsMap = {
+      emerald: {
+        desktop:
+          "inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full px-3 py-1.5 shadow-sm",
+        mobile:
+          "inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full px-2 py-0.5 shrink-0",
+        icon: "fas fa-cloud text-emerald-600",
+      },
+      amber: {
+        desktop:
+          "inline-flex items-center gap-1.5 text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-200 rounded-full px-3 py-1.5 shadow-sm",
+        mobile:
+          "inline-flex items-center gap-1 text-[10px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 rounded-full px-2 py-0.5 shrink-0",
+        icon: "fas fa-cloud text-amber-500",
+      },
+      rose: {
+        desktop:
+          "inline-flex items-center gap-1.5 text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-full px-3 py-1.5 shadow-sm",
+        mobile:
+          "inline-flex items-center gap-1 text-[10px] font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-full px-2 py-0.5 shrink-0",
+        icon: "fas fa-exclamation-circle text-rose-500",
+      },
+    };
+    const st = clsMap[tone] || clsMap.emerald;
+    const d = $("syncStatusDesktop");
+    if (d) {
+      d.className = st.desktop;
+      d.innerHTML = `<i class="${st.icon}"></i><span>${esc(label)}</span>`;
+    }
+    const m = $("syncStatusMobile");
+    if (m) {
+      m.className = st.mobile;
+      const shortLabel = label.replace("Cloud Aktif", "Cloud").replace("Lokal (Browser)", "Lokal");
+      m.innerHTML = `<i class="${st.icon} text-[9px]"></i> <span>${esc(shortLabel)}</span>`;
+    }
+  }
 
   async function pushDbToMysql() {
     if (!mysqlActive) return;
@@ -756,7 +851,74 @@
     }, 80);
   }
 
+  async function pushDbToCloud() {
+    if (!cloudActive) return;
+    const cfg = getSupabaseConfig();
+    if (!cfg) return;
+    setSyncBadge("Menyimpan...", "amber");
+    try {
+      const resp = await fetch(`${cfg.url}/rest/v1/portal_state?on_conflict=id`, {
+        method: "POST",
+        headers: {
+          apikey: cfg.anonKey,
+          Authorization: `Bearer ${cfg.anonKey}`,
+          "Content-Type": "application/json",
+          Prefer: "resolution=merge-duplicates",
+        },
+        body: JSON.stringify({
+          id: "main",
+          payload: db,
+          updated_at: new Date().toISOString(),
+        }),
+      });
+      if (!resp.ok) throw new Error("HTTP " + resp.status);
+      setSyncBadge("Cloud Aktif", "emerald");
+    } catch (e) {
+      setSyncBadge("Gagal Sync", "rose");
+    }
+  }
+
+  function scheduleCloudSync() {
+    if (!cloudActive) return;
+    if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
+    cloudSyncTimer = setTimeout(() => {
+      pushDbToCloud();
+    }, 120);
+  }
+
+  async function uploadFileToSupabase(file) {
+    const cfg = getSupabaseConfig();
+    if (!cfg) return null;
+    const safeName = String(file.name || "dokumen")
+      .replace(/[^a-zA-Z0-9._-]+/g, "_")
+      .slice(-120);
+    const key = `${Date.now()}_${uid()}_${safeName}`;
+    const resp = await fetch(`${cfg.url}/storage/v1/object/${encodeURIComponent(cfg.bucket)}/${key}`, {
+      method: "POST",
+      headers: {
+        apikey: cfg.anonKey,
+        Authorization: `Bearer ${cfg.anonKey}`,
+        "Content-Type": file.type || "application/octet-stream",
+        "x-upsert": "true",
+      },
+      body: file,
+    });
+    if (!resp.ok) throw new Error("Upload gagal (" + resp.status + ")");
+    return {
+      id: "",
+      name: file.name,
+      size: file.size,
+      url: `${cfg.url}/storage/v1/object/public/${encodeURIComponent(cfg.bucket)}/${key}`,
+    };
+  }
+
   async function saveAttachmentSmart(file) {
+    if (cloudActive) {
+      try {
+        const uploaded = await uploadFileToSupabase(file);
+        if (uploaded && uploaded.url) return uploaded;
+      } catch (e) {}
+    }
     if (mysqlActive) {
       try {
         const fd = new FormData();
@@ -783,6 +945,72 @@
     };
   }
 
+  async function pullFromSupabase(isInitial = false) {
+    const cfg = getSupabaseConfig();
+    if (!cfg) return false;
+    try {
+      const resp = await fetch(`${cfg.url}/rest/v1/portal_state?id=eq.main&select=payload`, {
+        headers: {
+          apikey: cfg.anonKey,
+          Authorization: `Bearer ${cfg.anonKey}`,
+        },
+        cache: "no-store",
+      });
+      if (!resp.ok) return false;
+      const rows = await resp.json();
+      cloudActive = true;
+      const remote = Array.isArray(rows) && rows[0] && rows[0].payload ? rows[0].payload : null;
+      if (!remote || !Array.isArray(remote.courses) || !remote.courses.length) {
+        if (isInitial) {
+          ensureDefaultTasksInDb();
+          ensureDefaultMateriInDb();
+          await pushDbToCloud();
+        }
+        setSyncBadge("Cloud Aktif", "emerald");
+        return true;
+      }
+      db = {
+        courses: Array.isArray(remote.courses) ? remote.courses : [],
+        tasks: Array.isArray(remote.tasks) ? remote.tasks : [],
+        materi: Array.isArray(remote.materi) ? remote.materi : [],
+        deletedDefaultIds: Array.isArray(remote.deletedDefaultIds) ? remote.deletedDefaultIds : [],
+      };
+      const c1 = ensureDefaultTasksInDb();
+      const c2 = ensureDefaultMateriInDb();
+      write(K.data, db);
+      renderAll();
+      if (c1 || c2) {
+        await pushDbToCloud();
+      } else {
+        setSyncBadge("Cloud Aktif", "emerald");
+      }
+      return true;
+    } catch (e) {
+      if (isInitial) {
+        cloudActive = false;
+        setSyncBadge("Lokal (Browser)", "amber");
+      }
+      return false;
+    }
+  }
+
+  async function initSupabaseBackend() {
+    const cfg = getSupabaseConfig();
+    if (!cfg) {
+      setSyncBadge("Lokal (Browser)", "amber");
+      return;
+    }
+    setSyncBadge("Menghubungkan...", "amber");
+    const ok = await pullFromSupabase(true);
+    if (ok) {
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible" && cloudActive && !cloudSyncTimer) {
+          pullFromSupabase(false);
+        }
+      });
+    }
+  }
+
   async function initMysqlBackend() {
     if (!/^https?:$/i.test(window.location.protocol)) return;
     try {
@@ -794,6 +1022,7 @@
       if (!json || json.ok !== true || json.source !== "mysql") return;
 
       mysqlActive = true;
+      setSyncBadge("MySQL Aktif", "emerald");
       if (json.empty || !json.data || !Array.isArray(json.data.courses) || !json.data.courses.length) {
         ensureDefaultTasksInDb();
         ensureDefaultMateriInDb();
@@ -823,6 +1052,7 @@
     ensureDefaultMateriInDb();
     write(K.data, db);
     scheduleMysqlSync();
+    scheduleCloudSync();
   }
 
   let db = read(K.data, null);
@@ -949,9 +1179,21 @@
     if (!href) return "";
     const isDrive = /drive\.google\.com/i.test(href);
     const isGithub = /github\.com/i.test(href);
-    const isJournal = fieldKey === "journalLink" || /1aiSuQXcu7SjsMxXMoJ6YYG5d1HlaRyx_/i.test(href);
+    const isJournal =
+      !isGithub &&
+      (fieldKey === "journalLink" ||
+        /1aiSuQXcu7SjsMxXMoJ6YYG5d1HlaRyx_|1hYJpP7uKkgrCexNysqJWL9k0cs0CD_JZ/i.test(href));
     const isProposalFolder =
       /1cUp3g93QyEdAX4ZJR-qjXEQQVVYXfgrZ|1-4L5u3i-4vJ7YBASO5_SO8ySZF9P4LqV/i.test(href);
+    const isPertemuanFolder =
+      isDrive &&
+      !isJournal &&
+      !isProposalFolder &&
+      item &&
+      item.pertemuan &&
+      /10p8K4ODRbW3ulm8cmFXM9InV1n9d00hI|1l9OZBgVzkZgLCNTflWvIcQoOLgUsuwkt|1ZfF1CcT_QJzyGBXi9TBRJdCoWMcvTpC6|11hFsYeQh-V1ead9Mw126iBrkNEAvK7Mg|1JdomKkne-FuZukH-NeQfQ_O3DpoBAUyi|1VjKXQENlvQ5HLZCBTKqfa4E8w2JDVjgH/i.test(
+        href
+      );
     const iconCls = isJournal
       ? isDrive
         ? "fab fa-google-drive text-emerald-600"
@@ -963,15 +1205,17 @@
           : "fas fa-link text-primary";
     const linkTitle = isJournal
       ? isDrive
-        ? "Google Drive - Folder Jurnal Referensi"
-        : "Link Jurnal / Referensi"
+        ? "Google Drive - Referensi Jurnal"
+        : "Link Referensi Jurnal"
       : isProposalFolder
         ? "Google Drive - Folder Proposal"
-        : isDrive
-          ? "Google Drive - Folder Tugas & PDF"
-          : isGithub
-            ? "Repositori GitHub Proyek"
-            : "Link Tautan Proyek";
+        : isPertemuanFolder
+          ? `Google Drive - Folder Pertemuan ${item.pertemuan}`
+          : isDrive
+            ? "Google Drive - Folder Tugas & PDF"
+            : isGithub
+              ? "Repositori GitHub Proyek"
+              : "Link Tautan Proyek";
     return `<div class="flex items-center justify-between gap-2 bg-rose-50/80 px-3 py-2 rounded-xl border border-pink-100 mt-2">
       <div class="flex items-center gap-2 min-w-0">
         <i class="${iconCls} text-sm shrink-0"></i>
@@ -1076,17 +1320,20 @@
       }
     }
 
-    // 2. Jika file merupakan aset PDF di dalam repositori (assets/pdfs/...)
-    if (item.pdfUrl && isLocalAssetPath(item.pdfUrl)) {
-      const assetPath = item.pdfUrl.replace(/^\.\//, "");
+    // 2. Jika file merupakan aset PDF di repositori atau file Cloud Storage Supabase
+    if (item.pdfUrl && isDirectFileUrl(item.pdfUrl)) {
+      const assetPath = isLocalAssetPath(item.pdfUrl) ? item.pdfUrl.replace(/^\.\//, "") : item.pdfUrl;
       const fileName = item.pdfName || assetPath.split("/").pop() || "dokumen.pdf";
+      const dlHref = isCloudFileUrl(assetPath)
+        ? assetPath + (assetPath.includes("?") ? "&" : "?") + "download=" + encodeURIComponent(fileName)
+        : assetPath;
 
       $("previewFileName").textContent = fileName;
       const dlBtn = $("previewDownloadBtn");
       const tabBtn = $("previewNewTabBtn");
       dlBtn.classList.remove("hidden");
       dlBtn.classList.add("inline-flex");
-      dlBtn.onclick = () => triggerUrlDownload(assetPath, fileName);
+      dlBtn.onclick = () => triggerUrlDownload(dlHref, fileName);
       tabBtn.classList.remove("hidden");
       tabBtn.classList.add("inline-flex");
       tabBtn.href = assetPath;
@@ -1099,7 +1346,7 @@
       openOv($("filePreviewModal"));
 
       try {
-        const resp = await fetch(assetPath);
+        const resp = await fetch(assetPath + (assetPath.includes("?") ? "&" : "?") + "v=" + encodeURIComponent(window.PORTAL_BUILD || Date.now()));
         if (!resp.ok) throw new Error("Gagal memuat PDF");
         const buf = await resp.arrayBuffer();
         await renderPdfBytesIntoContainer(new Uint8Array(buf), container);
@@ -1158,9 +1405,13 @@
       triggerBlobDownload(rec.blob, item.pdfName || rec.name || "dokumen.pdf");
       return;
     }
-    if (item.pdfUrl && isLocalAssetPath(item.pdfUrl)) {
-      const assetPath = item.pdfUrl.replace(/^\.\//, "");
-      triggerUrlDownload(assetPath, item.pdfName || "proposal.pdf");
+    if (item.pdfUrl && isDirectFileUrl(item.pdfUrl)) {
+      const assetPath = isLocalAssetPath(item.pdfUrl) ? item.pdfUrl.replace(/^\.\//, "") : item.pdfUrl;
+      const fileName = item.pdfName || "dokumen.pdf";
+      const dlHref = isCloudFileUrl(assetPath)
+        ? assetPath + (assetPath.includes("?") ? "&" : "?") + "download=" + encodeURIComponent(fileName)
+        : assetPath;
+      triggerUrlDownload(dlHref, fileName);
       return;
     }
     const extHref = item.pdfUrl
@@ -1235,13 +1486,16 @@
       return;
     }
 
-    if (item.docUrl && isLocalAssetPath(item.docUrl)) {
-      const assetPath = item.docUrl.replace(/^\.\//, "");
+    if (item.docUrl && isDirectFileUrl(item.docUrl)) {
+      const assetPath = isLocalAssetPath(item.docUrl) ? item.docUrl.replace(/^\.\//, "") : item.docUrl;
       const fileName = item.docName || assetPath.split("/").pop() || "dokumen.docx";
+      const dlHref = isCloudFileUrl(assetPath)
+        ? assetPath + (assetPath.includes("?") ? "&" : "?") + "download=" + encodeURIComponent(fileName)
+        : assetPath;
       $("previewFileName").textContent = fileName;
       dlBtn.classList.remove("hidden");
       dlBtn.classList.add("inline-flex");
-      dlBtn.onclick = () => triggerUrlDownload(assetPath, fileName);
+      dlBtn.onclick = () => triggerUrlDownload(dlHref, fileName);
 
       const container = $("previewContainer");
       container.innerHTML = `<div class="flex flex-col items-center justify-center py-12 text-gray-600 gap-2">
@@ -1251,7 +1505,7 @@
       openOv($("filePreviewModal"));
 
       try {
-        const resp = await fetch(assetPath);
+        const resp = await fetch(assetPath + (assetPath.includes("?") ? "&" : "?") + "v=" + encodeURIComponent(window.PORTAL_BUILD || Date.now()));
         if (!resp.ok) throw new Error("Gagal memuat file Word");
         const buf = await resp.arrayBuffer();
         await renderDocxBufferIntoContainer(buf, container, fileName);
@@ -1283,9 +1537,13 @@
       triggerBlobDownload(rec.blob, item.docName || rec.name || "dokumen.docx");
       return;
     }
-    if (item.docUrl && isLocalAssetPath(item.docUrl)) {
-      const assetPath = item.docUrl.replace(/^\.\//, "");
-      triggerUrlDownload(assetPath, item.docName || "dokumen.docx");
+    if (item.docUrl && isDirectFileUrl(item.docUrl)) {
+      const assetPath = isLocalAssetPath(item.docUrl) ? item.docUrl.replace(/^\.\//, "") : item.docUrl;
+      const fileName = item.docName || "dokumen.docx";
+      const dlHref = isCloudFileUrl(assetPath)
+        ? assetPath + (assetPath.includes("?") ? "&" : "?") + "download=" + encodeURIComponent(fileName)
+        : assetPath;
+      triggerUrlDownload(dlHref, fileName);
     }
   };
 
@@ -2179,7 +2437,9 @@
     }
     renderAuth();
     renderAll();
-    initMysqlBackend();
+    initMysqlBackend().then(() => {
+      if (!mysqlActive) initSupabaseBackend();
+    });
     const hashNav = window.location.hash;
     if (hashNav && document.getElementById(hashNav.replace("#", ""))) {
       navigateToSection(hashNav);
