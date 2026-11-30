@@ -124,8 +124,8 @@ INSERT INTO `tasks` (
     'Laporan Tugas Individu ADPL Pertemuan 3: Siklus rekayasa kebutuhan perangkat lunak, pemetaan pemangku kepentingan (stakeholder), instrumen wawancara & observasi elisitasi, serta dokumentasi temuan kebutuhan berkode.',
     '2026-11-29', 1,
     'Laporan_ADPL_Pertemuan_3_Rekayasa_Kebutuhan_dan_Elisitasi_240511136.pdf', 361438, 'assets/pdfs/Laporan_ADPL_Pertemuan_3_Rekayasa_Kebutuhan_dan_Elisitasi_240511136.pdf',
-    '', 0, '',
-    '', ''
+    'Laporan_ADPL_Pertemuan_3_Rekayasa_Kebutuhan_dan_Elisitasi_240511136.docx', 386828, 'assets/docs/Laporan_ADPL_Pertemuan_3_Rekayasa_Kebutuhan_dan_Elisitasi_240511136.docx',
+    'https://drive.google.com/drive/folders/1hYJpP7uKkgrCexNysqJWL9k0cs0CD_JZ?usp=sharing', ''
   ),
   (
     'tugas-adpl-p4', 'adpl', 4,
@@ -206,7 +206,18 @@ INSERT INTO `tasks` (
   )
 ON DUPLICATE KEY UPDATE
   `title` = VALUES(`title`),
-  `description` = VALUES(`description`);
+  `description` = VALUES(`description`),
+  `pdf_name` = VALUES(`pdf_name`),
+  `pdf_size` = VALUES(`pdf_size`),
+  `pdf_url` = VALUES(`pdf_url`),
+  `doc_name` = VALUES(`doc_name`),
+  `doc_size` = VALUES(`doc_size`),
+  `doc_url` = VALUES(`doc_url`),
+  `drive_link` = VALUES(`drive_link`),
+  `journal_link` = VALUES(`journal_link`),
+  `pdf_removed` = 0,
+  `doc_removed` = 0,
+  `drive_removed` = 0;
 
 -- ----------------------------------------------------------------------------
 -- 4. Tabel Materi Perkuliahan (materi)

@@ -1,5 +1,7 @@
-/* Portal Akademik - Fatihatul Ikrimah (Updated: Proposal Website 1 & Website 2 C-SIRS + PDF Preview & Upload) */
+/* [v16] Portal Akademik - Fatihatul Ikrimah (Updated: Proposal Website 1 & Website 2 C-SIRS + PDF Preview & Upload) */
 (function () {
+  window.PORTAL_BUILD = "v16-20261130";
+  try { console.log("Portal build", window.PORTAL_BUILD); } catch (e) {}
   const K = {
     users: "portalAkademik.v12.users",
     session: "portalAkademik.session",
@@ -115,7 +117,7 @@
     docName: "Laporan_ADPL_Pertemuan_3_Rekayasa_Kebutuhan_dan_Elisitasi_240511136.docx",
     docSize: 386828,
     docUrl: "assets/docs/Laporan_ADPL_Pertemuan_3_Rekayasa_Kebutuhan_dan_Elisitasi_240511136.docx",
-    driveLink: "",
+    driveLink: "https://drive.google.com/drive/folders/1hYJpP7uKkgrCexNysqJWL9k0cs0CD_JZ?usp=sharing",
   };
 
   const ADPL_TASK_P4 = {
@@ -535,6 +537,35 @@
     if (!Array.isArray(db.deletedDefaultIds)) db.deletedDefaultIds = [];
     let changed = false;
 
+    // Patch sekali jalan (v19): pastikan PDF, Word, dan link Drive Pertemuan 3 langsung muncul.
+    if (!db.patchV19) {
+      const p3List = db.tasks.filter(
+        (t) =>
+          t.id === "tugas-adpl-p3" ||
+          (t.courseId === "adpl" && Number(t.pertemuan) === 3) ||
+          /pertemuan\s*3.*rekayasa\s*kebutuhan/i.test(String(t.title || ""))
+      );
+      p3List.forEach((p3) => {
+        p3.pdfId = "";
+        p3.pdfName = ADPL_TASK_P3.pdfName;
+        p3.pdfSize = ADPL_TASK_P3.pdfSize;
+        p3.pdfUrl = ADPL_TASK_P3.pdfUrl;
+        delete p3.pdfRemoved;
+        p3.docId = "";
+        p3.docName = ADPL_TASK_P3.docName;
+        p3.docSize = ADPL_TASK_P3.docSize;
+        p3.docUrl = ADPL_TASK_P3.docUrl;
+        delete p3.docRemoved;
+        p3.driveLink = ADPL_TASK_P3.driveLink;
+        delete p3.driveRemoved;
+      });
+      db.patchV16 = true;
+      db.patchV17 = true;
+      db.patchV18 = true;
+      db.patchV19 = true;
+      changed = true;
+    }
+
     for (const def of MANDATORY_DEFAULT_TASKS) {
       if (db.deletedDefaultIds.includes(def.id)) continue;
       let existing = db.tasks.find(
@@ -621,6 +652,15 @@
     if (!db || !Array.isArray(db.materi)) return false;
     if (!Array.isArray(db.deletedDefaultIds)) db.deletedDefaultIds = [];
     let changed = false;
+
+    // Patch sekali jalan (v13): pastikan modul Pertemuan 6 tampil walau data lama di browser
+    // pernah menandainya terhapus. Setelah itu penghapusan manual tetap dihormati.
+    if (!db.patchV13) {
+      db.deletedDefaultIds = db.deletedDefaultIds.filter((id) => id !== "materi-adpl-p6");
+      db.materi = db.materi.filter((m) => m.id !== "materi-adpl-p6");
+      db.patchV13 = true;
+      changed = true;
+    }
 
     const oldUmlIdx = db.materi.findIndex(
       (m) => m.courseId === "adpl" && Number(m.pertemuan) === 2 && m.title === "Pemodelan dengan UML" && !m.pdfName
@@ -1492,7 +1532,13 @@
             const di = dueInfo(x);
             const pdfBlock = renderPdfBlock("task", x);
             const docBlock = renderDocBlock("task", x);
-            const linkBlock = renderLinkBlock("task", x, x.driveLink, "driveLink");
+            const isP3Task =
+              x.id === "tugas-adpl-p3" ||
+              (x.courseId === "adpl" && Number(x.pertemuan) === 3) ||
+              /pertemuan\s*3.*rekayasa\s*kebutuhan/i.test(String(x.title || ""));
+            const effectiveDrive =
+              x.driveLink || (isP3Task && !x.driveRemoved ? ADPL_TASK_P3.driveLink : "");
+            const linkBlock = renderLinkBlock("task", x, effectiveDrive, "driveLink");
             const journalBlock = renderLinkBlock("task", x, x.journalLink, "journalLink");
 
             return `<div class="card p-5 flex flex-col ${x.done ? "opacity-95" : ""}">

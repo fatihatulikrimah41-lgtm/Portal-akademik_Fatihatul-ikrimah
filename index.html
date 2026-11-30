@@ -32,7 +32,7 @@
     <!-- PDF.js & Mammoth.js (Word .docx preview) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
-    <link rel="stylesheet" href="css/style.css?v=20261130v13" />
+    <link rel="stylesheet" href="css/style.css?v=20261130v17" />
 
     <style>
       button,
@@ -742,6 +742,7 @@
           <span>&copy; 2026</span>
           <span class="font-semibold text-gray-700">Fatihatul Ikrimah</span>.
           <span>Portal Akademik</span>
+          <span class="text-[11px] text-gray-400">· v19</span>
           <i class="fas fa-heart text-primary text-xs pointer-events-none"></i>
         </div>
         <div class="flex items-center gap-4 text-gray-400">
@@ -887,7 +888,40 @@
     </div>
 
     <!-- Script Navigasi & Aplikasi -->
-    <script src="js/navigation.js?v=20261130v13"></script>
-    <script src="js/app.js?v=20261130v13"></script>
+    <script>
+      (function () {
+        try {
+          var key = "portalAkademik.v12.data";
+          var raw = localStorage.getItem(key);
+          if (!raw) return;
+          var d = JSON.parse(raw);
+          if (!d || !Array.isArray(d.tasks) || d.patchV19) return;
+          d.tasks.forEach(function (t) {
+            if (
+              t.id === "tugas-adpl-p3" ||
+              (t.courseId === "adpl" && Number(t.pertemuan) === 3) ||
+              /pertemuan\s*3.*rekayasa\s*kebutuhan/i.test(String(t.title || ""))
+            ) {
+              t.pdfId = "";
+              t.pdfName = "Laporan_ADPL_Pertemuan_3_Rekayasa_Kebutuhan_dan_Elisitasi_240511136.pdf";
+              t.pdfSize = 361438;
+              t.pdfUrl = "assets/pdfs/Laporan_ADPL_Pertemuan_3_Rekayasa_Kebutuhan_dan_Elisitasi_240511136.pdf";
+              delete t.pdfRemoved;
+              t.docId = "";
+              t.docName = "Laporan_ADPL_Pertemuan_3_Rekayasa_Kebutuhan_dan_Elisitasi_240511136.docx";
+              t.docSize = 386828;
+              t.docUrl = "assets/docs/Laporan_ADPL_Pertemuan_3_Rekayasa_Kebutuhan_dan_Elisitasi_240511136.docx";
+              delete t.docRemoved;
+              t.driveLink = "https://drive.google.com/drive/folders/1hYJpP7uKkgrCexNysqJWL9k0cs0CD_JZ?usp=sharing";
+              delete t.driveRemoved;
+            }
+          });
+          d.patchV19 = true;
+          localStorage.setItem(key, JSON.stringify(d));
+        } catch (e) {}
+      })();
+    </script>
+    <script src="js/navigation.js?v=20261130v20"></script>
+    <script src="js/app-v19.js?v=20261130v20"></script>
   </body>
 </html>
