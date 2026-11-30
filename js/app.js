@@ -111,6 +111,10 @@
     pdfName: "Laporan_ADPL_Pertemuan_3_Rekayasa_Kebutuhan_dan_Elisitasi_240511136.pdf",
     pdfSize: 361438,
     pdfUrl: "assets/pdfs/Laporan_ADPL_Pertemuan_3_Rekayasa_Kebutuhan_dan_Elisitasi_240511136.pdf",
+    docId: "",
+    docName: "Laporan_ADPL_Pertemuan_3_Rekayasa_Kebutuhan_dan_Elisitasi_240511136.docx",
+    docSize: 386828,
+    docUrl: "assets/docs/Laporan_ADPL_Pertemuan_3_Rekayasa_Kebutuhan_dan_Elisitasi_240511136.docx",
     driveLink: "",
   };
 
@@ -244,6 +248,23 @@
     docUrl: "assets/docs/Modul_ADPL_Pertemuan_5_Spesifikasi_Kebutuhan_SRS.docx",
   };
 
+  const ADPL_MODUL_P6 = {
+    id: "materi-adpl-p6",
+    courseId: "adpl",
+    pertemuan: 6,
+    title: "Spesifikasi Kebutuhan Perangkat Lunak (SRS) & Validasi Kebutuhan",
+    desc: "Modul Pembelajaran ADPL Pertemuan 6: Fungsi dokumen SRS, struktur SRS berdasarkan ISO/IEC/IEEE 29148, matriks ketertelusuran (traceability matrix), dan validasi kebutuhan melalui peer review.",
+    link: "",
+    pdfId: "",
+    pdfName: "Modul_ADPL_Pertemuan_6_Spesifikasi_Kebutuhan_SRS_Validasi.pdf",
+    pdfSize: 93671,
+    pdfUrl: "assets/pdfs/Modul_ADPL_Pertemuan_6_Spesifikasi_Kebutuhan_SRS_Validasi.pdf",
+    docId: "",
+    docName: "Modul_ADPL_Pertemuan_6_Spesifikasi_Kebutuhan_SRS_Validasi.docx",
+    docSize: 27868,
+    docUrl: "assets/docs/Modul_ADPL_Pertemuan_6_Spesifikasi_Kebutuhan_SRS_Validasi.docx",
+  };
+
   const MANDATORY_DEFAULT_TASKS = [
     ZOTERO_MENDELEY_TASK,
     ADPL_TASK_P2,
@@ -261,6 +282,7 @@
     ADPL_MODUL_P3,
     ADPL_MODUL_P4,
     ADPL_MODUL_P5,
+    ADPL_MODUL_P6,
   ];
 
   const $ = (id) => document.getElementById(id);
@@ -489,6 +511,7 @@
       { ...ADPL_MODUL_P3 },
       { ...ADPL_MODUL_P4 },
       { ...ADPL_MODUL_P5 },
+      { ...ADPL_MODUL_P6 },
       m("imk", 1, "Prinsip Dasar Interaksi Manusia & Komputer", "Konsep usability, user experience, dan sejarah singkat IMK."),
       m("imk", 2, "10 Heuristik Nielsen", "Sepuluh prinsip evaluasi antarmuka beserta contoh pelanggarannya."),
       m("pbp", 1, "Konsep Platform & Framework", "Perbedaan platform web, mobile, dan desktop serta pemilihan framework."),
@@ -598,12 +621,6 @@
     if (!db || !Array.isArray(db.materi)) return false;
     if (!Array.isArray(db.deletedDefaultIds)) db.deletedDefaultIds = [];
     let changed = false;
-
-    const oldP6Idx = db.materi.findIndex((m) => m.id === "materi-adpl-p6");
-    if (oldP6Idx !== -1) {
-      db.materi.splice(oldP6Idx, 1);
-      changed = true;
-    }
 
     const oldUmlIdx = db.materi.findIndex(
       (m) => m.courseId === "adpl" && Number(m.pertemuan) === 2 && m.title === "Pemodelan dengan UML" && !m.pdfName
