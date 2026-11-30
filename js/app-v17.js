@@ -1,6 +1,6 @@
-/* [v16] Portal Akademik - Fatihatul Ikrimah (Updated: Proposal Website 1 & Website 2 C-SIRS + PDF Preview & Upload) */
+/* [v20] Portal Akademik - Fatihatul Ikrimah (Updated: Proposal Website 1 & Website 2 C-SIRS + PDF Preview & Upload) */
 (function () {
-  window.PORTAL_BUILD = "v16-20261130";
+  window.PORTAL_BUILD = "v20-20261130";
   try { console.log("Portal build", window.PORTAL_BUILD); } catch (e) {}
   const K = {
     users: "portalAkademik.v12.users",
@@ -537,32 +537,43 @@
     if (!Array.isArray(db.deletedDefaultIds)) db.deletedDefaultIds = [];
     let changed = false;
 
-    // Patch sekali jalan (v19): pastikan PDF, Word, dan link Drive Pertemuan 3 langsung muncul.
-    if (!db.patchV19) {
-      const p3List = db.tasks.filter(
-        (t) =>
-          t.id === "tugas-adpl-p3" ||
-          (t.courseId === "adpl" && Number(t.pertemuan) === 3) ||
-          /pertemuan\s*3.*rekayasa\s*kebutuhan/i.test(String(t.title || ""))
-      );
-      p3List.forEach((p3) => {
-        p3.pdfId = "";
-        p3.pdfName = ADPL_TASK_P3.pdfName;
-        p3.pdfSize = ADPL_TASK_P3.pdfSize;
-        p3.pdfUrl = ADPL_TASK_P3.pdfUrl;
-        delete p3.pdfRemoved;
-        p3.docId = "";
-        p3.docName = ADPL_TASK_P3.docName;
-        p3.docSize = ADPL_TASK_P3.docSize;
-        p3.docUrl = ADPL_TASK_P3.docUrl;
-        delete p3.docRemoved;
-        p3.driveLink = ADPL_TASK_P3.driveLink;
-        delete p3.driveRemoved;
-      });
-      db.patchV16 = true;
-      db.patchV17 = true;
-      db.patchV18 = true;
-      db.patchV19 = true;
+    // Patch sekali jalan (v20): data lama di browser/MySQL sering menyimpan flag
+    // pdfRemoved/docRemoved/driveRemoved dan flag patchV19 sehingga PDF, Word, dan link
+    // Drive baru tidak pernah muncul. Di sini semuanya dipulihkan satu kali, lalu
+    // penghapusan manual berikutnya tetap dihormati.
+    if (!db.patchV20) {
+      const isP3Title = (t) =>
+        t.id === "tugas-adpl-p3" || /pertemuan\s*3.*rekayasa\s*kebutuhan/i.test(String(t.title || ""));
+      const p3Old = db.tasks.filter(isP3Title);
+      if (p3Old.length) {
+        const keepDone = p3Old.some((t) => t.done);
+        db.tasks = db.tasks.filter((t) => !isP3Title(t));
+        db.tasks.push({ ...ADPL_TASK_P3, done: keepDone || ADPL_TASK_P3.done });
+      }
+      for (const def of MANDATORY_DEFAULT_TASKS) {
+        if (db.deletedDefaultIds.includes(def.id)) continue;
+        const ex = db.tasks.find((t) => t.id === def.id);
+        if (!ex) continue;
+        if (def.pdfUrl && isLocalAssetPath(def.pdfUrl) && (ex.pdfRemoved || (!ex.pdfId && !ex.pdfUrl))) {
+          ex.pdfId = "";
+          ex.pdfName = def.pdfName;
+          ex.pdfSize = def.pdfSize || 0;
+          ex.pdfUrl = def.pdfUrl;
+          delete ex.pdfRemoved;
+        }
+        if (def.docUrl && (ex.docRemoved || (!ex.docId && !ex.docUrl))) {
+          ex.docId = "";
+          ex.docName = def.docName;
+          ex.docSize = def.docSize || 0;
+          ex.docUrl = def.docUrl;
+          delete ex.docRemoved;
+        }
+        if (def.driveLink && (ex.driveRemoved || !ex.driveLink)) {
+          ex.driveLink = def.driveLink;
+          delete ex.driveRemoved;
+        }
+      }
+      db.patchV16 = db.patchV17 = db.patchV18 = db.patchV19 = db.patchV20 = true;
       changed = true;
     }
 
