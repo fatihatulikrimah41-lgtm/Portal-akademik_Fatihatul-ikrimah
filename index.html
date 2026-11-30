@@ -892,7 +892,35 @@
     </div>
 
     <!-- Script Navigasi & Aplikasi -->
-    <script src="js/navigation.js?v=20261130v22"></script>
-    <script src="js/app-v20.js?v=20261130v22"></script>
+    <script>
+      (function () {
+        try {
+          if (/[?&]reset=1/.test(location.search)) {
+            localStorage.removeItem("portalAkademik.v12.data");
+            try { sessionStorage.clear(); } catch (e) {}
+            var jobs = [];
+            if (window.caches && caches.keys) jobs.push(caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }));
+            if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister(); })); }));
+            Promise.all(jobs).catch(function () {}).then(function () {
+              location.replace(location.pathname + "?t=" + Date.now());
+            });
+            document.write("<p style='font-family:sans-serif;padding:24px'>Membersihkan data lama...</p>");
+            throw new Error("reset");
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script src="js/navigation.js?v=20261130v23"></script>
+    <script src="js/app-v20.js?v=20261130v23"></script>
+    <script>
+      (function () {
+        try {
+          var d = document.createElement("div");
+          d.textContent = "Build " + (window.PORTAL_BUILD || "?");
+          d.style.cssText = "position:fixed;right:6px;bottom:4px;z-index:99999;font:10px sans-serif;color:#9d174d;background:rgba(255,255,255,.8);padding:1px 6px;border-radius:6px;pointer-events:none";
+          document.body.appendChild(d);
+        } catch (e) {}
+      })();
+    </script>
   </body>
 </html>

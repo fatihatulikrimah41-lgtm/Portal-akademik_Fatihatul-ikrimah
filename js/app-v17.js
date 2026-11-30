@@ -1,6 +1,6 @@
 /* [v20] Portal Akademik - Fatihatul Ikrimah (Updated: Proposal Website 1 & Website 2 C-SIRS + PDF Preview & Upload) */
 (function () {
-  window.PORTAL_BUILD = "v20-20261130";
+  window.PORTAL_BUILD = "v23-20261130";
   try { console.log("Portal build", window.PORTAL_BUILD); } catch (e) {}
   const K = {
     users: "portalAkademik.v12.users",
@@ -541,7 +541,8 @@
     // pdfRemoved/docRemoved/driveRemoved dan flag patchV19 sehingga PDF, Word, dan link
     // Drive baru tidak pernah muncul. Di sini semuanya dipulihkan satu kali, lalu
     // penghapusan manual berikutnya tetap dihormati.
-    if (!db.patchV20) {
+    // Penanda juga disimpan di deletedDefaultIds supaya ikut tersimpan di MySQL (XAMPP).
+    if (!db.patchV20 && !db.deletedDefaultIds.includes("__patchV20")) {
       const isP3Title = (t) =>
         t.id === "tugas-adpl-p3" || /pertemuan\s*3.*rekayasa\s*kebutuhan/i.test(String(t.title || ""));
       const p3Old = db.tasks.filter(isP3Title);
@@ -574,6 +575,7 @@
         }
       }
       db.patchV16 = db.patchV17 = db.patchV18 = db.patchV19 = db.patchV20 = true;
+      if (!db.deletedDefaultIds.includes("__patchV20")) db.deletedDefaultIds.push("__patchV20");
       changed = true;
     }
 
