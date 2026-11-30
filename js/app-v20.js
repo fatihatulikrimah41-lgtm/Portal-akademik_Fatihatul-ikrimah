@@ -1,6 +1,6 @@
 /* [v20] Portal Akademik - Fatihatul Ikrimah (Updated: Proposal Website 1 & Website 2 C-SIRS + PDF Preview & Upload) */
 (function () {
-  window.PORTAL_BUILD = "v26-20261130";
+  window.PORTAL_BUILD = "v27-20261130";
   try { console.log("Portal build", window.PORTAL_BUILD); } catch (e) {}
   const K = {
     users: "portalAkademik.v12.users",
@@ -123,7 +123,7 @@
     docSize: 386828,
     docUrl: "assets/docs/Laporan_ADPL_Pertemuan_3_Rekayasa_Kebutuhan_dan_Elisitasi_240511136.docx",
     driveLink: "https://drive.google.com/drive/folders/1ZfF1CcT_QJzyGBXi9TBRJdCoWMcvTpC6?usp=sharing",
-    journalLink: "https://drive.google.com/drive/folders/1hYJpP7uKkgrCexNysqJWL9k0cs0CD_JZ?usp=sharing",
+    journalLink: "https://drive.google.com/drive/folders/1OwxmFYqzf2Vi8OohRf0OsRdF3nIR7Bzj?usp=sharing",
   };
 
   const ADPL_TASK_P4 = {
@@ -138,6 +138,10 @@
     pdfName: "240511136_Fatihatul ikrimah_TI24D_KEBUTUHAN FUNGSIONAL, NON-FUNGSIONAL,USER STORY, DAN PRIORITAS MOSCOW.pdf",
     pdfSize: 419054,
     pdfUrl: "assets/pdfs/Makalah_ADPL_Pertemuan_4_Kebutuhan_User_Story_MoSCoW_240511136.pdf",
+    docId: "",
+    docName: "240511136_Fatihatul ikrimah_TI24D_KEBUTUHAN FUNGSIONAL, NON-FUNGSIONAL,USER STORY, DAN PRIORITAS MOSCOW.docx",
+    docSize: 368537,
+    docUrl: "assets/docs/Makalah_ADPL_Pertemuan_4_Kebutuhan_User_Story_MoSCoW_240511136.docx",
     driveLink: "https://drive.google.com/drive/folders/11hFsYeQh-V1ead9Mw126iBrkNEAvK7Mg?usp=sharing",
   };
 
@@ -622,6 +626,32 @@
       }
       db.patchV25 = true;
       db.deletedDefaultIds.push("__patchV25");
+      changed = true;
+    }
+
+    // Patch sekali jalan (v27): perbarui Referensi Jurnal P3 dan tambahkan Word P4 sesuai Google Drive terbaru
+    if (!db.patchV27 && !db.deletedDefaultIds.includes("__patchV27")) {
+      if (!db.deletedDefaultIds.includes("tugas-adpl-p3")) {
+        const p3 = db.tasks.find((t) => t.id === "tugas-adpl-p3");
+        if (p3 && !p3.journalRemoved) {
+          p3.journalLink = ADPL_TASK_P3.journalLink;
+        }
+      }
+      if (!db.deletedDefaultIds.includes("tugas-adpl-p4")) {
+        const p4 = db.tasks.find((t) => t.id === "tugas-adpl-p4");
+        if (p4) {
+          if (!p4.docId && !p4.docRemoved) {
+            p4.docName = ADPL_TASK_P4.docName;
+            p4.docSize = ADPL_TASK_P4.docSize;
+            p4.docUrl = ADPL_TASK_P4.docUrl;
+          }
+          if (p4.journalLink && /1FjS0AlbCntihfkKwx3B7wzYb8FhlMhbn/i.test(p4.journalLink)) {
+            p4.journalLink = "";
+          }
+        }
+      }
+      db.patchV27 = true;
+      db.deletedDefaultIds.push("__patchV27");
       changed = true;
     }
 
@@ -1182,7 +1212,9 @@
     const isJournal =
       !isGithub &&
       (fieldKey === "journalLink" ||
-        /1aiSuQXcu7SjsMxXMoJ6YYG5d1HlaRyx_|1hYJpP7uKkgrCexNysqJWL9k0cs0CD_JZ/i.test(href));
+        /1aiSuQXcu7SjsMxXMoJ6YYG5d1HlaRyx_|1hYJpP7uKkgrCexNysqJWL9k0cs0CD_JZ|1OwxmFYqzf2Vi8OohRf0OsRdF3nIR7Bzj/i.test(
+          href
+        ));
     const isProposalFolder =
       /1cUp3g93QyEdAX4ZJR-qjXEQQVVYXfgrZ|1-4L5u3i-4vJ7YBASO5_SO8ySZF9P4LqV/i.test(href);
     const isPertemuanFolder =
