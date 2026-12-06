@@ -46,13 +46,13 @@
     due: "2026-11-28",
     done: true,
     pdfId: "",
-    pdfName: "Proposal_Website_2_CSIRS_Cyber_Security_240511136.pdf",
-    pdfSize: 2081059,
-    pdfUrl: "assets/pdfs/Proposal_Website_2_CSIRS_Cyber_Security_240511136.pdf",
+    pdfName: "Proposal_Website_2_CSIRS_Fatihatul_Ikrimah_240511136.pdf",
+    pdfSize: 2047768,
+    pdfUrl: "assets/pdfs/Proposal_Website_2_CSIRS_Fatihatul_Ikrimah_240511136.pdf",
     docId: "",
-    docName: "Proposal_Website_2_CSIRS_Cyber_Security_240511136.docx",
-    docSize: 5497660,
-    docUrl: "assets/docs/Proposal_Website_2_CSIRS_Cyber_Security_240511136.docx",
+    docName: "Proposal_Website_2_CSIRS_Fatihatul_Ikrimah_240511136.docx",
+    docSize: 5502599,
+    docUrl: "assets/docs/Proposal_Website_2_CSIRS_Fatihatul_Ikrimah_240511136.docx",
     driveLink: PROPOSAL_WEB2_DRIVE_LINK,
     journalLink: JURNAL_DRIVE_LINK,
   };
@@ -95,9 +95,13 @@
     due: "2026-11-29",
     done: true,
     pdfId: "",
-    pdfName: "Laporan_ADPL_Pertemuan_2_Analisis_Terstruktur_dan_OO_240511136.pdf",
-    pdfSize: 943907,
-    pdfUrl: "assets/pdfs/Laporan_ADPL_Pertemuan_2_Analisis_Terstruktur_dan_OO_240511136.pdf",
+    pdfName: "Makalah_ADPL_Pertemuan_2_Fatihatul_Ikrimah_240511136.pdf",
+    pdfSize: 223359,
+    pdfUrl: "assets/pdfs/Makalah_ADPL_Pertemuan_2_Fatihatul_Ikrimah_240511136.pdf",
+    docId: "",
+    docName: "Makalah_ADPL_Pertemuan_2_Fatihatul_Ikrimah_240511136.docx",
+    docSize: 352557,
+    docUrl: "assets/docs/Makalah_ADPL_Pertemuan_2_Fatihatul_Ikrimah_240511136.docx",
     driveLink: "",
   };
 
@@ -110,13 +114,13 @@
     due: "2026-11-29",
     done: true,
     pdfId: "",
-    pdfName: "Laporan_ADPL_Pertemuan_3_Rekayasa_Kebutuhan_dan_Elisitasi_240511136.pdf",
+    pdfName: "Laporan_ADPL_Pertemuan_3_Fatihatul_Ikrimah_240511136.pdf",
     pdfSize: 361438,
-    pdfUrl: "assets/pdfs/Laporan_ADPL_Pertemuan_3_Rekayasa_Kebutuhan_dan_Elisitasi_240511136.pdf",
+    pdfUrl: "assets/pdfs/Laporan_ADPL_Pertemuan_3_Fatihatul_Ikrimah_240511136.pdf",
     docId: "",
-    docName: "Laporan_ADPL_Pertemuan_3_Rekayasa_Kebutuhan_dan_Elisitasi_240511136.docx",
+    docName: "Laporan_ADPL_Pertemuan_3_Fatihatul_Ikrimah_240511136.docx",
     docSize: 386828,
-    docUrl: "assets/docs/Laporan_ADPL_Pertemuan_3_Rekayasa_Kebutuhan_dan_Elisitasi_240511136.docx",
+    docUrl: "assets/docs/Laporan_ADPL_Pertemuan_3_Fatihatul_Ikrimah_240511136.docx",
     driveLink: "https://drive.google.com/drive/folders/1hYJpP7uKkgrCexNysqJWL9k0cs0CD_JZ?usp=sharing",
   };
 
@@ -140,13 +144,17 @@
     courseId: "adpl",
     pertemuan: 5,
     title: "Pertemuan 5: Spesifikasi Kebutuhan Perangkat Lunak (SRS)",
-    desc: "Laporan Tugas Individu ADPL Pertemuan 5: Penyusunan draf dokumen Software Requirements Specification (SRS) berdasarkan ISO/IEC/IEEE 29148, atribut kebutuhan terukur, matriks ketertelusuran, dan jawaban latihan mandiri.",
-    due: "2026-11-29",
+    desc: "Laporan Tugas Individu ADPL Pertemuan 5 & 6: Penyusunan dokumen Software Requirements Specification (SRS) SIPUS berdasarkan ISO/IEC/IEEE 29148, atribut kebutuhan terukur, matriks ketertelusuran, dan jawaban latihan mandiri.",
+    due: "2026-12-06",
     done: true,
     pdfId: "",
-    pdfName: "Laporan_ADPL_Pertemuan_5_Spesifikasi_Kebutuhan_SRS_240511136.pdf",
-    pdfSize: 1100321,
-    pdfUrl: "assets/pdfs/Laporan_ADPL_Pertemuan_5_Spesifikasi_Kebutuhan_SRS_240511136.pdf",
+    pdfName: "SRS_SIPUS_Pertemuan_5_dan_6_Fatihatul_Ikrimah_240511136.pdf",
+    pdfSize: 294801,
+    pdfUrl: "assets/pdfs/SRS_SIPUS_Pertemuan_5_dan_6_Fatihatul_Ikrimah_240511136.pdf",
+    docId: "",
+    docName: "SRS_SIPUS_Pertemuan_5_dan_6_Fatihatul_Ikrimah_240511136.docx",
+    docSize: 378828,
+    docUrl: "assets/docs/SRS_SIPUS_Pertemuan_5_dan_6_Fatihatul_Ikrimah_240511136.docx",
     driveLink: "",
   };
 
@@ -155,13 +163,17 @@
     courseId: "adpl",
     pertemuan: 6,
     title: "Pertemuan 6: Spesifikasi Kebutuhan Perangkat Lunak (SRS) & Validasi Kebutuhan",
-    desc: "Laporan Tugas Individu ADPL Pertemuan 6: Spesifikasi kebutuhan perangkat lunak (SRS), matriks ketertelusuran kebutuhan dua arah (traceability matrix), analisis dampak perubahan, serta evaluasi validasi checklist peer review.",
-    due: "2026-11-29",
+    desc: "Laporan Tugas Individu ADPL Pertemuan 5 & 6: Spesifikasi kebutuhan perangkat lunak (SRS) SIPUS berdasarkan ISO/IEC/IEEE 29148, matriks ketertelusuran kebutuhan dua arah (traceability matrix), analisis dampak perubahan, serta evaluasi validasi checklist peer review.",
+    due: "2026-12-06",
     done: true,
     pdfId: "",
-    pdfName: "Laporan_ADPL_Pertemuan_6_Spesifikasi_Kebutuhan_SRS_240511136.pdf",
-    pdfSize: 1090681,
-    pdfUrl: "assets/pdfs/Laporan_ADPL_Pertemuan_6_Spesifikasi_Kebutuhan_SRS_240511136.pdf",
+    pdfName: "SRS_SIPUS_Pertemuan_5_dan_6_Fatihatul_Ikrimah_240511136.pdf",
+    pdfSize: 294801,
+    pdfUrl: "assets/pdfs/SRS_SIPUS_Pertemuan_5_dan_6_Fatihatul_Ikrimah_240511136.pdf",
+    docId: "",
+    docName: "SRS_SIPUS_Pertemuan_5_dan_6_Fatihatul_Ikrimah_240511136.docx",
+    docSize: 378828,
+    docUrl: "assets/docs/SRS_SIPUS_Pertemuan_5_dan_6_Fatihatul_Ikrimah_240511136.docx",
     driveLink: "",
   };
 
@@ -610,6 +622,17 @@
           }
         }
         if (!existing.pdfId && !existing.pdfRemoved) {
+          if (
+            isLocalAssetPath(def.pdfUrl) &&
+            (existing.pdfUrl !== def.pdfUrl ||
+              existing.pdfName !== def.pdfName ||
+              (def.pdfSize && existing.pdfSize !== def.pdfSize))
+          ) {
+            existing.pdfName = def.pdfName;
+            existing.pdfSize = def.pdfSize;
+            existing.pdfUrl = def.pdfUrl;
+            changed = true;
+          }
           if (!existing.pdfName) {
             existing.pdfName = def.pdfName;
             changed = true;
@@ -631,7 +654,12 @@
           changed = true;
         }
         if (!existing.docId && !existing.docRemoved && def.docUrl) {
-          if (!existing.docName || existing.docUrl !== def.docUrl) {
+          if (
+            !existing.docName ||
+            existing.docUrl !== def.docUrl ||
+            existing.docName !== def.docName ||
+            (def.docSize && existing.docSize !== def.docSize)
+          ) {
             existing.docName = def.docName;
             existing.docSize = def.docSize || 0;
             existing.docUrl = def.docUrl;
@@ -961,17 +989,20 @@
         : isGithub
           ? "fab fa-github text-gray-800"
           : "fas fa-link text-primary";
-    const linkTitle = isJournal
-      ? isDrive
-        ? "Google Drive - Folder Jurnal Referensi"
-        : "Link Jurnal / Referensi"
-      : isProposalFolder
-        ? "Google Drive - Folder Proposal"
-        : isDrive
-          ? "Google Drive - Folder Tugas & PDF"
-          : isGithub
-            ? "Repositori GitHub Proyek"
-            : "Link Tautan Proyek";
+    const isPertemuan3Ref = /1hYJpP7uKkgrCexNysqJWL9k0cs0CD_JZ/i.test(href);
+    const linkTitle = isPertemuan3Ref
+      ? "Google Drive - Referensi Pertemuan 3"
+      : isJournal
+        ? isDrive
+          ? "Google Drive - Folder Jurnal Referensi"
+          : "Link Jurnal / Referensi"
+        : isProposalFolder
+          ? "Google Drive - Folder Proposal"
+          : isDrive
+            ? "Google Drive - Folder Tugas & PDF"
+            : isGithub
+              ? "Repositori GitHub Proyek"
+              : "Link Tautan Proyek";
     return `<div class="flex items-center justify-between gap-2 bg-rose-50/80 px-3 py-2 rounded-xl border border-pink-100 mt-2">
       <div class="flex items-center gap-2 min-w-0">
         <i class="${iconCls} text-sm shrink-0"></i>

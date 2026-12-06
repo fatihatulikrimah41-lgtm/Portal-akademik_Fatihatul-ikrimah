@@ -114,8 +114,8 @@ INSERT INTO `tasks` (
     'Pertemuan 2: Pendekatan Analisis Terstruktur dan Berorientasi Objek',
     'Laporan Tugas Individu ADPL Pertemuan 2: Analisis prinsip terstruktur (DFD & ERD), konsep berorientasi objek (objek, kelas, enkapsulasi, pewarisan, polimorfisme), serta perbandingan kedua pendekatan pada studi kasus SIPUS.',
     '2026-11-29', 1,
-    'Laporan_ADPL_Pertemuan_2_Analisis_Terstruktur_dan_OO_240511136.pdf', 943907, 'assets/pdfs/Laporan_ADPL_Pertemuan_2_Analisis_Terstruktur_dan_OO_240511136.pdf',
-    '', 0, '',
+    'Makalah_ADPL_Pertemuan_2_Fatihatul_Ikrimah_240511136.pdf', 223359, 'assets/pdfs/Makalah_ADPL_Pertemuan_2_Fatihatul_Ikrimah_240511136.pdf',
+    'Makalah_ADPL_Pertemuan_2_Fatihatul_Ikrimah_240511136.docx', 352557, 'assets/docs/Makalah_ADPL_Pertemuan_2_Fatihatul_Ikrimah_240511136.docx',
     '', ''
   ),
   (
@@ -123,8 +123,8 @@ INSERT INTO `tasks` (
     'Pertemuan 3: Rekayasa Kebutuhan dan Teknik Elisitasi',
     'Laporan Tugas Individu ADPL Pertemuan 3: Siklus rekayasa kebutuhan perangkat lunak, pemetaan pemangku kepentingan (stakeholder), instrumen wawancara & observasi elisitasi, serta dokumentasi temuan kebutuhan berkode.',
     '2026-11-29', 1,
-    'Laporan_ADPL_Pertemuan_3_Rekayasa_Kebutuhan_dan_Elisitasi_240511136.pdf', 361438, 'assets/pdfs/Laporan_ADPL_Pertemuan_3_Rekayasa_Kebutuhan_dan_Elisitasi_240511136.pdf',
-    'Laporan_ADPL_Pertemuan_3_Rekayasa_Kebutuhan_dan_Elisitasi_240511136.docx', 386828, 'assets/docs/Laporan_ADPL_Pertemuan_3_Rekayasa_Kebutuhan_dan_Elisitasi_240511136.docx',
+    'Laporan_ADPL_Pertemuan_3_Fatihatul_Ikrimah_240511136.pdf', 361438, 'assets/pdfs/Laporan_ADPL_Pertemuan_3_Fatihatul_Ikrimah_240511136.pdf',
+    'Laporan_ADPL_Pertemuan_3_Fatihatul_Ikrimah_240511136.docx', 386828, 'assets/docs/Laporan_ADPL_Pertemuan_3_Fatihatul_Ikrimah_240511136.docx',
     'https://drive.google.com/drive/folders/1hYJpP7uKkgrCexNysqJWL9k0cs0CD_JZ?usp=sharing', ''
   ),
   (
@@ -139,19 +139,19 @@ INSERT INTO `tasks` (
   (
     'tugas-adpl-p5', 'adpl', 5,
     'Pertemuan 5: Spesifikasi Kebutuhan Perangkat Lunak (SRS)',
-    'Laporan Tugas Individu ADPL Pertemuan 5: Penyusunan draf dokumen Software Requirements Specification (SRS) berdasarkan ISO/IEC/IEEE 29148, atribut kebutuhan terukur, matriks ketertelusuran, dan jawaban latihan mandiri.',
-    '2026-11-29', 1,
-    'Laporan_ADPL_Pertemuan_5_Spesifikasi_Kebutuhan_SRS_240511136.pdf', 1100321, 'assets/pdfs/Laporan_ADPL_Pertemuan_5_Spesifikasi_Kebutuhan_SRS_240511136.pdf',
-    '', 0, '',
+    'Laporan Tugas Individu ADPL Pertemuan 5 & 6: Penyusunan dokumen Software Requirements Specification (SRS) SIPUS berdasarkan ISO/IEC/IEEE 29148, atribut kebutuhan terukur, matriks ketertelusuran, dan jawaban latihan mandiri.',
+    '2026-12-06', 1,
+    'SRS_SIPUS_Pertemuan_5_dan_6_Fatihatul_Ikrimah_240511136.pdf', 294801, 'assets/pdfs/SRS_SIPUS_Pertemuan_5_dan_6_Fatihatul_Ikrimah_240511136.pdf',
+    'SRS_SIPUS_Pertemuan_5_dan_6_Fatihatul_Ikrimah_240511136.docx', 378828, 'assets/docs/SRS_SIPUS_Pertemuan_5_dan_6_Fatihatul_Ikrimah_240511136.docx',
     '', ''
   ),
   (
     'tugas-adpl-p6', 'adpl', 6,
     'Pertemuan 6: Spesifikasi Kebutuhan Perangkat Lunak (SRS) & Validasi Kebutuhan',
-    'Laporan Tugas Individu ADPL Pertemuan 6: Spesifikasi kebutuhan perangkat lunak (SRS), matriks ketertelusuran kebutuhan dua arah (traceability matrix), analisis dampak perubahan, serta evaluasi validasi checklist peer review.',
-    '2026-11-29', 1,
-    'Laporan_ADPL_Pertemuan_6_Spesifikasi_Kebutuhan_SRS_240511136.pdf', 1090681, 'assets/pdfs/Laporan_ADPL_Pertemuan_6_Spesifikasi_Kebutuhan_SRS_240511136.pdf',
-    '', 0, '',
+    'Laporan Tugas Individu ADPL Pertemuan 5 & 6: Spesifikasi kebutuhan perangkat lunak (SRS) SIPUS berdasarkan ISO/IEC/IEEE 29148, matriks ketertelusuran kebutuhan dua arah (traceability matrix), analisis dampak perubahan, serta evaluasi validasi checklist peer review.',
+    '2026-12-06', 1,
+    'SRS_SIPUS_Pertemuan_5_dan_6_Fatihatul_Ikrimah_240511136.pdf', 294801, 'assets/pdfs/SRS_SIPUS_Pertemuan_5_dan_6_Fatihatul_Ikrimah_240511136.pdf',
+    'SRS_SIPUS_Pertemuan_5_dan_6_Fatihatul_Ikrimah_240511136.docx', 378828, 'assets/docs/SRS_SIPUS_Pertemuan_5_dan_6_Fatihatul_Ikrimah_240511136.docx',
     '', ''
   ),
   (
@@ -169,8 +169,8 @@ INSERT INTO `tasks` (
     'Proposal Pengembangan Sistem (Website 2) - C-SIRS (Cyber Security)',
     'Dokumentasi & Proposal Pengembangan Project System bertema Cyber Security: C-SIRS (Cyber Security Incident Response System) berbasis SPA dengan desain Synthwave/Retro-Cyberpunk untuk monitoring, triase tingkat bahaya, dan investigasi insiden siber.',
     '2026-11-28', 1,
-    'Proposal_Website_2_CSIRS_Cyber_Security_240511136.pdf', 2081059, 'assets/pdfs/Proposal_Website_2_CSIRS_Cyber_Security_240511136.pdf',
-    'Proposal_Website_2_CSIRS_Cyber_Security_240511136.docx', 5497660, 'assets/docs/Proposal_Website_2_CSIRS_Cyber_Security_240511136.docx',
+    'Proposal_Website_2_CSIRS_Fatihatul_Ikrimah_240511136.pdf', 2047768, 'assets/pdfs/Proposal_Website_2_CSIRS_Fatihatul_Ikrimah_240511136.pdf',
+    'Proposal_Website_2_CSIRS_Fatihatul_Ikrimah_240511136.docx', 5502599, 'assets/docs/Proposal_Website_2_CSIRS_Fatihatul_Ikrimah_240511136.docx',
     'https://drive.google.com/drive/folders/1cUp3g93QyEdAX4ZJR-qjXEQQVVYXfgrZ?usp=sharing',
     'https://drive.google.com/drive/folders/1aiSuQXcu7SjsMxXMoJ6YYG5d1HlaRyx_?usp=sharing'
   ),

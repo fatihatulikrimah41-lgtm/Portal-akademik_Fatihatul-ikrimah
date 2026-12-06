@@ -1,6 +1,6 @@
 /* [v20] Portal Akademik - Fatihatul Ikrimah (Updated: Proposal Website 1 & Website 2 C-SIRS + PDF Preview & Upload) */
 (function () {
-  window.PORTAL_BUILD = "v27-20261130";
+  window.PORTAL_BUILD = "v28-20261206";
   try { console.log("Portal build", window.PORTAL_BUILD); } catch (e) {}
   const K = {
     users: "portalAkademik.v12.users",
@@ -46,13 +46,13 @@
     due: "2026-11-28",
     done: true,
     pdfId: "",
-    pdfName: "Proposal_Website_2_CSIRS_Cyber_Security_240511136.pdf",
-    pdfSize: 2081059,
-    pdfUrl: "assets/pdfs/Proposal_Website_2_CSIRS_Cyber_Security_240511136.pdf",
+    pdfName: "Proposal_Website_2_CSIRS_Fatihatul_Ikrimah_240511136.pdf",
+    pdfSize: 2047768,
+    pdfUrl: "assets/pdfs/Proposal_Website_2_CSIRS_Fatihatul_Ikrimah_240511136.pdf",
     docId: "",
-    docName: "Proposal_Website_2_CSIRS_Cyber_Security_240511136.docx",
-    docSize: 5497660,
-    docUrl: "assets/docs/Proposal_Website_2_CSIRS_Cyber_Security_240511136.docx",
+    docName: "Proposal_Website_2_CSIRS_Fatihatul_Ikrimah_240511136.docx",
+    docSize: 5502599,
+    docUrl: "assets/docs/Proposal_Website_2_CSIRS_Fatihatul_Ikrimah_240511136.docx",
     driveLink: PROPOSAL_WEB2_DRIVE_LINK,
     journalLink: JURNAL_DRIVE_LINK,
   };
@@ -100,9 +100,13 @@
     due: "2026-11-29",
     done: true,
     pdfId: "",
-    pdfName: "Laporan_Tugas_Individu_ADPL_Pertemuan_2_Fatihatul_Ikrimah_240511136.pdf",
-    pdfSize: 943907,
-    pdfUrl: "assets/pdfs/Laporan_ADPL_Pertemuan_2_Analisis_Terstruktur_dan_OO_240511136.pdf",
+    pdfName: "Makalah_ADPL_Pertemuan_2_Fatihatul_Ikrimah_240511136.pdf",
+    pdfSize: 223359,
+    pdfUrl: "assets/pdfs/Makalah_ADPL_Pertemuan_2_Fatihatul_Ikrimah_240511136.pdf",
+    docId: "",
+    docName: "Makalah_ADPL_Pertemuan_2_Fatihatul_Ikrimah_240511136.docx",
+    docSize: 352557,
+    docUrl: "assets/docs/Makalah_ADPL_Pertemuan_2_Fatihatul_Ikrimah_240511136.docx",
     driveLink: "https://drive.google.com/drive/folders/1l9OZBgVzkZgLCNTflWvIcQoOLgUsuwkt?usp=sharing",
   };
 
@@ -115,13 +119,13 @@
     due: "2026-11-29",
     done: true,
     pdfId: "",
-    pdfName: "Laporan Fatihatul ikrimah Pertemuan 3.pdf",
+    pdfName: "Laporan_ADPL_Pertemuan_3_Fatihatul_Ikrimah_240511136.pdf",
     pdfSize: 361438,
-    pdfUrl: "assets/pdfs/Laporan_ADPL_Pertemuan_3_Rekayasa_Kebutuhan_dan_Elisitasi_240511136.pdf",
+    pdfUrl: "assets/pdfs/Laporan_ADPL_Pertemuan_3_Fatihatul_Ikrimah_240511136.pdf",
     docId: "",
-    docName: "Laporan Fatihatul ikrimah Pertemuan 3.docx",
+    docName: "Laporan_ADPL_Pertemuan_3_Fatihatul_Ikrimah_240511136.docx",
     docSize: 386828,
-    docUrl: "assets/docs/Laporan_ADPL_Pertemuan_3_Rekayasa_Kebutuhan_dan_Elisitasi_240511136.docx",
+    docUrl: "assets/docs/Laporan_ADPL_Pertemuan_3_Fatihatul_Ikrimah_240511136.docx",
     driveLink: "https://drive.google.com/drive/folders/1ZfF1CcT_QJzyGBXi9TBRJdCoWMcvTpC6?usp=sharing",
     journalLink: "https://drive.google.com/drive/folders/1OwxmFYqzf2Vi8OohRf0OsRdF3nIR7Bzj?usp=sharing",
   };
@@ -150,13 +154,17 @@
     courseId: "adpl",
     pertemuan: 5,
     title: "Pertemuan 5: Spesifikasi Kebutuhan Perangkat Lunak (SRS)",
-    desc: "Laporan Tugas Individu ADPL Pertemuan 5: Penyusunan draf dokumen Software Requirements Specification (SRS) berdasarkan ISO/IEC/IEEE 29148, atribut kebutuhan terukur, matriks ketertelusuran, dan jawaban latihan mandiri.",
-    due: "2026-11-29",
+    desc: "Laporan Tugas Individu ADPL Pertemuan 5 & 6: Penyusunan dokumen Software Requirements Specification (SRS) SIPUS berdasarkan ISO/IEC/IEEE 29148, atribut kebutuhan terukur, matriks ketertelusuran, dan jawaban latihan mandiri.",
+    due: "2026-12-06",
     done: true,
     pdfId: "",
-    pdfName: "Laporan_Tugas_Individu_ADPL_Pertemuan_5_SRS_Fatihatul_Ikrimah_240511136.pdf",
-    pdfSize: 1100321,
-    pdfUrl: "assets/pdfs/Laporan_ADPL_Pertemuan_5_Spesifikasi_Kebutuhan_SRS_240511136.pdf",
+    pdfName: "SRS_SIPUS_Pertemuan_5_dan_6_Fatihatul_Ikrimah_240511136.pdf",
+    pdfSize: 294801,
+    pdfUrl: "assets/pdfs/SRS_SIPUS_Pertemuan_5_dan_6_Fatihatul_Ikrimah_240511136.pdf",
+    docId: "",
+    docName: "SRS_SIPUS_Pertemuan_5_dan_6_Fatihatul_Ikrimah_240511136.docx",
+    docSize: 378828,
+    docUrl: "assets/docs/SRS_SIPUS_Pertemuan_5_dan_6_Fatihatul_Ikrimah_240511136.docx",
     driveLink: "https://drive.google.com/drive/folders/1JdomKkne-FuZukH-NeQfQ_O3DpoBAUyi?usp=sharing",
   };
 
@@ -165,13 +173,17 @@
     courseId: "adpl",
     pertemuan: 6,
     title: "Pertemuan 6: Spesifikasi Kebutuhan Perangkat Lunak (SRS) & Validasi Kebutuhan",
-    desc: "Laporan Tugas Individu ADPL Pertemuan 6: Spesifikasi kebutuhan perangkat lunak (SRS), matriks ketertelusuran kebutuhan dua arah (traceability matrix), analisis dampak perubahan, serta evaluasi validasi checklist peer review.",
-    due: "2026-11-29",
+    desc: "Laporan Tugas Individu ADPL Pertemuan 5 & 6: Spesifikasi kebutuhan perangkat lunak (SRS) SIPUS berdasarkan ISO/IEC/IEEE 29148, matriks ketertelusuran kebutuhan dua arah (traceability matrix), analisis dampak perubahan, serta evaluasi validasi checklist peer review.",
+    due: "2026-12-06",
     done: true,
     pdfId: "",
-    pdfName: "Laporan_Tugas_Individu_ADPL_Pertemuan_6_SRS_Fatihatul_Ikrimah_240511136.pdf",
-    pdfSize: 1090681,
-    pdfUrl: "assets/pdfs/Laporan_ADPL_Pertemuan_6_Spesifikasi_Kebutuhan_SRS_240511136.pdf",
+    pdfName: "SRS_SIPUS_Pertemuan_5_dan_6_Fatihatul_Ikrimah_240511136.pdf",
+    pdfSize: 294801,
+    pdfUrl: "assets/pdfs/SRS_SIPUS_Pertemuan_5_dan_6_Fatihatul_Ikrimah_240511136.pdf",
+    docId: "",
+    docName: "SRS_SIPUS_Pertemuan_5_dan_6_Fatihatul_Ikrimah_240511136.docx",
+    docSize: 378828,
+    docUrl: "assets/docs/SRS_SIPUS_Pertemuan_5_dan_6_Fatihatul_Ikrimah_240511136.docx",
     driveLink: "https://drive.google.com/drive/folders/1VjKXQENlvQ5HLZCBTKqfa4E8w2JDVjgH?usp=sharing",
   };
 
@@ -652,6 +664,41 @@
       }
       db.patchV27 = true;
       db.deletedDefaultIds.push("__patchV27");
+      changed = true;
+    }
+
+    // Patch sekali jalan (v28): perbarui PDF + Word Pertemuan 2, 3, 5 & 6 serta Proposal Website 2 (Fatihatul_Ikrimah)
+    if (!db.patchV28 && !db.deletedDefaultIds.includes("__patchV28")) {
+      const updatedTasks = [
+        ADPL_TASK_P2,
+        ADPL_TASK_P3,
+        ADPL_TASK_P5,
+        ADPL_TASK_P6,
+        PROPOSAL_WEB2,
+      ];
+      for (const def of updatedTasks) {
+        if (db.deletedDefaultIds.includes(def.id)) continue;
+        const ex = db.tasks.find((t) => t.id === def.id);
+        if (!ex) continue;
+        if (!ex.pdfId && def.pdfUrl) {
+          ex.pdfName = def.pdfName;
+          ex.pdfSize = def.pdfSize || 0;
+          ex.pdfUrl = def.pdfUrl;
+          delete ex.pdfRemoved;
+        }
+        if (!ex.docId && def.docUrl) {
+          ex.docName = def.docName;
+          ex.docSize = def.docSize || 0;
+          ex.docUrl = def.docUrl;
+          delete ex.docRemoved;
+        }
+        if (def.desc) ex.desc = def.desc;
+        if (def.due && (def.id === "tugas-adpl-p5" || def.id === "tugas-adpl-p6")) {
+          ex.due = def.due;
+        }
+      }
+      db.patchV28 = true;
+      db.deletedDefaultIds.push("__patchV28");
       changed = true;
     }
 
