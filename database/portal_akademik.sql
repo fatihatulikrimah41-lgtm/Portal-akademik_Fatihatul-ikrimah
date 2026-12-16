@@ -159,8 +159,8 @@ INSERT INTO `tasks` (
     'Pertemuan 7: Pemodelan Proses Bisnis dengan Activity Diagram (As-Is dan To-Be)',
     'Laporan Praktikum 2 ADPL Pertemuan 7: Pemodelan proses bisnis peminjaman dan pengembalian buku pada studi kasus SIPUS (Sistem Informasi Perpustakaan Kampus) menggunakan Activity Diagram (As-Is dan To-Be) lengkap dengan swimlane, decision/merge, fork/join, perbandingan proses, serta manfaat yang diharapkan.',
     '2026-12-16', 1,
-    '', 0, '',
-    '', 0, '',
+    'Laporan_ADPL_Pertemuan_7_Fatihatul_Ikrimah_240511136.pdf', 704958, 'assets/pdfs/Laporan_ADPL_Pertemuan_7_Fatihatul_Ikrimah_240511136.pdf',
+    'Laporan_ADPL_Pertemuan_7_Fatihatul_Ikrimah_240511136.docx', 1217496, 'assets/docs/Laporan_ADPL_Pertemuan_7_Fatihatul_Ikrimah_240511136.docx',
     '', ''
   ),
   (
