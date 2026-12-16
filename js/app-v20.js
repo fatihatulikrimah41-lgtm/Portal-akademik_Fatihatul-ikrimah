@@ -1,6 +1,6 @@
 /* [v20] Portal Akademik - Fatihatul Ikrimah (Updated: Proposal Website 1 & Website 2 C-SIRS + PDF Preview & Upload) */
 (function () {
-  window.PORTAL_BUILD = "v29-20261216";
+  window.PORTAL_BUILD = "v30-20261216";
   try { console.log("Portal build", window.PORTAL_BUILD); } catch (e) {}
   const K = {
     users: "portalAkademik.v12.users",
@@ -196,13 +196,13 @@
     due: "2026-12-16",
     done: true,
     pdfId: "",
-    pdfName: "",
-    pdfSize: 0,
-    pdfUrl: "",
+    pdfName: "Laporan_ADPL_Pertemuan_7_Fatihatul_Ikrimah_240511136.pdf",
+    pdfSize: 704958,
+    pdfUrl: "assets/pdfs/Laporan_ADPL_Pertemuan_7_Fatihatul_Ikrimah_240511136.pdf",
     docId: "",
-    docName: "",
-    docSize: 0,
-    docUrl: "",
+    docName: "Laporan_ADPL_Pertemuan_7_Fatihatul_Ikrimah_240511136.docx",
+    docSize: 1217496,
+    docUrl: "assets/docs/Laporan_ADPL_Pertemuan_7_Fatihatul_Ikrimah_240511136.docx",
     driveLink: "",
   };
 
@@ -720,6 +720,30 @@
       }
       db.patchV28 = true;
       db.deletedDefaultIds.push("__patchV28");
+      changed = true;
+    }
+
+    // Patch sekali jalan (v30): tautkan PDF + Word Pertemuan 7 (Activity Diagram SIPUS)
+    if (!db.patchV30 && !db.deletedDefaultIds.includes("__patchV30")) {
+      if (!db.deletedDefaultIds.includes(ADPL_TASK_P7.id)) {
+        const ex = db.tasks.find((t) => t.id === ADPL_TASK_P7.id);
+        if (ex) {
+          if (!ex.pdfId && ADPL_TASK_P7.pdfUrl) {
+            ex.pdfName = ADPL_TASK_P7.pdfName;
+            ex.pdfSize = ADPL_TASK_P7.pdfSize || 0;
+            ex.pdfUrl = ADPL_TASK_P7.pdfUrl;
+            delete ex.pdfRemoved;
+          }
+          if (!ex.docId && ADPL_TASK_P7.docUrl) {
+            ex.docName = ADPL_TASK_P7.docName;
+            ex.docSize = ADPL_TASK_P7.docSize || 0;
+            ex.docUrl = ADPL_TASK_P7.docUrl;
+            delete ex.docRemoved;
+          }
+        }
+      }
+      db.patchV30 = true;
+      db.deletedDefaultIds.push("__patchV30");
       changed = true;
     }
 
