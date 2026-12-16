@@ -1,6 +1,6 @@
 /* [v20] Portal Akademik - Fatihatul Ikrimah (Updated: Proposal Website 1 & Website 2 C-SIRS + PDF Preview & Upload) */
 (function () {
-  window.PORTAL_BUILD = "v30-20261216";
+  window.PORTAL_BUILD = "v31-20261216";
   try { console.log("Portal build", window.PORTAL_BUILD); } catch (e) {}
   const K = {
     users: "portalAkademik.v12.users",
@@ -196,11 +196,11 @@
     due: "2026-12-16",
     done: true,
     pdfId: "",
-    pdfName: "Laporan_ADPL_Pertemuan_7_Fatihatul_Ikrimah_240511136.pdf",
+    pdfName: "Laporan Praktikum 2 pertemuan 7_Fatihatul ikrimah_240511136_ Activity Diagram SIPUS.pdf",
     pdfSize: 704958,
     pdfUrl: "assets/pdfs/Laporan_ADPL_Pertemuan_7_Fatihatul_Ikrimah_240511136.pdf",
     docId: "",
-    docName: "Laporan_ADPL_Pertemuan_7_Fatihatul_Ikrimah_240511136.docx",
+    docName: "Laporan Praktikum 2_pertemuan 7_Fatihatul ikrimah_240511136_  Activity Diagram SIPUS.docx",
     docSize: 1217496,
     docUrl: "assets/docs/Laporan_ADPL_Pertemuan_7_Fatihatul_Ikrimah_240511136.docx",
     driveLink: "",
@@ -744,6 +744,30 @@
       }
       db.patchV30 = true;
       db.deletedDefaultIds.push("__patchV30");
+      changed = true;
+    }
+
+    // Patch sekali jalan (v31): samakan nama tampilan PDF + Word Pertemuan 7 dengan nama file asli
+    if (!db.patchV31 && !db.deletedDefaultIds.includes("__patchV31")) {
+      if (!db.deletedDefaultIds.includes(ADPL_TASK_P7.id)) {
+        const ex = db.tasks.find((t) => t.id === ADPL_TASK_P7.id);
+        if (ex) {
+          if (!ex.pdfId && ADPL_TASK_P7.pdfUrl) {
+            ex.pdfName = ADPL_TASK_P7.pdfName;
+            ex.pdfSize = ADPL_TASK_P7.pdfSize || 0;
+            ex.pdfUrl = ADPL_TASK_P7.pdfUrl;
+            delete ex.pdfRemoved;
+          }
+          if (!ex.docId && ADPL_TASK_P7.docUrl) {
+            ex.docName = ADPL_TASK_P7.docName;
+            ex.docSize = ADPL_TASK_P7.docSize || 0;
+            ex.docUrl = ADPL_TASK_P7.docUrl;
+            delete ex.docRemoved;
+          }
+        }
+      }
+      db.patchV31 = true;
+      db.deletedDefaultIds.push("__patchV31");
       changed = true;
     }
 
