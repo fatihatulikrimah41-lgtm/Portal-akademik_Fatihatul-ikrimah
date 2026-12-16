@@ -1,6 +1,6 @@
 /* [v20] Portal Akademik - Fatihatul Ikrimah (Updated: Proposal Website 1 & Website 2 C-SIRS + PDF Preview & Upload) */
 (function () {
-  window.PORTAL_BUILD = "v28-20261206";
+  window.PORTAL_BUILD = "v29-20261216";
   try { console.log("Portal build", window.PORTAL_BUILD); } catch (e) {}
   const K = {
     users: "portalAkademik.v12.users",
@@ -187,6 +187,25 @@
     driveLink: "https://drive.google.com/drive/folders/1VjKXQENlvQ5HLZCBTKqfa4E8w2JDVjgH?usp=sharing",
   };
 
+  const ADPL_TASK_P7 = {
+    id: "tugas-adpl-p7",
+    courseId: "adpl",
+    pertemuan: 7,
+    title: "Pertemuan 7: Pemodelan Proses Bisnis dengan Activity Diagram (As-Is dan To-Be)",
+    desc: "Laporan Praktikum 2 ADPL Pertemuan 7: Pemodelan proses bisnis peminjaman dan pengembalian buku pada studi kasus SIPUS (Sistem Informasi Perpustakaan Kampus) menggunakan Activity Diagram (As-Is dan To-Be) lengkap dengan swimlane, decision/merge, fork/join, perbandingan proses, serta manfaat yang diharapkan.",
+    due: "2026-12-16",
+    done: true,
+    pdfId: "",
+    pdfName: "",
+    pdfSize: 0,
+    pdfUrl: "",
+    docId: "",
+    docName: "",
+    docSize: 0,
+    docUrl: "",
+    driveLink: "",
+  };
+
   const ZOTERO_MENDELEY_MATERI = {
     id: "materi-zotero-mendeley-adpl",
     courseId: "adpl",
@@ -296,6 +315,7 @@
     ADPL_TASK_P4,
     ADPL_TASK_P5,
     ADPL_TASK_P6,
+    ADPL_TASK_P7,
     PROPOSAL_WEB1,
     PROPOSAL_WEB2,
     QUIZ_DEFAULT,
@@ -503,6 +523,7 @@
       { ...ADPL_TASK_P4 },
       { ...ADPL_TASK_P5 },
       { ...ADPL_TASK_P6 },
+      { ...ADPL_TASK_P7 },
       { ...PROPOSAL_WEB1 },
       { ...PROPOSAL_WEB2 },
       t("adpl", "Diagram Use Case Sistem Perpustakaan", "Buat use case diagram lengkap dengan aktor, use case, dan relasi.", 2, false, {
