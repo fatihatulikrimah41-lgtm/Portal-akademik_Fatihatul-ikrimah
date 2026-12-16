@@ -155,6 +155,15 @@ INSERT INTO `tasks` (
     '', ''
   ),
   (
+    'tugas-adpl-p7', 'adpl', 7,
+    'Pertemuan 7: Pemodelan Proses Bisnis dengan Activity Diagram (As-Is dan To-Be)',
+    'Laporan Praktikum 2 ADPL Pertemuan 7: Pemodelan proses bisnis peminjaman dan pengembalian buku pada studi kasus SIPUS (Sistem Informasi Perpustakaan Kampus) menggunakan Activity Diagram (As-Is dan To-Be) lengkap dengan swimlane, decision/merge, fork/join, perbandingan proses, serta manfaat yang diharapkan.',
+    '2026-12-16', 1,
+    '', 0, '',
+    '', 0, '',
+    '', ''
+  ),
+  (
     'proposal-web1-adpl', 'adpl', NULL,
     'Proposal Pengembangan Sistem (Website 1) - Portal Akademik Mahasiswa',
     'Dokumentasi & Proposal Pengembangan Sistem Portal Akademik Mahasiswa berbasis Single Page Application (SPA) dengan pendekatan Lightweight Front-End (HTML5, Tailwind CSS Glassmorphism, Vanilla JavaScript ES6) pada mata kuliah Analisis & Desain Perangkat Lunak (ADPL).',
